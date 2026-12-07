@@ -46,6 +46,10 @@ rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 
 | Level of distribution of the digit-weighted palindromes in base 4 (digit weights 1/5, 3/10, 3/10, 1/5): every θ < 0.3435 with weights 3^ω, over all moduli coprime to 60, error exp(−c√log x) | proved in Lean (`SmallBases.level_base4`) |
 | Prime-square divisors of the same digit-weighted palindromes: Σ A_{p²} ≤ x^{−η} over the primes x^{c₀} < p ≤ x^{c₁}, for all 0 < c₀ < c₁ with c₁ < 0.34005 (base 3) or c₁ < 0.3435 (base 4), where A_{p²} is the total weight of the palindromes divisible by p² and η > 0 depends on c₀, c₁ | proved in Lean (`SmallBases.squares_base3`, `SmallBases.squares_base4`) |
 | Majorant blocks for the exponential sums of the digit-weighted palindromes: base 3, degree 8, rate 0.6739 (length K ≥ 10^294, 200 ∣ K) and degree 14, rate 0.6801 (K ≥ 10^556, 400 ∣ K); base 4, degree 6, rate 0.687 at exponent 0.999 (K ≥ 10^235, 120000 ∣ K), where Σ u_k(4^k + 4^{2N−k}) = 0 with all \|u_k\| ≤ 12 forces u = 0 (no carries) | proved in Lean (`B3Block.main`, `B3High.main`, `B4Block.main`) |
+| **Base 2, a dichotomy: infinitely many binary palindromes n have at most 3 prime factors, or exactly 4 (with multiplicity), where every prime factor is below n^{0.384} and the product of any two is above n^{0.31}.** It is not known which case occurs infinitely often. Counting form: for N ≥ N₀, at least c·2^N/N of the binary palindromes with 2N + 1 digits coprime to 6 are of this kind, with every prime factor > x^{1/300}, x = 2^{2N+1}. Second form: every prime factor > n^{0.0785}, and Ω(n) ≤ 3, or Ω(n) = 4 and among any three prime factors one is above n^{0.28} | **proved in Lean** (`SmallBases.infinite_palindromes_dichotomy_base2`, `SmallBases.many_palindromes_dichotomy_base2`; second form `SmallBases.infinite_palindromes_dichotomy_large_factors_base2`, `SmallBases.many_palindromes_dichotomy_large_factors_base2`) |
+| Ω ≤ 4 with large prime factors in base 2: infinitely many binary palindromes n with Ω(n) ≤ 4 and every prime factor > n^{1/8} (in every base: n^{0.0326}, see below). Counting form: for N ≥ N₀, at least c·2^N/N of the binary palindromes with 2N + 1 digits coprime to 6, with every prime factor ≥ x^{1/8} | proved in Lean (`SmallBases.infinite_palindromes_Omega_le_four_large_factors_base2`, `SmallBases.many_palindromes_Omega_le_four_large_factors_base2`) |
+| Almost-palindromes in base 2: infinitely many n with Ω(n) ≤ 3 that agree with a binary palindrome except possibly in their lowest ⌊L/50⌋ bits (L = number of bits of n). Counting form: for N ≥ N₀ and f = ⌊(2N + 1)/50⌋, at least c·2^{N+f}/N such n with 2N + 1 bits, with every prime factor > x^{1/250} | proved in Lean (`SmallBases.infinite_almost_palindromes_Omega_le_three_base2`, `SmallBases.many_almost_palindromes_Omega_le_three_base2`) |
+| Ω ≤ 3 near palindromes in base 2: for N ≥ N₀, at least δ·2^N of the 2^N binary palindromes m with 2N + 1 digits have an n with Ω(n) ≤ 3 and \|n − m\| < 2m^{1/50} (δ > 0 is not explicit) | proved in Lean (`SmallBases.near_palindromes_Omega_le_three_base2`) |
 | **Infinitely many κ-palindromes with at most 2 prime factors (with multiplicity) in every base b ≥ 3, for κ = 7/10: integers whose last ⌊7L/20⌋ digits mirror their first ⌊7L/20⌋ digits (L = number of digits)** | **proved in Lean** (`kappa_palindromes_omega_le_two`, `KappaOmega2.infinite_kappaPal_Omega_le_two`) |
 | Counting form: among the integers with 2N + 1 digits coprime to b³ − b whose first m = ⌊7(2N + 1)/20⌋ digits mirror the last ones, at least c·2^m·W/log x, W = b^{2N+1−2m}, x = b^{2N+1}, have Ω ≤ 2 and every prime factor > x^{1/100} | proved in Lean (`kappa_palindromes_omega_le_two_count`, `KappaOmega2.many_kappaPal_Omega_le_two`) |
 | **Infinitely many palindromes with at most 4 prime factors (with multiplicity) in every base b ≥ 2** | **proved in Lean** (`Palprimes.MT.infinite_palindromes_Omega_le_four`) |
@@ -53,7 +57,9 @@ rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 
 | Infinitely many palindromes with at most 5 prime factors (with multiplicity) in every base b ≥ 2 | proved in Lean (`Palprimes.infinite_palindromes_Omega_le_five`) |
 | Stronger form: infinitely many palindromes n with Ω(n) ≤ 5 and every prime factor ≥ n^{1/20}. Among the palindromes with 2N + 1 digits coprime to b³ − b, at least a proportion 1/(40 log x), x = b^{2N+1}, are of this kind | proved in Lean (`Palprimes.infinite_palindromes_Omega_le_five_large_factors`, `Palprimes.many_palindromes_Omega_le_five`) |
 | Palindromes have level of distribution θ = 0.2608 with weights 3^ω (moduli coprime to b³ − b) in every base b ≥ 2 | proved in Lean (`Palprimes.MT.level_piStar_theta`, from L¹ majorants; the elementary proof of 6/25 is `Palprimes.level_piStar_weighted`) |
+| Binary palindromes (counted equally) have level of distribution θ = 157/500 = 0.314 with weights 3^ω (moduli coprime to 6), against 0.2608 in every base | proved in Lean (`SmallBases.level_base2`; for every θ ≤ 0.314 with Mathlib definitions only: `SmallBases.level_elementary_base2`) |
 | Prime-square divisors of palindromes: Σ_{x^{1/40} ≤ p ≤ x^{0.2499}} A_{p²} ≤ X/log³x (Proposition W) | proved in Lean (`Palprimes.squares_piStar2`; the range x^{1/20} to x^{23/100} is `Palprimes.squares_piStar`), the paper proof reaches any range up to x^{c}, c < 1/4 (`notes/PROP_W.md`) |
+| Prime-square divisors of binary palindromes: for every c₀ > 0 there is η > 0 with Σ A_{p²} ≤ 2^N·x^{−η} over the primes x^{c₀} < p ≤ x^{0.314}, N ≥ N₀ (in every base: up to x^{0.2499} with the saving log³x) | proved in Lean (`SmallBases.squares_base2`) |
 | Level of distribution 1/4 − ε for palindromes in every base, hence Ω ≤ 5 | paper proof (`papers/omega5-every-base`) |
 | κ-palindromic primes: for every κ < 9/20 and every base there are infinitely many primes whose last ⌊κL/2⌋ digits mirror their first ⌊κL/2⌋ digits (L = number of digits). For bases that are powers of an odd prime, Harman (Acta Arith. 125, 2006) remarks without written proof that the method of preassigned digits reaches κ < 0.472, so the range 5/12 ≤ κ < 9/20 is new for b = 2 and the other bases | paper proof (`papers/kappa-palindromic-9-20`: `note.pdf`, full proof in `proof.md`) |
 | The same on GRH for every κ < 2/3, with an asymptotic count | paper proof on GRH (`papers/grh-mirrored-primes`) |
@@ -185,6 +191,42 @@ Remarks:
 
 Statements, proof structure and the paper proofs are in `notes/smallbases/`. GRH is not used.
 
+### Base 2
+
+Ω ≤ 3 is open in base 2. What is proved is a level of distribution 0.314 for the binary palindromes (`lean/B2Level/`) and its
+consequences (`lean/B2Cons/`). The public statements are in `lean/SmallBases/Base2.lean`. The main one:
+
+```lean
+theorem infinite_palindromes_dichotomy_base2 :
+    {n : ℕ | (Nat.digits 2 n).reverse = Nat.digits 2 n ∧
+      (Nat.IsAtMostAlmostPrime 3 n ∨
+        (Nat.IsAlmostPrime 4 n ∧ (∀ p ∈ n.primeFactors, (p : ℝ) < (n : ℝ) ^ ((48 : ℝ) / 125)) ∧
+          ∀ d : ℕ, d ∣ n → Nat.IsAlmostPrime 2 d → (n : ℝ) ^ ((31 : ℝ) / 100) < (d : ℝ)))}.Infinite
+```
+
+So there are infinitely many binary palindromes with at most three prime factors, or with exactly four of balanced sizes. The theorem
+does not say which. Ω ≤ 3 itself is proved for integers that are almost palindromes: binary palindromes except possibly in their lowest
+2 % of bits.
+
+*The level.* The differences of type classes of bases 3 and 4 are used again, with polynomials of degree 10 and a ladder of charges for
+the carries (119 states, 143 levels, checked by the Lean kernel). The points where the exponential sum is large are bounded by a fourth
+moment, so no block in the sense above and no second law near the origin is needed. The palindromes are counted equally, without digit
+weights.
+
+*The consequences.* The dichotomy is Greaves' weighted sieve as in the Ω ≤ 3 proof, with a condition on the divisors of n in place of
+the size of n. Ω ≤ 4 with large factors and the second dichotomy use the linear sieve. For almost-palindromes the free bits carry
+Fejér weights, which raises the level to 0.34.
+
+*Why not Ω ≤ 3.* The sieve of the Ω ≤ 3 proofs works at the level 0.34. The level 0.314 comes from bounds for the absolute values of the
+exponential sums at the fractions h/q, and such bounds cannot give a level above 0.3323 if they also hold for slightly shifted
+fractions. This is so for every choice of nonnegative weights on the binary palindromes. Bounds special to the exact fractions, and
+arguments that use the signs of the sums, are not excluded. This analysis was made and checked by AI agents, partly in floating-point
+arithmetic. It is not in Lean and has not been read by a human.
+
+The constants c, δ, N₀ are not explicit, and N₀ is astronomically large. GRH is not used. The proofs were found, written and formalised
+by AI agents, and the paper versions (`notes/smallbases/paper/r1a_b2_level/`, `r2c_near_miss/`) are unrefereed. What is claimed here is
+the Lean proof.
+
 ### Ω ≤ 2 for κ-palindromes
 
 The Ω ≤ 2 theorem for κ-palindromes, in `lean/KappaOmega2/FinalK.lean`:
@@ -234,6 +276,10 @@ The proof uses only the standard axioms `propext`, `Classical.choice` and `Quot.
   and all six kernels accept the export: Lean, Lean paranoid, nanoda, lean4lean, con-leche and con-ron. The side results
   (blocks, levels of distribution, squares of primes) are not in the comparator challenge: they are covered by `leanchecker`
   and the axiom check, and their statements use definitions of the libraries.
+- **Base 2 (`lean/SmallBases/Base2.lean` with `B2Level` and `B2Cons`; `notes/LEAN_AUDIT_BASE2.md`):** `leanchecker` and
+  `leanchecker-paranoid` on all 108 modules of `B2Level`, `B2Cons` and `SmallBases`, and `leanchecker --fresh SmallBases.Final`;
+  `lake comparator --paranoid` against `lean/SmallBases/Audit/Challenge.lean`, which now has 22 theorems, 13 of them for base 2, with Mathlib
+  definitions only, and all six kernels accept the export. `SmallBases.level_base2` is not in the challenge, but its elementary form is.
 
 To reproduce, with Lean and Mathlib v4.37.0-rc1:
 
@@ -245,7 +291,7 @@ lake env lean scripts/axioms.lean
 lake build Audit && lake comparator --config Audit/comparator.json --paranoid
 lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid
 lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid
-lake build SmallBases && lake comparator --config SmallBases/Audit/comparator.json --paranoid
+lake build SmallBases && lake comparator --config SmallBases/Audit/comparator.json --paranoid  # bases 2, 3 and 4
 ```
 
 The Ω ≤ 4 proof is large (about 39k lines in total, 244 modules). The kernel check of the base-2 and
@@ -261,7 +307,8 @@ modules in parallel, each loading Mathlib, and needs a lot of memory.
 
 ```
 lean/                    Lean 4 project (libraries Palprimes, about 39k lines, Omega3, about 36k lines, KappaOmega2,
-                         about 35k lines, and the six libraries of the Ω ≤ 3 theorem in bases 3 and 4, about 25k lines)
+                         about 35k lines, the six libraries of the Ω ≤ 3 theorem in bases 3 and 4, about 25k lines,
+                         and the two libraries of the base-2 results, about 15k lines)
   Palprimes/Defs.lean        palindromes, Π*_b, exponential-sum notation
   Palprimes/Statements.lean  target statements (definitions only)
   Palprimes/Digits/          digit API, Lemma 3 (injectivity), counting Π*_b
@@ -284,12 +331,15 @@ lean/                    Lean 4 project (libraries Palprimes, about 39k lines, O
   KappaOmega2/               the Ω ≤ 2 theorem for κ-palindromes (κ = 7/10, b ≥ 3): port of Omega3 to R = 2, κ items
                              (Items/LK*, Items/QK*), Lemmas R and E (LemmaR.lean), final theorems (FinalK.lean),
                              comparator challenge (Audit/)
-  SmallBases/                the Ω ≤ 3 theorems for b = 3, b = 4 and every b ≥ 3, and the side results (public statements)
+  SmallBases/                the Ω ≤ 3 theorems for b = 3, b = 4 and every b ≥ 3, the base-2 theorems (Base2.lean), and the side
+                             results (public statements)
   B3Block/                   base 3: the block theorem at degree 8 (rate 0.6739), and the parts shared by the other blocks
   B3High/                    base 3: the block theorem at degree 14 (rate 0.6801), with its integer certificate (Cert.lean)
   B3Level/                   base 3: from a block to the level of distribution, squares of primes and Ω ≤ 3
   B4Block/                   base 4: the block theorem at degree 6 (rate 0.687), no carries
   B4Level/                   base 4: from the block to the level of distribution, squares of primes and Ω ≤ 3
+  B2Level/                   base 2: the level of distribution 0.314, with its integer certificate (Cert.lean, Cert/)
+  B2Cons/                    base 2: squares of primes, the dichotomies, Ω ≤ 4 with large factors, almost-palindromes
   scripts/                   certificate generators (omega4/: the Ω ≤ 4 majorants; omega3/: band and h-table data,
                              statement sanity checks; kappa2/: sanity checks of the κ items and the
                              M12 restriction of the sieve port), axiom check

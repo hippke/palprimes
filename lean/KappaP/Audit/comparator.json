@@ -1,0 +1,6 @@
+{
+  "challenge_module": "KappaP.Audit.Challenge",
+  "solution_module": "KappaP.Audit.Solution",
+  "theorem_names": ["audit_T1", "audit_T1_count", "audit_T2", "audit_T2_count", "audit_T1_implies_published"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

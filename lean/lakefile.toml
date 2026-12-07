@@ -74,6 +74,12 @@ name = "B2Cons"
 roots = ["B2Cons.Final"]
 globs = ["B2Cons.+"]
 
+# Every base b ≥ 3, Ω ≤ 2: κ-palindromes with κ = 37/50, and integers near palindromes.
+[[lean_lib]]
+name = "KappaP"
+roots = ["KappaP.Final"]
+globs = ["KappaP.+"]
+
 [[lean_lib]]
 name = "SmallBases"
 roots = ["SmallBases.Final", "SmallBases.Audit.Challenge", "SmallBases.Audit.Solution"]

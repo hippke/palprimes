@@ -31,5 +31,6 @@ and `r2c_near_miss`. The JSON files there carry no note: they are the certificat
 - The generators in `scripts/smallbases/B2Level` reproduce `Cert.lean`, `Cert/P1` to `P8`, `Data.lean` and `Items/AP1` to `AP8` byte for byte.
 - `paper/r1a_b2_level/verify_b2.py cert_H10.json 0.6281`: 48 checks pass. `paper/r2c_near_miss/verify_S.py` was not run (needs python-flint).
 
-Not done: kernel replay (`leanchecker`), `lake comparator --paranoid`, the other kernels. `README.md` and `figures/` are not edited
-(proposed text: `BASE2.md`).
+Done afterwards, in the audit (`../LEAN_AUDIT_BASE2.md`): rebuild from source, kernel replay (`leanchecker`, also with `--fresh`),
+`lake comparator` in paranoid mode, the other kernels. `README.md` has the base-2 rows and section (text: `BASE2.md`); the figure
+needed no change.

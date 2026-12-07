@@ -1,6 +1,7 @@
 # Base 2: proposed text for the README
 
-Text to paste into the main `README.md` when this branch is merged. How the code was moved here: `INTEGRATION_BASE2.md`.
+This text was put into the main `README.md` on 2026-12-07 (commit "README: base-2 results and their audit"); the README is the
+version that counts. How the code was moved here: `INTEGRATION_BASE2.md`.
 
 ## (a) Rows for the table "Results"
 
@@ -45,19 +46,21 @@ weights.
 the size of n. Ω ≤ 4 with large factors and the second dichotomy use the linear sieve. For almost-palindromes the free bits carry
 Fejér weights, which raises the level to 0.34.
 
-*Why not Ω ≤ 3.* Sieves that only use a level of distribution need a level of at least 1/3. The bounds here take absolute values of
-the exponential sums, and for equally counted binary palindromes such bounds stop at the level ½·log₂(π/2) = 0.3257. Unrefereed working
-notes of the project claim that they stay below 1/3 for every nonnegative weight on the binary palindromes (level at most 0.3327), as long as
-the bound is uniform in shifts of the fractions. So Ω ≤ 3 in base 2 seems to need cancellation between the remainders, or another idea.
+*Why not Ω ≤ 3.* The sieve of the Ω ≤ 3 proofs works at the level 0.34. The level 0.314 comes from bounds for the absolute values of the
+exponential sums at the fractions h/q, and such bounds cannot give a level above 0.3323 if they also hold for slightly shifted
+fractions. This is so for every choice of nonnegative weights on the binary palindromes. Bounds special to the exact fractions, and
+arguments that use the signs of the sums, are not excluded. This analysis was made and checked by AI agents, partly in floating-point
+arithmetic. It is not in Lean and has not been read by a human.
 
 The constants c, δ, N₀ are not explicit, and N₀ is astronomically large. GRH is not used. The proofs were found, written and formalised
 by AI agents, and the paper versions (`notes/smallbases/paper/r1a_b2_level/`, `r2c_near_miss/`) are unrefereed. What is claimed here is
 the Lean proof.
 ````
 
-Sources of the paragraph "Why not Ω ≤ 3": the project's working notes `b2_o3_2026-12-07/STATE.md` (not published): the sections "Known
-obstruction" (0.3257 and 1/3, from the project's records) and "Round 3a" (0.3327 for all nonnegative weights; marked there as not
-refereed, a referee was running on 2026-12-07). Update it if the referee finds something.
+The paragraph "Why not Ω ≤ 3" is the form that the audit (`../LEAN_AUDIT_BASE2.md`) confirmed against the referee report of the
+project's working notes (not published). An earlier draft of this file said that such bounds stop at the level 0.3257 for equally
+counted palindromes and gave 0.3327 for all nonnegative weights; the first is not proved for the actual sums, the second is 0.3323
+with the scope stated above.
 
 Other sentences of the README that change:
 - Caption of the figure: the results for base 2 are not shown in it (the Ω ≤ 3 cell of base 2 stays open).

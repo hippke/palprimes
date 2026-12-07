@@ -31,7 +31,7 @@ available.
 ![Status of "infinitely many base-b palindromes with Ω ≤ k" for b = 2 to 5 and k = 1 to 6](figures/omega_vs_base.svg)
 
 Status of the statement "infinitely many palindromes in base b with at most k prime factors (Ω ≤ k)". Green: known before
-this project (Tuxanidy and Panario, Ω ≤ 6). Blue: proved here in Lean (what has been checked is listed under Verification).
+this project (Tuxanidy and Panario, Ω ≤ 6). Blue: proved here in Lean and kernel-audited (what has been checked is listed under Verification).
 Ω ≤ 3 holds in every base b ≥ 3; the column b = 5 stands for all larger bases. Orange: open; "conditional" marks results that
 rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 result for κ-palindromes (7/10 of the digits mirrored) is not shown.
 
@@ -168,7 +168,8 @@ follow from the same majorant and the Parseval identity modulo p². The weighted
 The last step removes the weights by bounding each by its maximum, (2/5)^{N+1} or (3/10)^{N+1}, which is why the counting forms have
 (5/2)^N and (10/3)^N instead of the order 3^N or 4^N of the number of palindromes.
 
-<!-- TODO(lines): add the line counts of B3Block, B3High, B3Level, B4Block, B4Level and SmallBases here and in Layout. -->
+The six libraries have about 24.6k lines in 230 modules: `B3Block` 8.0k, `B3High` 6.0k, `B3Level` 3.9k, `B4Block` 3.1k,
+`B4Level` 3.2k and `SmallBases` 0.5k.
 
 Remarks:
 
@@ -226,12 +227,13 @@ The proof uses only the standard axioms `propext`, `Classical.choice` and `Quot.
 - **Ω ≤ 2 for κ-palindromes (`lean/KappaOmega2/`, `notes/LEAN_AUDIT_KAPPA2.md`):** `leanchecker` on all 125 modules and
   `leanchecker --fresh KappaOmega2.FinalK`; `lake comparator` against `lean/KappaOmega2/Audit/Challenge.lean` (main
   theorem and counting form with Mathlib definitions only), and all six kernels accept the export.
-<!-- TODO(audit): update this item, and only this item, when the final audit of the integrated libraries is done:
-     link notes/LEAN_AUDIT_SMALLBASES.md, module counts, leanchecker, comparator challenge and kernels. Then also add the
-     comparator command of SmallBases to the commands below. -->
-- **Ω ≤ 3 in bases 3 and 4 (`lean/SmallBases/` with `B3Block`, `B3High`, `B3Level`, `B4Block`, `B4Level`):** the theorems
-  compile and depend on the three standard axioms only (`#print axioms`), with no `sorry` and no `native_decide`. The
-  kernel replay and the comparator run described above have not been completed for these theorems yet.
+- **Ω ≤ 3 in bases 3 and 4 (`lean/SmallBases/` with `B3Block`, `B3High`, `B3Level`, `B4Block`, `B4Level`;
+  `notes/LEAN_AUDIT_SMALLBASES.md`):** `leanchecker` and `leanchecker-paranoid` on all 230 modules of the six libraries and
+  `leanchecker --fresh SmallBases.Final`; `lake comparator --paranoid` against `lean/SmallBases/Audit/Challenge.lean` (main
+  theorem, counting form and large-factor form in base 3, in base 4 and in every base b ≥ 3, with Mathlib definitions only),
+  and all six kernels accept the export: Lean, Lean paranoid, nanoda, lean4lean, con-leche and con-ron. The side results
+  (blocks, levels of distribution, squares of primes) are not in the comparator challenge: they are covered by `leanchecker`
+  and the axiom check, and their statements use definitions of the libraries.
 
 To reproduce, with Lean and Mathlib v4.37.0-rc1:
 
@@ -243,14 +245,13 @@ lake env lean scripts/axioms.lean
 lake build Audit && lake comparator --config Audit/comparator.json --paranoid
 lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid
 lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid
-lake build SmallBases
+lake build SmallBases && lake comparator --config SmallBases/Audit/comparator.json --paranoid
 ```
 
 The Ω ≤ 4 proof is large (about 39k lines in total, 244 modules). The kernel check of the base-2 and
 base-3 majorant certificates (`Palprimes/Major2D/`) takes about 1.5 hours on one core, and the
 comparator about 3 hours for its first kernel (Lean paranoid). Build `Palprimes/Major2D/` with few
-parallel jobs, since a certificate module can need up to about 12 GB of memory. `lake build` overflows its stack for import depth
-≥ 22; the library is at depth 21.
+parallel jobs, since a certificate module can need up to about 12 GB of memory.
 
 Run `leanchecker` with explicit module names only, for example
 `lake env leanchecker Palprimes.AlmostPrime.OmegaLeFive`. Without a module name it checks all
@@ -260,7 +261,7 @@ modules in parallel, each loading Mathlib, and needs a lot of memory.
 
 ```
 lean/                    Lean 4 project (libraries Palprimes, about 39k lines, Omega3, about 36k lines, KappaOmega2,
-                         about 35k lines, and the six libraries of the Ω ≤ 3 theorem in bases 3 and 4)
+                         about 35k lines, and the six libraries of the Ω ≤ 3 theorem in bases 3 and 4, about 25k lines)
   Palprimes/Defs.lean        palindromes, Π*_b, exponential-sum notation
   Palprimes/Statements.lean  target statements (definitions only)
   Palprimes/Digits/          digit API, Lemma 3 (injectivity), counting Π*_b

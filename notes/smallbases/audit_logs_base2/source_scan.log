@@ -1,0 +1,1800 @@
+## library B3Block: 85 modules, 7951 lines
+# B3Block
+files: 85
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 28)
+      9 set_option exponentiation.threshold
+     18 set_option linter.style.longLine
+      1 set_option maxRecDepth
+### all set_option lines
+  B3Block/Data.lean:7:set_option linter.style.longLine false
+  B3Block/Defs.lean:11:set_option linter.style.longLine false
+  B3Block/Items/AW2.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW3.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW4.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW5.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW1.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW1.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW2.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW2.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW3.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW3.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW4.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW4.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW5.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW5.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/K06.lean:7:set_option exponentiation.threshold 2000
+  B3Block/Items/K06.lean:8:set_option maxRecDepth 8000
+  B3Block/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B3Block/SkelCarry.lean:5:set_option linter.style.longLine false
+  B3Block/SkelFar.lean:5:set_option linter.style.longLine false
+  B3Block/SkelNear.lean:5:set_option linter.style.longLine false
+  B3Block/SkelPoly.lean:5:set_option linter.style.longLine false
+  B3Block/Skeleton.lean:7:set_option linter.style.longLine false
+  B3Block/Skeleton.lean:8:set_option exponentiation.threshold 2000
+  B3Block/Statements.lean:11:set_option linter.style.longLine false
+  B3Block/TestStatements.lean:5:set_option linter.style.longLine false
+  B3Block/TestStatements.lean:131:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 4)
+  B3Block/Items/N10.lean:15:  decide +kernel
+  B3Block/TestStatements.lean:122:    3 ∣ q.1.1 + q.2 ∧ ((q.1.1 + q.2) / 3, 3 * q.1.2 + q.2) ∈ relStates).card = 15 := by decide +kernel
+  B3Block/TestStatements.lean:126:example : (types 2 3).card = 10 := by unfold types; decide +kernel
+  B3Block/TestStatements.lean:127:example : (cls (H := 2) 4 ![1, 2, 1]).card = 12 := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 4)
+      4 @[irreducible]
+
+## library B3High: 50 modules, 6048 lines
+# B3High
+files: 50
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 39)
+      6 set_option exponentiation.threshold
+     18 set_option linter.style.longLine
+     14 set_option maxHeartbeats
+      1 set_option maxRecDepth
+### all set_option lines
+  B3High/Cert.lean:5:set_option linter.style.longLine false
+  B3High/Data.lean:5:set_option linter.style.longLine false
+  B3High/Defs.lean:13:set_option linter.style.longLine false
+  B3High/Items/AP1.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP1.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP2.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP2.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP3.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP3.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP4.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP4.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP5.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP5.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP6.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP6.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP7.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP7.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/K06.lean:7:set_option exponentiation.threshold 2000
+  B3High/Items/K06.lean:8:set_option maxRecDepth 8000
+  B3High/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B3High/Items/N10.lean:6:set_option exponentiation.threshold 5000
+  B3High/Items/N10.lean:21:set_option exponentiation.threshold 5000 in
+  B3High/SkelCarry.lean:5:set_option linter.style.longLine false
+  B3High/SkelFar.lean:5:set_option linter.style.longLine false
+  B3High/SkelLad.lean:5:set_option linter.style.longLine false
+  B3High/SkelNear.lean:5:set_option linter.style.longLine false
+  B3High/SkelPoly.lean:5:set_option linter.style.longLine false
+  B3High/SkelPoly.lean:81:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:89:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:97:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:105:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:113:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:121:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:129:set_option maxHeartbeats 4000000 in
+  B3High/Skeleton.lean:6:set_option linter.style.longLine false
+  B3High/Skeleton.lean:7:set_option exponentiation.threshold 2000
+  B3High/Statements.lean:12:set_option linter.style.longLine false
+  B3High/TestStatements.lean:5:set_option linter.style.longLine false
+  B3High/TestStatements.lean:13:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 50)
+  B3High/Items/C02.lean:44:  decide +kernel
+  B3High/Items/C02.lean:48:  decide +kernel
+  B3High/Items/C02.lean:85:  have h00 : ((0 : ℤ), (0 : ℤ)) ∈ relStates := by decide +kernel
+  B3High/Items/C09.lean:19:lemma f_0_0 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (0, 0) d = true) = {(-6), (-3), 0, 3, 6} := by decide +kernel
+  B3High/Items/C09.lean:21:lemma f_1_m5 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (1, -5) d = true) = {11, 14} := by decide +kernel
+  B3High/Items/C09.lean:23:lemma f_m1_5 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-1, 5) d = true) = {(-14), (-11)} := by decide +kernel
+  B3High/Items/C09.lean:25:lemma f_1_3 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (1, 3) d = true) = {(-13), (-10), (-7), (-4)} := by decide +kernel
+  B3High/Items/C09.lean:27:lemma f_m1_m3 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-1, -3) d = true) = {4, 7, 10, 13} := by decide +kernel
+  B3High/Items/C09.lean:29:lemma f_2_m2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (2, -2) d = true) = {1, 4, 7, 10} := by decide +kernel
+  B3High/Items/C09.lean:31:lemma f_m2_2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-2, 2) d = true) = {(-10), (-7), (-4), (-1)} := by decide +kernel
+  B3High/Items/C09.lean:33:lemma f_2_6 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (2, 6) d = true) = {(-14)} := by decide +kernel
+  B3High/Items/C09.lean:35:lemma f_m2_m6 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-2, -6) d = true) = {14} := by decide +kernel
+  B3High/Items/C09.lean:37:lemma f_3_1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (3, 1) d = true) = {(-9), (-6), (-3), 0, 3} := by decide +kernel
+  B3High/Items/C09.lean:39:lemma f_m3_m1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-3, -1) d = true) = {(-3), 0, 3, 6, 9} := by decide +kernel
+  B3High/Items/C09.lean:41:lemma f_4_m4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (4, -4) d = true) = {8, 11, 14} := by decide +kernel
+  B3High/Items/C09.lean:43:lemma f_m4_4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-4, 4) d = true) = {(-14), (-11), (-8)} := by decide +kernel
+  B3High/Items/C09.lean:45:lemma f_4_4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (4, 4) d = true) = {(-13), (-10), (-7)} := by decide +kernel
+  B3High/Items/C09.lean:47:lemma f_m4_m4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-4, -4) d = true) = {7, 10, 13} := by decide +kernel
+  B3High/Items/C09.lean:49:lemma f_5_m1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (5, -1) d = true) = {(-2), 1, 4, 7} := by decide +kernel
+  B3High/Items/C09.lean:51:lemma f_m5_1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-5, 1) d = true) = {(-7), (-4), (-1), 2} := by decide +kernel
+  B3High/Items/C09.lean:53:lemma f_6_2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (6, 2) d = true) = {(-12), (-9), (-6), (-3), 0} := by decide +kernel
+  B3High/Items/C09.lean:55:lemma f_m6_m2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-6, -2) d = true) = {0, 3, 6, 9, 12} := by decide +kernel
+  B3High/Items/C10.lean:9:  decide +kernel
+  B3High/Items/C10.lean:15:  decide +kernel
+  B3High/Items/C10.lean:21:  decide +kernel
+  B3High/Items/C10.lean:25:  decide +kernel
+  B3High/Items/C12.lean:25:    decide +kernel
+  B3High/Items/D01.lean:5:  decide +kernel
+  B3High/Items/D02.lean:5:  decide +kernel
+  B3High/Items/D03.lean:5:  decide +kernel
+  B3High/Items/D04.lean:5:  decide +kernel
+  B3High/Items/D05.lean:5:  decide +kernel
+  B3High/Items/D06.lean:5:  decide +kernel
+  B3High/Items/D07.lean:5:  decide +kernel
+  B3High/Items/D08.lean:5:  decide +kernel
+  B3High/Items/N10.lean:17:  decide +kernel
+  B3High/TestStatements.lean:31:example : relStates.card = 19 := by decide +kernel
+  B3High/TestStatements.lean:35:    3 ∣ q.1.1 + q.2 ∧ ((q.1.1 + q.2) / 3, 3 * q.1.2 + q.2) ∈ relStates).card = 67 := by decide +kernel
+  B3High/TestStatements.lean:38:example : relStates = repStates.toFinset ∪ (repStates.map fun s => -s).toFinset := by decide +kernel
+  B3High/TestStatements.lean:42:example : ∀ s ∈ relStates, s.1 + 3 * s.2 = 0 → s = (0, 0) := by decide +kernel
+  B3High/TestStatements.lean:49:example : levels.length = 32 := by decide +kernel
+  B3High/TestStatements.lean:52:example : certOK uniL.g { cert7 with p0 := 18500 } = false := by decide +kernel
+  B3High/TestStatements.lean:54:example : certOK uniL.g { cert7 with rungs := cert7.rungs.dropLast } = false := by decide +kernel
+  B3High/TestStatements.lean:56:example : certOK uniL.g { cert7 with rungs := cert7.rungs.eraseIdx 5 } = false := by decide +kernel
+  B3High/TestStatements.lean:58:example : certOK uniL.g { cert7 with z := cert7.z.set 1 625000 } = false := by decide +kernel
+  B3High/TestStatements.lean:60:example : certOK uniL.g { cert4 with lz := cert4.lz.map (· + 10 ^ 7) } = false := by decide +kernel
+  B3High/TestStatements.lean:62:example : (cert7.rungs.map fun r => levelOK { r.lev with g := r.lev.g * 9 / 10 }).any id = false := by decide +kernel
+  B3High/TestStatements.lean:65:example : expUp 0 = 2 ^ 40 + 1 := by decide +kernel
+  B3High/TestStatements.lean:66:example : 36787944 * 2 ^ 40 < expUp (10 ^ 14) * 10 ^ 8 ∧ expUp (10 ^ 14) * 10 ^ 8 < 36787945 * 2 ^ 40 := by decide +kernel
+  B3High/TestStatements.lean:67:example : 36787930 * 2 ^ 40 < expLo (10 ^ 10) * 10 ^ 8 ∧ expLo (10 ^ 10) * 10 ^ 8 < 36787945 * 2 ^ 40 := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 3)
+      3 @[irreducible]
+
+## library B3Level: 37 modules, 3891 lines
+# B3Level
+files: 37
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 8)
+      6 set_option linter.style.longLine
+      2 set_option maxHeartbeats
+### all set_option lines
+  B3Level/Defs.lean:13:set_option linter.style.longLine false
+  B3Level/Items/L01.lean:5:set_option maxHeartbeats 1000000 in
+  B3Level/Sieve/AbsCount.lean:14:set_option linter.style.longLine false
+  B3Level/Sieve/AbsCount.lean:42:set_option maxHeartbeats 4000000 in
+  B3Level/SkelBlock.lean:5:set_option linter.style.longLine false
+  B3Level/Skeleton.lean:11:set_option linter.style.longLine false
+  B3Level/Statements.lean:10:set_option linter.style.longLine false
+  B3Level/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 7)
+  B3Level/Items/L03.lean:83:  have hcard : (Palprimes.bigB 3).divisors.card = 8 := by decide +kernel
+  B3Level/TestStatements.lean:15:example : palSet 0 = {1} := by decide +kernel
+  B3Level/TestStatements.lean:16:example : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:17:example : palSet 2 = {91, 121, 151, 173, 203, 233} := by decide +kernel
+  B3Level/TestStatements.lean:25:  have h : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:28:  have h : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:33:  have h : palSet 0 = {1} := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+## library B4Block: 24 modules, 3087 lines
+# B4Block
+files: 24
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 21)
+     10 set_option exponentiation.threshold
+     10 set_option linter.style.longLine
+      1 set_option maxRecDepth
+### all set_option lines
+  B4Block/Defs.lean:11:set_option linter.style.longLine false
+  B4Block/Items/A2.lean:5:set_option linter.style.longLine false
+  B4Block/Items/A2.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/A3.lean:5:set_option linter.style.longLine false
+  B4Block/Items/A3.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B1.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B1.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B2.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B2.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B3.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B3.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/F04.lean:5:set_option linter.style.longLine false
+  B4Block/Items/F04.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/K06.lean:7:set_option maxRecDepth 10000
+  B4Block/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B4Block/Items/N10.lean:21:set_option exponentiation.threshold 5000
+  B4Block/Skeleton.lean:8:set_option linter.style.longLine false
+  B4Block/Skeleton.lean:9:set_option exponentiation.threshold 2000
+  B4Block/Statements.lean:10:set_option linter.style.longLine false
+  B4Block/TestStatements.lean:5:set_option linter.style.longLine false
+  B4Block/TestStatements.lean:151:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 1)
+  B4Block/Items/N10.lean:17:  decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 1)
+  B4Block/Skeleton.lean:206:attribute [irreducible] tileMu4
+## @[...] attribute annotations summary (total 3)
+      3 @[irreducible]
+
+## library B4Level: 28 modules, 3178 lines
+# B4Level
+files: 28
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 6)
+      5 set_option linter.style.longLine
+      1 set_option maxHeartbeats
+### all set_option lines
+  B4Level/Bridge.lean:10:set_option linter.style.longLine false
+  B4Level/Defs.lean:16:set_option linter.style.longLine false
+  B4Level/Items/L01.lean:5:set_option maxHeartbeats 1000000 in
+  B4Level/Skeleton.lean:11:set_option linter.style.longLine false
+  B4Level/Statements.lean:10:set_option linter.style.longLine false
+  B4Level/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 9)
+  B4Level/Items/L03.lean:83:  have hcard : (Palprimes.bigB 4).divisors.card = 12 := by decide +kernel
+  B4Level/TestStatements.lean:17:example : palSet 0 = {1} := by decide +kernel
+  B4Level/TestStatements.lean:18:example : palSet 1 = {17, 29, 59} := by decide +kernel
+  B4Level/TestStatements.lean:19:example : palSet 2 = {257, 289, 341, 373, 409, 461, 493, 509, 787, 803, 839, 871, 887, 907, 923, 991, 1007} := by decide +kernel
+  B4Level/TestStatements.lean:22:example : ∀ n ∈ palSet 2, n % 4 = 1 ∨ n % 4 = 3 := by decide +kernel
+  B4Level/TestStatements.lean:25:example : ((palSet 1).image fun n => n / 4 % 4) = {0, 3, 2} := by decide +kernel
+  B4Level/TestStatements.lean:29:  have h : palSet 0 = {1} := by decide +kernel
+  B4Level/TestStatements.lean:32:  have h : palSet 1 = {17, 29, 59} := by decide +kernel
+  B4Level/TestStatements.lean:35:  have h : palSet 1 = {17, 29, 59} := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+## library B2Level: 60 modules, 7519 lines
+# B2Level
+files: 60
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 49)
+     32 set_option linter.style.longLine
+     17 set_option maxHeartbeats
+### all set_option lines
+  B2Level/Cert.lean:12:set_option linter.style.longLine false
+  B2Level/Cert/P1.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P2.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P3.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P4.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P5.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P6.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P7.lean:5:set_option linter.style.longLine false
+  B2Level/Cert/P8.lean:5:set_option linter.style.longLine false
+  B2Level/Data.lean:5:set_option linter.style.longLine false
+  B2Level/Defs.lean:15:set_option linter.style.longLine false
+  B2Level/Items/AP1.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP1.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP2.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP2.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP3.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP3.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP4.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP4.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP5.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP5.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP6.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP6.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP7.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP7.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/AP8.lean:2:set_option linter.style.longLine false
+  B2Level/Items/AP8.lean:3:set_option maxHeartbeats 4000000
+  B2Level/Items/C09.lean:3:set_option linter.style.longLine false
+  B2Level/Items/C09.lean:4:set_option maxHeartbeats 4000000
+  B2Level/Items/F02.lean:3:set_option linter.style.longLine false
+  B2Level/Items/K01.lean:3:set_option linter.style.longLine false
+  B2Level/Items/K02.lean:3:set_option linter.style.longLine false
+  B2Level/Items/X01.lean:3:set_option linter.style.longLine false
+  B2Level/SkelCarry.lean:5:set_option linter.style.longLine false
+  B2Level/SkelFar.lean:5:set_option linter.style.longLine false
+  B2Level/SkelLad.lean:7:set_option linter.style.longLine false
+  B2Level/SkelPoly.lean:6:set_option linter.style.longLine false
+  B2Level/SkelPoly.lean:81:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:89:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:97:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:105:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:113:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:121:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:129:set_option maxHeartbeats 4000000 in
+  B2Level/SkelPoly.lean:137:set_option maxHeartbeats 4000000 in
+  B2Level/SkelTL.lean:5:set_option linter.style.longLine false
+  B2Level/Skeleton.lean:5:set_option linter.style.longLine false
+  B2Level/Statements.lean:12:set_option linter.style.longLine false
+  B2Level/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 41)
+  B2Level/Items/C02.lean:44:  decide +kernel
+  B2Level/Items/C02.lean:48:  decide +kernel
+  B2Level/Items/C02.lean:85:  have h00 : ((0 : ℤ), (0 : ℤ)) ∈ relStates := by decide +kernel
+  B2Level/Items/C04.lean:62:      have h00 : ((0 : ℤ), (0 : ℤ)) ∈ relStates := by decide +kernel
+  B2Level/Items/C09.lean:86:  decide +kernel
+  B2Level/Items/C09.lean:104:    decide +kernel
+  B2Level/Items/C09.lean:105:  have hnd : ((List.range 21).map fun t : ℕ => (t : ℤ) - 10).Nodup := by decide +kernel
+  B2Level/Items/C09.lean:158:    have h60 : repStates.length = 60 := by decide +kernel
+  B2Level/Items/C10.lean:9:  decide +kernel
+  B2Level/Items/C10.lean:14:  decide +kernel
+  B2Level/Items/C10.lean:19:  decide +kernel
+  B2Level/Items/C10.lean:23:  decide +kernel
+  B2Level/Items/D01.lean:5:  decide +kernel
+  B2Level/Items/D02.lean:5:  decide +kernel
+  B2Level/Items/D03.lean:5:  decide +kernel
+  B2Level/Items/D04.lean:5:  decide +kernel
+  B2Level/Items/D05.lean:5:  decide +kernel
+  B2Level/Items/D06.lean:5:  decide +kernel
+  B2Level/Items/D07.lean:5:  decide +kernel
+  B2Level/Items/D08.lean:5:  decide +kernel
+  B2Level/Items/D09.lean:5:  decide +kernel
+  B2Level/Items/D10.lean:5:  decide +kernel
+  B2Level/SkelCarry.lean:28:  have hO : ((0, 0) : ℤ × ℤ) ∈ relStates := by decide +kernel
+  B2Level/SkelTL.lean:139:  have hO : ((0, 0) : ℤ × ℤ) ∈ relStates := by decide +kernel
+  B2Level/TestStatements.lean:19:example : palSet 1 = {5, 7} := by decide +kernel
+  B2Level/TestStatements.lean:20:example : palSet 2 = {17, 31} := by decide +kernel
+  B2Level/TestStatements.lean:21:example : palSet 3 = {65, 73, 85, 107, 119, 127} := by decide +kernel
+  B2Level/TestStatements.lean:42:example : ∀ u ∈ B3Block.box 2 4, Wn 4 4 u = 0 → u = 0 := by decide +kernel
+  B2Level/TestStatements.lean:44:example : relStates.card = 119 := by decide +kernel
+  B2Level/TestStatements.lean:46:    2 ∣ q.1.1 + q.2 ∧ ((q.1.1 + q.2) / 2, 2 * q.1.2 + q.2) ∈ relStates).card = 629 := by decide +kernel
+  B2Level/TestStatements.lean:47:example : relStates = repStates.toFinset ∪ (repStates.map fun s => -s).toFinset := by decide +kernel
+  B2Level/TestStatements.lean:48:example : relStates.filter (fun s => s.1 + 2 * s.2 = 0) = {(0, 0), (6, -3), (-6, 3)} := by decide +kernel
+  B2Level/TestStatements.lean:49:example : (rowsN.map List.length).sum = 319 ∧ rowsN.length = 60 := by decide +kernel
+  B2Level/TestStatements.lean:55:example : levels.length = 143 := by decide +kernel
+  B2Level/TestStatements.lean:58:example : certOK uniL.g { cert1 with p0 := 10400 } = false := by decide +kernel
+  B2Level/TestStatements.lean:60:example : certOK uniL.g { cert8 with p0 := 17000 } = false := by decide +kernel
+  B2Level/TestStatements.lean:62:example : certOK uniL.g { cert8 with rungs := cert8.rungs.dropLast } = false := by decide +kernel
+  B2Level/TestStatements.lean:63:example : certOK uniL.g { cert8 with rungs := cert8.rungs.eraseIdx 8 } = false := by decide +kernel
+  B2Level/TestStatements.lean:65:example : certOK uniL.g { cert8 with z := cert8.z.set 5 770000 } = false := by decide +kernel
+  B2Level/TestStatements.lean:67:example : certOK uniL.g { cert4 with lz := cert4.lz.map (· + 10 ^ 7) } = false := by decide +kernel
+  B2Level/TestStatements.lean:69:example : (cert8.rungs.map fun r => levelOK { r.lev with g := r.lev.g * 9 / 10 }).any id = false := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 1)
+      1 @[irreducible]
+
+## library B2Cons: 41 modules, 7381 lines
+# B2Cons
+files: 41
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 18)
+     14 set_option linter.style.longLine
+      1 set_option linter.unusedVariables
+      3 set_option maxHeartbeats
+### all set_option lines
+  B2Cons/Defs.lean:13:set_option linter.style.longLine false
+  B2Cons/Items/W01.lean:4:set_option linter.style.longLine false
+  B2Cons/Items/W02.lean:4:set_option linter.style.longLine false
+  B2Cons/Items/W03.lean:5:set_option linter.style.longLine false
+  B2Cons/Items/W04.lean:4:set_option linter.style.longLine false
+  B2Cons/Shape.lean:8:set_option linter.style.longLine false
+  B2Cons/Shape.lean:9:set_option linter.unusedVariables false
+  B2Cons/Shape.lean:37:set_option linter.style.longLine false
+  B2Cons/Shape.lean:407:set_option maxHeartbeats 4000000 in
+  B2Cons/Shape.lean:675:set_option maxHeartbeats 4000000 in
+  B2Cons/SkelAP.lean:5:set_option linter.style.longLine false
+  B2Cons/SkelDich.lean:9:set_option linter.style.longLine false
+  B2Cons/SkelSq.lean:5:set_option linter.style.longLine false
+  B2Cons/SkelTL.lean:7:set_option linter.style.longLine false
+  B2Cons/SkelTL.lean:140:set_option maxHeartbeats 2000000 in
+  B2Cons/SkelW.lean:5:set_option linter.style.longLine false
+  B2Cons/Statements.lean:11:set_option linter.style.longLine false
+  B2Cons/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 15)
+  B2Cons/SkelTL.lean:69:  have hO : ((0, 0) : ℤ × ℤ) ∈ B2Level.relStates := by decide +kernel
+  B2Cons/TestStatements.lean:16:example : (range 34).filter BinPal = {0, 1, 3, 5, 7, 9, 15, 17, 21, 27, 31, 33} := by decide +kernel
+  B2Cons/TestStatements.lean:19:example : (Ico (2 ^ 4) (2 ^ 5)).filter BinPal = {17, 21, 27, 31} := by decide +kernel
+  B2Cons/TestStatements.lean:20:example : ∀ N ∈ range 5, ((Ico (2 ^ (2 * N)) (2 ^ (2 * N + 1))).filter BinPal).card = 2 ^ N := by decide +kernel
+  B2Cons/TestStatements.lean:39:example : ∀ n < 1000, (Nat.digits 2 n).length / 50 = 0 := by decide +kernel
+  B2Cons/TestStatements.lean:43:example : (univ : Finset (Idx 1 1)).card = 64 := by decide +kernel
+  B2Cons/TestStatements.lean:44:example : (univ.image (apVal 1 1)).card = 36 := by decide +kernel
+  B2Cons/TestStatements.lean:45:example : ∀ t : Idx 1 1, 2 ^ 8 ≤ apVal 1 1 t ∧ apVal 1 1 t < 2 ^ 9 ∧ ¬ 2 ∣ apVal 1 1 t := by decide +kernel
+  B2Cons/TestStatements.lean:46:example : ∀ t : Idx 1 1, ∃ w ∈ (Ico (2 ^ 8) (2 ^ 9)).filter BinPal, apVal 1 1 t / 2 ^ 3 = w / 2 ^ 3 := by decide +kernel
+  B2Cons/TestStatements.lean:47:example : ∀ t : Idx 1 1, (univ.filter fun t' : Idx 1 1 => apVal 1 1 t' = apVal 1 1 t).card ≤ 4 := by decide +kernel
+  B2Cons/TestStatements.lean:48:example : cnt (apVal 1 1) 1 = 42 := by decide +kernel
+  B2Cons/TestStatements.lean:53:example : Dich 2 := Or.inl (by decide +kernel)
+  B2Cons/TestStatements.lean:54:example : Dich 30 := Or.inl (by decide +kernel)
+  B2Cons/TestStatements.lean:100:example : primesIn 8 = {11, 13} := by decide +kernel
+  B2Cons/TestStatements.lean:101:example : coreN 2000 = 1920 ∧ freeM 2000 = 78 := by decide +kernel
+## local/global instances (total 1)
+  B2Cons/Defs.lean:27:instance : DecidablePred BinPal := fun n => by unfold BinPal; infer_instance
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+## library SmallBases: 7 modules, 976 lines
+# SmallBases
+files: 7
+## forbidden-token scan
+### sorry: 22 hits
+  SmallBases/Audit/Challenge.lean:10:  sorry
+  SmallBases/Audit/Challenge.lean:16:  sorry
+  SmallBases/Audit/Challenge.lean:26:  sorry
+  SmallBases/Audit/Challenge.lean:32:  sorry
+  SmallBases/Audit/Challenge.lean:38:  sorry
+  SmallBases/Audit/Challenge.lean:48:  sorry
+  SmallBases/Audit/Challenge.lean:54:  sorry
+  SmallBases/Audit/Challenge.lean:60:  sorry
+  SmallBases/Audit/Challenge.lean:70:  sorry
+  SmallBases/Audit/Challenge.lean:82:  sorry
+  SmallBases/Audit/Challenge.lean:93:  sorry
+  SmallBases/Audit/Challenge.lean:105:  sorry
+  SmallBases/Audit/Challenge.lean:115:  sorry
+  SmallBases/Audit/Challenge.lean:129:  sorry
+  SmallBases/Audit/Challenge.lean:140:  sorry
+  SmallBases/Audit/Challenge.lean:154:  sorry
+  SmallBases/Audit/Challenge.lean:161:  sorry
+  SmallBases/Audit/Challenge.lean:173:  sorry
+  SmallBases/Audit/Challenge.lean:182:  sorry
+  SmallBases/Audit/Challenge.lean:191:  sorry
+  SmallBases/Audit/Challenge.lean:204:  sorry
+  SmallBases/Audit/Challenge.lean:214:  sorry
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 1)
+      1 set_option linter.style.longLine
+### all set_option lines
+  SmallBases/Base2.lean:24:set_option linter.style.longLine false
+## decide +kernel (total 0)
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+closure of SmallBases.Final: 692 modules; by library: {'B3Block': 84, 'B3High': 49, 'B3Level': 36, 'B4Block': 23, 'B4Level': 27, 'B2Level': 59, 'B2Cons': 40, 'SmallBases': 5, 'Omega3': 128, 'Palprimes': 241, 'KappaOmega2': 0, 'Audit': 0}
+external imports in closure: ['Mathlib', 'Mathlib.Data.Int.Notation', 'Mathlib.Data.List.Basic', 'Mathlib.Data.Nat.Notation', 'Mathlib.Tactic']
+new modules outside that closure: ['B2Cons.TestStatements', 'B2Level.TestStatements', 'B3Block.TestStatements', 'B3High.TestStatements', 'B3Level.TestStatements', 'B4Block.TestStatements', 'B4Level.TestStatements', 'SmallBases.Audit.Challenge', 'SmallBases.Audit.Solution']
+depth SmallBases.Final: 32 Solution: 33 Omega3.Final 21
+### old-library modules in closure
+   Omega3.Corollaries
+   Omega3.Defs
+   Omega3.DefsSieve
+   Omega3.Final
+   Omega3.Items.L01
+   Omega3.Items.L02
+   Omega3.Items.L03
+   Omega3.Items.L04
+   Omega3.Items.L04_Gen
+   Omega3.Items.L05
+   Omega3.Items.L05_Gen
+   Omega3.Items.L06
+   Omega3.Items.L07
+   Omega3.Items.L07_Fej
+   Omega3.Items.L07_Gen
+   Omega3.Items.L08
+   Omega3.Items.L09
+   Omega3.Items.L10
+   Omega3.Items.L11
+   Omega3.Items.L12
+   Omega3.Items.L13
+   Omega3.Items.L14
+   Omega3.Items.L15
+   Omega3.Items.L16
+   Omega3.Items.L16_tent
+   Omega3.Items.L17
+   Omega3.Items.M01
+   Omega3.Items.M01_Core
+   Omega3.Items.M02
+   Omega3.Items.M02_A
+   Omega3.Items.M02_C
+   Omega3.Items.M02_D
+   Omega3.Items.M02_E
+   Omega3.Items.M02_G
+   Omega3.Items.M02_I
+   Omega3.Items.M02_L
+   Omega3.Items.M02_P
+   Omega3.Items.M02_R
+   Omega3.Items.M02_S
+   Omega3.Items.M03
+   Omega3.Items.M04
+   Omega3.Items.M04_Band
+   Omega3.Items.M05
+   Omega3.Items.M05_Core
+   Omega3.Items.M06
+   Omega3.Items.M06_Comb
+   Omega3.Items.M07
+   Omega3.Items.M07_Chi
+   Omega3.Items.M07_Exact
+   Omega3.Items.M08
+   Omega3.Items.M08_Comb
+   Omega3.Items.M09
+   Omega3.Items.M10
+   Omega3.Items.M10_Analytic
+   Omega3.Items.M10_Bridge
+   Omega3.Items.M10_Buch
+   Omega3.Items.M10_Comb
+   Omega3.Items.M10_Defs
+   Omega3.Items.M10_Exact
+   Omega3.Items.M10_L
+   Omega3.Items.M10_P2
+   Omega3.Items.M10_Regroup
+   Omega3.Items.M10_Rosser
+   Omega3.Items.M10_Sets
+   Omega3.Items.M10_U
+   Omega3.Items.M10_X
+   Omega3.Items.M10_XB
+   Omega3.Items.M11
+   Omega3.Items.M11_A
+   Omega3.Items.M11_B
+   Omega3.Items.M12
+   Omega3.Items.M12_Base
+   Omega3.Items.M12_Crude
+   Omega3.Items.M12_Data
+   Omega3.Items.M12_G
+   Omega3.Items.M12_KC
+   Omega3.Items.M12_KF
+   Omega3.Items.M12_Lists
+   Omega3.Items.M12_Lit
+   Omega3.Items.M12_Sem
+   Omega3.Items.M13
+   Omega3.Items.M13_H
+   Omega3.Items.Q01
+   Omega3.Items.Q02
+   Omega3.Items.Q03
+   Omega3.Items.Q04
+   Omega3.Items.S01
+   Omega3.Items.S02
+   Omega3.Items.S02_Base
+   Omega3.Items.S02_Fixed
+   Omega3.Items.S03
+   Omega3.Items.S04
+   Omega3.Items.S04_Base
+   Omega3.Items.S05
+   Omega3.Items.S06
+   Omega3.Items.S07
+   Omega3.Items.S07_Base
+   Omega3.Items.S08
+   Omega3.Items.S08_A
+   Omega3.Items.S08_E
+   Omega3.Items.S08_G
+   Omega3.Items.S08_L
+   Omega3.Items.S08_P
+   Omega3.Items.S08_S
+   Omega3.Items.S09
+   Omega3.Items.S10
+   Omega3.Items.S10_Band
+   Omega3.Items.S10_Box
+   Omega3.Items.S10_Check
+   Omega3.Items.S10_Chk
+   Omega3.Items.S10_Cost
+   Omega3.Items.S10_Data
+   Omega3.Items.S10_Glue
+   Omega3.Items.S10_Log
+   Omega3.Items.S10_Mono
+   Omega3.Items.S10_Real
+   Omega3.Items.S11
+   Omega3.Items.S11_Core
+   Omega3.Items.S12
+   Omega3.Items.S12_Core
+   Omega3.Items.S13
+   Omega3.Items.S14
+   Omega3.Items.S15
+   Omega3.SkelLevel
+   Omega3.SkelMain
+   Omega3.SkelSieve
+   Omega3.Skeleton
+   Omega3.Statements
+   Palprimes.AlmostPrime.OmegaLeFive
+   Palprimes.Defs
+   Palprimes.Digits.LemmaThree
+   Palprimes.Digits.Palindromes
+   Palprimes.E1.Boundary
+   Palprimes.E1.Constants
+   Palprimes.E1.Cont
+   Palprimes.E1.Finite
+   Palprimes.E1.HFun
+   Palprimes.E1.Ident
+   Palprimes.E1.IintRec
+   Palprimes.E1.Main
+   Palprimes.E1.Mertens
+   Palprimes.E1.PrimeSum1
+   Palprimes.E1.Series
+   Palprimes.E1.Tail
+   Palprimes.ExpSum.ColBound
+   Palprimes.ExpSum.Collision
+   Palprimes.ExpSum.Farey
+   Palprimes.ExpSum.LargeSieve
+   Palprimes.Greaves.Brun
+   Palprimes.Greaves.Lemma31
+   Palprimes.Greaves.Lemma32
+   Palprimes.Greaves.Remainder
+   Palprimes.Greaves.Sieve
+   Palprimes.Greaves.Subsets
+   Palprimes.Level.DivisorBound
+   Palprimes.Level.Level
+   Palprimes.MainTerm.AeCont
+   Palprimes.MainTerm.Approx2
+   Palprimes.MainTerm.Approx3
+   Palprimes.MainTerm.Chains
+   Palprimes.MainTerm.CoV
+   Palprimes.MainTerm.Comb
+   Palprimes.MainTerm.Decomp
+   Palprimes.MainTerm.Defs
+   Palprimes.MainTerm.E1
+   Palprimes.MainTerm.FchReg
+   Palprimes.MainTerm.HM
+   Palprimes.MainTerm.Identify
+   Palprimes.MainTerm.JR
+   Palprimes.MainTerm.Lemma52
+   Palprimes.MainTerm.Lemma52Comb
+   Palprimes.MainTerm.Lemma52Defs
+   Palprimes.MainTerm.Lemma52H
+   Palprimes.MainTerm.Limit
+   Palprimes.MainTerm.LogCoord
+   Palprimes.MainTerm.Mval
+   Palprimes.MainTerm.MvalPos
+   Palprimes.MainTerm.PrimeRiemann
+   Palprimes.MainTerm.Reduce
+   Palprimes.MainTerm.Regular
+   Palprimes.MainTerm.Simplex
+   Palprimes.MainTerm.Tuples
+   Palprimes.MainTerm.Tuples3
+   Palprimes.MainTerm.VB
+   Palprimes.Major.Fejer
+   Palprimes.Major.FejerTau
+   Palprimes.Major.LemmaL
+   Palprimes.Major.LemmaZ
+   Palprimes.Major.Trig
+   Palprimes.Major1D.Data
+   Palprimes.Major1D.Poly
+   Palprimes.Major1D.TL1Small
+   Palprimes.Major2D.B2
+   Palprimes.Major2D.B2C000
+   Palprimes.Major2D.B2C001
+   Palprimes.Major2D.B2C002
+   Palprimes.Major2D.B2C003
+   Palprimes.Major2D.B2C004
+   Palprimes.Major2D.B2C005
+   Palprimes.Major2D.B2C006
+   Palprimes.Major2D.B2C007
+   Palprimes.Major2D.B2C008
+   Palprimes.Major2D.B2C009
+   Palprimes.Major2D.B2C010
+   Palprimes.Major2D.B2C011
+   Palprimes.Major2D.B2C012
+   Palprimes.Major2D.B2C013
+   Palprimes.Major2D.B2C014
+   Palprimes.Major2D.B2C015
+   Palprimes.Major2D.B2C016
+   Palprimes.Major2D.B2C017
+   Palprimes.Major2D.B2C018
+   Palprimes.Major2D.B2C019
+   Palprimes.Major2D.B2C020
+   Palprimes.Major2D.B2C021
+   Palprimes.Major2D.B2C022
+   Palprimes.Major2D.B2C023
+   Palprimes.Major2D.B2C024
+   Palprimes.Major2D.B2C025
+   Palprimes.Major2D.B2C026
+   Palprimes.Major2D.B2C027
+   Palprimes.Major2D.B2C028
+   Palprimes.Major2D.B2C029
+   Palprimes.Major2D.B2C030
+   Palprimes.Major2D.B2C031
+   Palprimes.Major2D.B2C032
+   Palprimes.Major2D.B2C033
+   Palprimes.Major2D.B2C034
+   Palprimes.Major2D.B2C035
+   Palprimes.Major2D.B2C036
+   Palprimes.Major2D.B2C037
+   Palprimes.Major2D.B2C038
+   Palprimes.Major2D.B2C039
+   Palprimes.Major2D.B2C040
+   Palprimes.Major2D.B2C041
+   Palprimes.Major2D.B2C042
+   Palprimes.Major2D.B2C043
+   Palprimes.Major2D.B2C044
+   Palprimes.Major2D.B2C045
+   Palprimes.Major2D.B2C046
+   Palprimes.Major2D.B2C047
+   Palprimes.Major2D.B2C048
+   Palprimes.Major2D.B2C049
+   Palprimes.Major2D.B2C050
+   Palprimes.Major2D.B2C051
+   Palprimes.Major2D.B2C052
+   Palprimes.Major2D.B2C053
+   Palprimes.Major2D.B2C054
+   Palprimes.Major2D.B2C055
+   Palprimes.Major2D.B2C056
+   Palprimes.Major2D.B2C057
+   Palprimes.Major2D.B2C058
+   Palprimes.Major2D.B2C059
+   Palprimes.Major2D.B2C060
+   Palprimes.Major2D.B2C061
+   Palprimes.Major2D.B2C062
+   Palprimes.Major2D.B2C063
+   Palprimes.Major2D.B2C064
+   Palprimes.Major2D.B2C065
+   Palprimes.Major2D.B2C066
+   Palprimes.Major2D.B2C067
+   Palprimes.Major2D.B2C068
+   Palprimes.Major2D.B2C069
+   Palprimes.Major2D.B2C070
+   Palprimes.Major2D.B2C071
+   Palprimes.Major2D.B2C072
+   Palprimes.Major2D.B2C073
+   Palprimes.Major2D.B2C074
+   Palprimes.Major2D.B2C075
+   Palprimes.Major2D.B2C076
+   Palprimes.Major2D.B2C077
+   Palprimes.Major2D.B2C078
+   Palprimes.Major2D.B2C079
+   Palprimes.Major2D.B2C080
+   Palprimes.Major2D.B2C081
+   Palprimes.Major2D.B2C082
+   Palprimes.Major2D.B2C083
+   Palprimes.Major2D.B2C084
+   Palprimes.Major2D.B2C085
+   Palprimes.Major2D.B2C086
+   Palprimes.Major2D.B2C087
+   Palprimes.Major2D.B2C088
+   Palprimes.Major2D.B2C089
+   Palprimes.Major2D.B2C090
+   Palprimes.Major2D.B2C091
+   Palprimes.Major2D.B2C092
+   Palprimes.Major2D.B2C093
+   Palprimes.Major2D.B2C094
+   Palprimes.Major2D.B2C095
+   Palprimes.Major2D.B2C096
+   Palprimes.Major2D.B2C097
+   Palprimes.Major2D.B2C098
+   Palprimes.Major2D.B2C099
+   Palprimes.Major2D.B2C100
+   Palprimes.Major2D.B2C101
+   Palprimes.Major2D.B2C102
+   Palprimes.Major2D.B2C103
+   Palprimes.Major2D.B2C104
+   Palprimes.Major2D.B2C105
+   Palprimes.Major2D.B2C106
+   Palprimes.Major2D.B2C107
+   Palprimes.Major2D.B2C108
+   Palprimes.Major2D.B2C109
+   Palprimes.Major2D.B2C110
+   Palprimes.Major2D.B2Cfg
+   Palprimes.Major2D.B2Check
+   Palprimes.Major2D.B2Chunks
+   Palprimes.Major2D.B2Data
+   Palprimes.Major2D.B2Light
+   Palprimes.Major2D.B2Tab
+   Palprimes.Major2D.B2Tab00
+   Palprimes.Major2D.B2Tab01
+   Palprimes.Major2D.B2Tab02
+   Palprimes.Major2D.B2Tab03
+   Palprimes.Major2D.B2Tab04
+   Palprimes.Major2D.B2Tab05
+   Palprimes.Major2D.B2Tab06
+   Palprimes.Major2D.B2Tab07
+   Palprimes.Major2D.B2Tab08
+   Palprimes.Major2D.B2Tab09
+   Palprimes.Major2D.B2Tab10
+   Palprimes.Major2D.B3
+   Palprimes.Major2D.B3C000
+   Palprimes.Major2D.B3C001
+   Palprimes.Major2D.B3C002
+   Palprimes.Major2D.B3Cfg
+   Palprimes.Major2D.B3Check
+   Palprimes.Major2D.B3Chunks
+   Palprimes.Major2D.B3Data
+   Palprimes.Major2D.B3Light
+   Palprimes.Major2D.B3Tab
+   Palprimes.Major2D.Cell
+   Palprimes.Major2D.Chunk
+   Palprimes.Major2D.Code
+   Palprimes.Major2D.Comp
+   Palprimes.Major2D.Comp2
+   Palprimes.Major2D.Final
+   Palprimes.Major2D.Maj
+   Palprimes.Major2D.Sound
+   Palprimes.Major2D.Spec2
+   Palprimes.Major2D.Sym
+   Palprimes.Major2D.TabR
+   Palprimes.Major2D.Table
+   Palprimes.Major2D.Taylor
+   Palprimes.Major2D.Top
+   Palprimes.Omega4.Corollaries
+   Palprimes.Omega4.Final
+   Palprimes.Omega4.Main
+   Palprimes.Omega4.Skeleton
+   Palprimes.Sieve.Assembly
+   Palprimes.Sieve.Bounds
+   Palprimes.Sieve.Certificate
+   Palprimes.Sieve.Combinatorics
+   Palprimes.Sieve.Intervals
+   Palprimes.Sieve.Numerics
+   Palprimes.Sieve.PrimeSums
+   Palprimes.Sieve.SelbergSum
+   Palprimes.Sieve.Totals
+   Palprimes.Sieve.Vendor.Mertens
+   Palprimes.Sieve.Vendor.Selberg
+   Palprimes.Sieve.Weighted
+   Palprimes.Squares.PropW
+   Palprimes.Squares.PropW2
+   Palprimes.Statements
+   Palprimes.TL1.Asymp
+   Palprimes.TL1.LevelTheta
+   Palprimes.TL1.Majorant
+   Palprimes.TL1.Ortho
+   Palprimes.TL1.PropC
+# Omega3 + Palprimes closure
+files: 369
+## forbidden-token scan
+### sorry: 3 hits
+  Omega3/Skeleton.lean:9:`skeleton : AllItems → MainTheorem ∧ MainCount`, sorry-free. The weighted sieve sum
+  Palprimes/AlmostPrime/OmegaLeFive.lean:8:This file has no `sorry`. It derives the main theorem from `level_piStar_weighted` (M10),
+  Palprimes/Defs.lean:7:Everything here is a definition; there are no `sorry`s in this file.
+### admit: 0 hits
+### axiom: 1 hits
+  Palprimes/MainTerm/E1.lean:15:It is a hypothesis of the conditional Ω ≤ 4 theorem, not an axiom.
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 3 hits
+  Palprimes/E1/Tail.lean:119:    -- the partial sum is at most `V(x_u) − V(c)`
+  Palprimes/Major/LemmaZ.lean:76:  -- partial products
+  Palprimes/Sieve/SelbergSum.lean:159:/-- Finite partial sums of `1/m` over `t`-factored numbers are below the Euler product. -/
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 1 hits
+  Palprimes/Sieve/Certificate.lean:32:macro "cert_tac" : tactic => `(tactic| norm_num [aR, vR, gR, aB, vB, gB, gQ, cIn, logub,
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 370)
+      1 set_option exponentiation.threshold
+     10 set_option linter.deprecated
+    191 set_option linter.style.longLine
+      1 set_option linter.unusedSectionVars
+     17 set_option maxHeartbeats
+    149 set_option maxRecDepth
+      1 set_option quotPrecheck
+### all set_option lines
+  Omega3/Corollaries.lean:10:set_option linter.style.longLine false
+  Omega3/Defs.lean:18:set_option linter.style.longLine false
+  Omega3/DefsSieve.lean:16:set_option linter.style.longLine false
+  Omega3/Items/L04_Gen.lean:8:set_option linter.style.longLine false
+  Omega3/Items/L05_Gen.lean:8:set_option linter.style.longLine false
+  Omega3/Items/L08.lean:20:set_option linter.style.longLine false
+  Omega3/Items/L09.lean:15:set_option linter.style.longLine false
+  Omega3/Items/L10.lean:128:set_option maxHeartbeats 1000000 in
+  Omega3/Items/L12.lean:13:set_option linter.style.longLine false
+  Omega3/Items/L14.lean:9:set_option linter.style.longLine false
+  Omega3/Items/L15.lean:130:set_option maxHeartbeats 1000000 in
+  Omega3/Items/M01.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M01_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02.lean:66:set_option maxHeartbeats 8000000 in
+  Omega3/Items/M02_A.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_C.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_D.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_E.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_G.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_I.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_L.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_P.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_R.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_S.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M04.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M04_Band.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M04_Band.lean:291:set_option maxHeartbeats 2000000 in
+  Omega3/Items/M05.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M05.lean:48:set_option maxRecDepth 20000 in
+  Omega3/Items/M05_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M06.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M06_Comb.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M07.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M07.lean:13:set_option linter.deprecated false
+  Omega3/Items/M07.lean:14:set_option maxRecDepth 100000
+  Omega3/Items/M07.lean:171:set_option maxHeartbeats 2000000 in
+  Omega3/Items/M07_Chi.lean:13:set_option linter.style.longLine false
+  Omega3/Items/M07_Exact.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M07_Exact.lean:12:set_option linter.deprecated false
+  Omega3/Items/M08.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M08_Comb.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M09.lean:17:set_option linter.style.longLine false
+  Omega3/Items/M10_Analytic.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_Bridge.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M10_Buch.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M10_Comb.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M10_Defs.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M10_Exact.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_L.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_P2.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_Regroup.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_Rosser.lean:14:set_option linter.style.longLine false
+  Omega3/Items/M10_Sets.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_U.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_X.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M10_XB.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M11.lean:14:set_option linter.style.longLine false
+  Omega3/Items/M11.lean:15:set_option linter.deprecated false
+  Omega3/Items/M11.lean:16:set_option maxHeartbeats 1000000
+  Omega3/Items/M11.lean:17:set_option maxRecDepth 100000
+  Omega3/Items/M11_A.lean:21:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:22:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:179:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:180:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:557:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:558:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:930:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1276:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1277:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1416:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1417:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1533:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1534:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1797:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1798:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1987:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:13:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:643:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:652:set_option maxHeartbeats 1000000 in
+  Omega3/Items/M12.lean:16:set_option linter.style.longLine false
+  Omega3/Items/M12.lean:233:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_Base.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M12_Crude.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M12_Data.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M12_G.lean:15:set_option linter.style.longLine false
+  Omega3/Items/M12_KC.lean:8:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_KF.lean:8:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_Lists.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M12_Sem.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M13.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M13_H.lean:9:set_option linter.style.longLine false
+  Omega3/Items/Q02.lean:8:set_option linter.style.longLine false
+  Omega3/Items/Q04.lean:179:set_option maxHeartbeats 800000 in
+  Omega3/Items/Q04.lean:342:set_option maxHeartbeats 8000000 in
+  Omega3/Items/S01.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S02_Base.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S02_Fixed.lean:16:set_option linter.style.longLine false
+  Omega3/Items/S04.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S04_Base.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S05.lean:16:set_option linter.style.longLine false
+  Omega3/Items/S07.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S07_Base.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S08.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S08.lean:49:set_option maxHeartbeats 4000000 in
+  Omega3/Items/S08_A.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S08_E.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S08_G.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_L.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_P.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_S.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S09.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S10.lean:14:set_option linter.style.longLine false
+  Omega3/Items/S10_Band.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Box.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Check.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Chk.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Chk.lean:13:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:15:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:17:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:19:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:21:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Cost.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Data.lean:5:set_option linter.style.longLine false
+  Omega3/Items/S10_Glue.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Log.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Mono.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Real.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S11.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S11.lean:415:set_option maxRecDepth 20000 in
+  Omega3/Items/S11_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S12.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S12_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S13.lean:9:set_option linter.style.longLine false
+  Omega3/SkelLevel.lean:13:set_option linter.style.longLine false
+  Omega3/SkelMain.lean:14:set_option linter.style.longLine false
+  Omega3/SkelMain.lean:69:set_option maxHeartbeats 4000000 in
+  Omega3/SkelSieve.lean:13:set_option linter.style.longLine false
+  Omega3/SkelSieve.lean:57:set_option maxHeartbeats 4000000 in
+  Omega3/Skeleton.lean:15:set_option linter.style.longLine false
+  Omega3/Skeleton.lean:40:set_option maxHeartbeats 4000000 in
+  Omega3/Statements.lean:12:set_option linter.style.longLine false
+  Palprimes/Digits/Palindromes.lean:9:set_option linter.style.longLine false
+  Palprimes/E1/Boundary.lean:19:set_option linter.style.longLine false
+  Palprimes/E1/Constants.lean:4:set_option linter.style.longLine false
+  Palprimes/E1/Cont.lean:3:set_option linter.style.longLine false
+  Palprimes/E1/Finite.lean:26:set_option linter.style.longLine false
+  Palprimes/E1/HFun.lean:18:set_option linter.style.longLine false
+  Palprimes/E1/Ident.lean:5:set_option linter.style.longLine false
+  Palprimes/E1/IintRec.lean:16:set_option linter.style.longLine false
+  Palprimes/E1/Main.lean:5:set_option linter.style.longLine false
+  Palprimes/E1/Mertens.lean:14:set_option linter.style.longLine false
+  Palprimes/E1/PrimeSum1.lean:26:set_option linter.style.longLine false
+  Palprimes/E1/Series.lean:3:set_option linter.style.longLine false
+  Palprimes/E1/Tail.lean:5:set_option linter.style.longLine false
+  Palprimes/ExpSum/ColBound.lean:12:set_option linter.style.longLine false
+  Palprimes/ExpSum/Farey.lean:15:set_option linter.style.longLine false
+  Palprimes/ExpSum/LargeSieve.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Brun.lean:12:set_option linter.style.longLine false
+  Palprimes/Greaves/Lemma31.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Lemma32.lean:8:set_option linter.style.longLine false
+  Palprimes/Greaves/Remainder.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Sieve.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Subsets.lean:8:set_option linter.style.longLine false
+  Palprimes/Level/DivisorBound.lean:9:set_option linter.style.longLine false
+  Palprimes/Level/Level.lean:13:set_option linter.style.longLine false
+  Palprimes/Level/Level.lean:488:set_option maxHeartbeats 1600000 in
+  Palprimes/MainTerm/AeCont.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx2.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx2.lean:162:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx3.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Chains.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/CoV.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/Comb.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Decomp.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Defs.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/E1.lean:21:set_option linter.style.longLine false
+  Palprimes/MainTerm/FchReg.lean:6:set_option linter.style.longLine false
+  Palprimes/MainTerm/HM.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/Identify.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/JR.lean:13:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52.lean:18:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52Comb.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52Defs.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52H.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Limit.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/LogCoord.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Mval.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/MvalPos.lean:5:set_option linter.style.longLine false
+  Palprimes/MainTerm/PrimeRiemann.lean:12:set_option linter.style.longLine false
+  Palprimes/MainTerm/Reduce.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Regular.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Simplex.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples3.lean:13:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples3.lean:234:set_option linter.style.longLine false
+  Palprimes/MainTerm/VB.lean:7:set_option linter.style.longLine false
+  Palprimes/Major/Fejer.lean:14:set_option linter.style.longLine false
+  Palprimes/Major/FejerTau.lean:11:set_option linter.style.longLine false
+  Palprimes/Major/LemmaL.lean:12:set_option linter.style.longLine false
+  Palprimes/Major/LemmaZ.lean:10:set_option linter.style.longLine false
+  Palprimes/Major/Trig.lean:10:set_option linter.style.longLine false
+  Palprimes/Major1D/Data.lean:10:set_option linter.style.longLine false
+  Palprimes/Major1D/Poly.lean:14:set_option linter.style.longLine false
+  Palprimes/Major1D/TL1Small.lean:15:set_option linter.style.longLine false
+  Palprimes/Major2D/B2.lean:11:set_option linter.style.longLine false
+  Palprimes/Major2D/B2.lean:12:set_option maxRecDepth 8000
+  Palprimes/Major2D/B2C000.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C001.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C002.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C003.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C004.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C005.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C006.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C007.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C008.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C009.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C010.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C011.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C012.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C013.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C014.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C015.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C016.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C017.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C018.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C019.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C020.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C021.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C022.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C023.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C024.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C025.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C026.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C027.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C028.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C029.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C030.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C031.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C032.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C033.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C034.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C035.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C036.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C037.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C038.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C039.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C040.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C041.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C042.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C043.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C044.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C045.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C046.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C047.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C048.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C049.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C050.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C051.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C052.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C053.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C054.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C055.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C056.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C057.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C058.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C059.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C060.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C061.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C062.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C063.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C064.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C065.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C066.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C067.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C068.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C069.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C070.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C071.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C072.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C073.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C074.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C075.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C076.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C077.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C078.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C079.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C080.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C081.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C082.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C083.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C084.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C085.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C086.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C087.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C088.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C089.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C090.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C091.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C092.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C093.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C094.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C095.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C096.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C097.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C098.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C099.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C100.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C101.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C102.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C103.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C104.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C105.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C106.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C107.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C108.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C109.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2C110.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B2Check.lean:8:set_option linter.style.longLine false
+  Palprimes/Major2D/B2Check.lean:12:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Light.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab00.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab01.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab02.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab03.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab04.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab05.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab06.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab07.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab08.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab09.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B2Tab10.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B3.lean:10:set_option linter.style.longLine false
+  Palprimes/Major2D/B3.lean:11:set_option maxRecDepth 8000
+  Palprimes/Major2D/B3C000.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B3C001.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B3C002.lean:7:set_option maxRecDepth 100000 in
+  Palprimes/Major2D/B3Check.lean:8:set_option linter.style.longLine false
+  Palprimes/Major2D/B3Check.lean:12:set_option maxRecDepth 100000
+  Palprimes/Major2D/B3Light.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/B3Tab.lean:8:set_option maxRecDepth 100000
+  Palprimes/Major2D/Cell.lean:5:set_option linter.style.longLine false
+  Palprimes/Major2D/Cell.lean:6:set_option maxRecDepth 8000
+  Palprimes/Major2D/Final.lean:7:set_option linter.style.longLine false
+  Palprimes/Major2D/Final.lean:8:set_option maxRecDepth 8000
+  Palprimes/Major2D/Maj.lean:10:set_option linter.style.longLine false
+  Palprimes/Major2D/Maj.lean:11:set_option maxRecDepth 8000
+  Palprimes/Major2D/Sound.lean:6:set_option linter.style.longLine false
+  Palprimes/Major2D/Sound.lean:599:set_option exponentiation.threshold 2000 in
+  Palprimes/Major2D/Sym.lean:12:set_option linter.style.longLine false
+  Palprimes/Major2D/Sym.lean:13:set_option maxRecDepth 8000
+  Palprimes/Major2D/Table.lean:6:set_option linter.style.longLine false
+  Palprimes/Major2D/Table.lean:7:set_option maxRecDepth 8000
+  Palprimes/Major2D/Table.lean:178:set_option maxHeartbeats 1000000 in
+  Palprimes/Major2D/Taylor.lean:8:set_option linter.style.longLine false
+  Palprimes/Omega4/Corollaries.lean:14:set_option linter.style.longLine false
+  Palprimes/Omega4/Final.lean:15:set_option linter.style.longLine false
+  Palprimes/Omega4/Main.lean:16:set_option linter.style.longLine false
+  Palprimes/Omega4/Skeleton.lean:10:set_option linter.style.longLine false
+  Palprimes/Sieve/Certificate.lean:35:set_option linter.unusedSectionVars false
+  Palprimes/Sieve/Vendor/Selberg.lean:106:set_option quotPrecheck false
+  Palprimes/Squares/PropW.lean:14:set_option linter.style.longLine false
+  Palprimes/Squares/PropW2.lean:5:set_option linter.style.longLine false
+  Palprimes/TL1/Asymp.lean:13:set_option linter.style.longLine false
+  Palprimes/TL1/Asymp.lean:265:set_option maxHeartbeats 4000000 in
+  Palprimes/TL1/LevelTheta.lean:8:set_option linter.style.longLine false
+  Palprimes/TL1/LevelTheta.lean:241:set_option maxHeartbeats 4000000 in
+  Palprimes/TL1/Majorant.lean:13:set_option linter.style.longLine false
+  Palprimes/TL1/Ortho.lean:7:set_option linter.style.longLine false
+  Palprimes/TL1/PropC.lean:9:set_option linter.style.longLine false
+## decide +kernel (total 394)
+  Omega3/Items/L04.lean:8:theorem l04_hF : chkP (Fpoly g6list 6 P6list 3) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L04.lean:10:theorem l04_hP : chkP (Ppoly P6list 3) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L05.lean:8:theorem l05_hF : chkP (Fpoly g8list 8 P8list 5) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L05.lean:10:theorem l05_hP : chkP (Ppoly P8list 5) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/M12.lean:33:  hN := by decide +kernel
+  Omega3/Items/M12.lean:34:  hSY := by decide +kernel
+  Omega3/Items/M12.lean:35:  hSH := by decide +kernel
+  Omega3/Items/M12.lean:36:  hS3 := by decide +kernel
+  Omega3/Items/M12.lean:38:  side := by decide +kernel
+  Omega3/Items/M12.lean:44:  hN := by decide +kernel
+  Omega3/Items/M12.lean:45:  hSY := by decide +kernel
+  Omega3/Items/M12.lean:46:  hSH := by decide +kernel
+  Omega3/Items/M12.lean:47:  hS3 := by decide +kernel
+  Omega3/Items/M12.lean:49:  side := by decide +kernel
+  Omega3/Items/M12.lean:144:lemma xiQ_last : xiQ 307 < 1 / 4 := by decide +kernel
+  Omega3/Items/M12.lean:145:lemma xiQ_top : 1 / 4 ≤ xiQ 308 := by decide +kernel
+  Omega3/Items/M12.lean:235:  decide +kernel
+  Omega3/Items/M12.lean:245:  · decide +kernel
+  Omega3/Items/M12.lean:246:  · decide +kernel
+  Omega3/Items/M12_KC.lean:9:theorem restC_eq : restC = restLit := by decide +kernel
+  Omega3/Items/M12_KF.lean:9:theorem h2F_eq : h2F = h2Lit := by decide +kernel
+  Omega3/Items/S10_Chk.lean:5:# S10 helpers, part 9: the kernel checks of the five bands (`decide +kernel`, Nat/Int arithmetic only)
+  Omega3/Items/S10_Chk.lean:14:theorem chk0 : bandChk (dEdges.headD 0) (dMs0.headD 0) dEdges.tail dMs0.tail dSg 1 3 10254 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:16:theorem chk1 : bandChk (dEdges.headD 0) (dMs1.headD 0) dEdges.tail dMs1.tail dSg 3917 10000 8163 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:18:theorem chk2 : bandChk (dEdges.headD 0) (dMs2.headD 0) dEdges.tail dMs2.tail dSg 9 20 5962 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:20:theorem chk3 : bandChk (dEdges.headD 0) (dMs3.headD 0) dEdges.tail dMs3.tail dSg 1271 2500 3555 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:22:theorem chk4 : bandChk (dEdges.headD 0) (dMs4.headD 0) dEdges.tail dMs4.tail dSg 5667 10000 1381 = true := by decide +kernel
+  Palprimes/MainTerm/MvalPos.lean:581:theorem A3Q_le : A3Q ≤ 2187 / 100000 := by decide +kernel
+  Palprimes/MainTerm/MvalPos.lean:583:theorem A4Q_le : A4Q ≤ 137 / 100000 := by decide +kernel
+  Palprimes/Major/FejerTau.lean:61:theorem tauAll_ok : tauAll 118 = true := by decide +kernel
+  Palprimes/Major/LemmaL.lean:360:theorem regC_ok : regC = true := by decide +kernel
+  Palprimes/Major/LemmaL.lean:361:theorem intOK_ok : intOK = true := by decide +kernel
+  Palprimes/Major/LemmaL.lean:362:theorem cells_ok : cellRec 20 1 35 100 = true := by decide +kernel
+  Palprimes/Major1D/Data.lean:50:  decide +kernel
+  Palprimes/Major1D/Data.lean:52:theorem A4 : qev (mkPT 4 cs4) 1 = (4508764286329902 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/Data.lean:75:  decide +kernel
+  Palprimes/Major1D/Data.lean:77:theorem A5 : qev (mkPT 5 cs5) 1 = (4519807413965876 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/Data.lean:104:  decide +kernel
+  Palprimes/Major1D/Data.lean:106:theorem A6 : qev (mkPT 6 cs6) 1 = (4525595413559303 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/Data.lean:134:  decide +kernel
+  Palprimes/Major1D/Data.lean:136:theorem A7 : qev (mkPT 7 cs7) 1 = (4531395753848208 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/Data.lean:166:  decide +kernel
+  Palprimes/Major1D/Data.lean:168:theorem A8 : qev (mkPT 8 cs8) 1 = (4537200419718910 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/Data.lean:200:  decide +kernel
+  Palprimes/Major1D/Data.lean:202:theorem A9 : qev (mkPT 9 cs9) 1 = (4537328196579274 : ℚ) / 2 ^ 52 := by decide +kernel
+  Palprimes/Major1D/TL1Small.lean:273:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major1D/TL1Small.lean:277:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major1D/TL1Small.lean:281:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major1D/TL1Small.lean:285:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major1D/TL1Small.lean:289:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major1D/TL1Small.lean:293:      (by decide +kernel) (by norm_num) (by norm_num) (by decide +kernel)
+  Palprimes/Major2D/B2C000.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C001.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C002.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C003.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C004.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C005.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C006.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C007.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C008.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C009.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C010.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C011.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C012.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C013.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C014.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C015.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C016.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C017.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C018.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C019.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C020.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C021.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C022.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C023.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C024.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C025.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C026.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C027.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C028.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C029.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C030.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C031.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C032.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C033.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C034.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C035.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C036.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C037.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C038.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C039.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C040.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C041.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C042.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C043.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C044.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C045.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C046.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C047.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C048.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C049.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C050.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C051.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C052.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C053.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C054.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C055.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C056.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C057.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C058.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C059.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C060.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C061.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C062.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C063.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C064.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C065.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C066.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C067.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C068.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C069.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C070.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C071.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C072.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C073.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C074.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C075.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C076.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C077.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C078.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C079.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C080.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C081.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C082.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C083.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C084.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C085.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C086.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C087.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C088.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C089.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C090.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C091.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C092.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C093.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C094.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C095.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C096.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C097.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C098.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C099.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C100.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C101.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C102.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C103.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C104.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C105.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C106.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C107.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C108.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C109.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2C110.lean:9:    (fun jk => checkRec cfg2 cfg2.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B2Chunks.lean:121:theorem chainOK2 : chainOK 0 chunks2 L2.length = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:10:theorem U2_2_ok : u2Chk U2_2 1000 = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:11:theorem V2_ok : vChk V2 1000 = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:12:theorem cover2 : coverOK 192 64 G2 L2 = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:13:theorem shiftT2 : ∀ ac ∈ shifts2, shiftOK T2terms ac.1 ac.2 3 0 = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:15:  decide +kernel
+  Palprimes/Major2D/B2Light.lean:16:theorem swapT2 : (T2terms.map (fun t => nrmT (swpT t))).Perm T2terms := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:17:theorem swapF2 : facs2.map (fun f => (f.1.map (fun t => nrmT (swpT t)), f.2)) = facs2.reverse := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:18:theorem nodup2 : (T2full.map Prod.fst).Nodup := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:19:theorem perm2 : (T2terms.flatMap expandH).Perm T2full := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:20:theorem even2 : evenOK T2terms = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:21:theorem L2lt : ∀ jk ∈ L2, jk.2 < 192 := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:22:theorem G2ok : ∀ g ∈ G2, ((g.2.2.1 : ℤ), (g.2.2.2 : ℤ)) ∈ shifts2 ∧ g.2.2.1 < 3 ∧ g.2.2.2 < 3 := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:23:theorem bounds2 : ∀ e ∈ T2full, e.1.1.natAbs < 128 ∧ e.1.2.natAbs < 128 := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:24:theorem neg2 : ∀ e ∈ T2full, ((-e.1.1, -e.1.2), e.2) ∈ T2full := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:25:theorem zero2 : ((0 : ℤ), (0 : ℤ)) ∈ T2full.map Prod.fst := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:26:theorem t00_2 : lk T2full (0, 0) = 358572778288936 := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:27:theorem A2 : (T2full.map Prod.snd).sum = 4504889504128116 := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:29:theorem cond2_2 : Nat.ble (condL 358572778288936 937500 2 3423025 1141) (condR 937500 2 1141) = true := by decide +kernel
+  Palprimes/Major2D/B2Light.lean:31:theorem cond3_2 : Nat.ble (condL 4504889504128116 300000 2 12 329) (condR 300000 2 329) = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:10:theorem tab2_0_0 : tabOKr 768 (tab2 0) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:11:theorem tab2_0_1 : tabOKr 768 (tab2 0) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:12:theorem tab2_1_0 : tabOKr 1536 (tab2 1) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:13:theorem tab2_1_1 : tabOKr 1536 (tab2 1) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:14:theorem tab2_1_2 : tabOKr 1536 (tab2 1) (384 * 2) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:15:theorem tab2_1_3 : tabOKr 1536 (tab2 1) (384 * 3) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:16:theorem tab2_2_0 : tabOKr 3072 (tab2 2) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:17:theorem tab2_2_1 : tabOKr 3072 (tab2 2) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:18:theorem tab2_2_2 : tabOKr 3072 (tab2 2) (384 * 2) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:19:theorem tab2_2_3 : tabOKr 3072 (tab2 2) (384 * 3) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:20:theorem tab2_2_4 : tabOKr 3072 (tab2 2) (384 * 4) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab00.lean:21:theorem tab2_2_5 : tabOKr 3072 (tab2 2) (384 * 5) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:10:theorem tab2_2_6 : tabOKr 3072 (tab2 2) (384 * 6) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:11:theorem tab2_2_7 : tabOKr 3072 (tab2 2) (384 * 7) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:12:theorem tab2_3_0 : tabOKr 6144 (tab2 3) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:13:theorem tab2_3_1 : tabOKr 6144 (tab2 3) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:14:theorem tab2_3_2 : tabOKr 6144 (tab2 3) (384 * 2) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:15:theorem tab2_3_3 : tabOKr 6144 (tab2 3) (384 * 3) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:16:theorem tab2_3_4 : tabOKr 6144 (tab2 3) (384 * 4) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:17:theorem tab2_3_5 : tabOKr 6144 (tab2 3) (384 * 5) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:18:theorem tab2_3_6 : tabOKr 6144 (tab2 3) (384 * 6) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:19:theorem tab2_3_7 : tabOKr 6144 (tab2 3) (384 * 7) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:20:theorem tab2_3_8 : tabOKr 6144 (tab2 3) (384 * 8) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab01.lean:21:theorem tab2_3_9 : tabOKr 6144 (tab2 3) (384 * 9) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:10:theorem tab2_3_10 : tabOKr 6144 (tab2 3) (384 * 10) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:11:theorem tab2_3_11 : tabOKr 6144 (tab2 3) (384 * 11) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:12:theorem tab2_3_12 : tabOKr 6144 (tab2 3) (384 * 12) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:13:theorem tab2_3_13 : tabOKr 6144 (tab2 3) (384 * 13) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:14:theorem tab2_3_14 : tabOKr 6144 (tab2 3) (384 * 14) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:15:theorem tab2_3_15 : tabOKr 6144 (tab2 3) (384 * 15) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:16:theorem tab2_4_0 : tabOKr 12288 (tab2 4) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:17:theorem tab2_4_1 : tabOKr 12288 (tab2 4) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:18:theorem tab2_4_2 : tabOKr 12288 (tab2 4) (384 * 2) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:19:theorem tab2_4_3 : tabOKr 12288 (tab2 4) (384 * 3) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:20:theorem tab2_4_4 : tabOKr 12288 (tab2 4) (384 * 4) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab02.lean:21:theorem tab2_4_5 : tabOKr 12288 (tab2 4) (384 * 5) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:10:theorem tab2_4_6 : tabOKr 12288 (tab2 4) (384 * 6) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:11:theorem tab2_4_7 : tabOKr 12288 (tab2 4) (384 * 7) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:12:theorem tab2_4_8 : tabOKr 12288 (tab2 4) (384 * 8) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:13:theorem tab2_4_9 : tabOKr 12288 (tab2 4) (384 * 9) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:14:theorem tab2_4_10 : tabOKr 12288 (tab2 4) (384 * 10) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:15:theorem tab2_4_11 : tabOKr 12288 (tab2 4) (384 * 11) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:16:theorem tab2_4_12 : tabOKr 12288 (tab2 4) (384 * 12) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:17:theorem tab2_4_13 : tabOKr 12288 (tab2 4) (384 * 13) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:18:theorem tab2_4_14 : tabOKr 12288 (tab2 4) (384 * 14) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:19:theorem tab2_4_15 : tabOKr 12288 (tab2 4) (384 * 15) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:20:theorem tab2_4_16 : tabOKr 12288 (tab2 4) (384 * 16) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab03.lean:21:theorem tab2_4_17 : tabOKr 12288 (tab2 4) (384 * 17) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:10:theorem tab2_4_18 : tabOKr 12288 (tab2 4) (384 * 18) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:11:theorem tab2_4_19 : tabOKr 12288 (tab2 4) (384 * 19) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:12:theorem tab2_4_20 : tabOKr 12288 (tab2 4) (384 * 20) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:13:theorem tab2_4_21 : tabOKr 12288 (tab2 4) (384 * 21) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:14:theorem tab2_4_22 : tabOKr 12288 (tab2 4) (384 * 22) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:15:theorem tab2_4_23 : tabOKr 12288 (tab2 4) (384 * 23) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:16:theorem tab2_4_24 : tabOKr 12288 (tab2 4) (384 * 24) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:17:theorem tab2_4_25 : tabOKr 12288 (tab2 4) (384 * 25) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:18:theorem tab2_4_26 : tabOKr 12288 (tab2 4) (384 * 26) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:19:theorem tab2_4_27 : tabOKr 12288 (tab2 4) (384 * 27) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:20:theorem tab2_4_28 : tabOKr 12288 (tab2 4) (384 * 28) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab04.lean:21:theorem tab2_4_29 : tabOKr 12288 (tab2 4) (384 * 29) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:10:theorem tab2_4_30 : tabOKr 12288 (tab2 4) (384 * 30) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:11:theorem tab2_4_31 : tabOKr 12288 (tab2 4) (384 * 31) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:12:theorem tab2_5_0 : tabOKr 24576 (tab2 5) (384 * 0) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:13:theorem tab2_5_1 : tabOKr 24576 (tab2 5) (384 * 1) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:14:theorem tab2_5_2 : tabOKr 24576 (tab2 5) (384 * 2) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:15:theorem tab2_5_3 : tabOKr 24576 (tab2 5) (384 * 3) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:16:theorem tab2_5_4 : tabOKr 24576 (tab2 5) (384 * 4) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:17:theorem tab2_5_5 : tabOKr 24576 (tab2 5) (384 * 5) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:18:theorem tab2_5_6 : tabOKr 24576 (tab2 5) (384 * 6) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:19:theorem tab2_5_7 : tabOKr 24576 (tab2 5) (384 * 7) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:20:theorem tab2_5_8 : tabOKr 24576 (tab2 5) (384 * 8) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab05.lean:21:theorem tab2_5_9 : tabOKr 24576 (tab2 5) (384 * 9) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:10:theorem tab2_5_10 : tabOKr 24576 (tab2 5) (384 * 10) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:11:theorem tab2_5_11 : tabOKr 24576 (tab2 5) (384 * 11) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:12:theorem tab2_5_12 : tabOKr 24576 (tab2 5) (384 * 12) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:13:theorem tab2_5_13 : tabOKr 24576 (tab2 5) (384 * 13) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:14:theorem tab2_5_14 : tabOKr 24576 (tab2 5) (384 * 14) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:15:theorem tab2_5_15 : tabOKr 24576 (tab2 5) (384 * 15) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:16:theorem tab2_5_16 : tabOKr 24576 (tab2 5) (384 * 16) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:17:theorem tab2_5_17 : tabOKr 24576 (tab2 5) (384 * 17) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:18:theorem tab2_5_18 : tabOKr 24576 (tab2 5) (384 * 18) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:19:theorem tab2_5_19 : tabOKr 24576 (tab2 5) (384 * 19) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:20:theorem tab2_5_20 : tabOKr 24576 (tab2 5) (384 * 20) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab06.lean:21:theorem tab2_5_21 : tabOKr 24576 (tab2 5) (384 * 21) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:10:theorem tab2_5_22 : tabOKr 24576 (tab2 5) (384 * 22) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:11:theorem tab2_5_23 : tabOKr 24576 (tab2 5) (384 * 23) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:12:theorem tab2_5_24 : tabOKr 24576 (tab2 5) (384 * 24) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:13:theorem tab2_5_25 : tabOKr 24576 (tab2 5) (384 * 25) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:14:theorem tab2_5_26 : tabOKr 24576 (tab2 5) (384 * 26) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:15:theorem tab2_5_27 : tabOKr 24576 (tab2 5) (384 * 27) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:16:theorem tab2_5_28 : tabOKr 24576 (tab2 5) (384 * 28) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:17:theorem tab2_5_29 : tabOKr 24576 (tab2 5) (384 * 29) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:18:theorem tab2_5_30 : tabOKr 24576 (tab2 5) (384 * 30) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:19:theorem tab2_5_31 : tabOKr 24576 (tab2 5) (384 * 31) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:20:theorem tab2_5_32 : tabOKr 24576 (tab2 5) (384 * 32) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab07.lean:21:theorem tab2_5_33 : tabOKr 24576 (tab2 5) (384 * 33) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:10:theorem tab2_5_34 : tabOKr 24576 (tab2 5) (384 * 34) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:11:theorem tab2_5_35 : tabOKr 24576 (tab2 5) (384 * 35) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:12:theorem tab2_5_36 : tabOKr 24576 (tab2 5) (384 * 36) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:13:theorem tab2_5_37 : tabOKr 24576 (tab2 5) (384 * 37) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:14:theorem tab2_5_38 : tabOKr 24576 (tab2 5) (384 * 38) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:15:theorem tab2_5_39 : tabOKr 24576 (tab2 5) (384 * 39) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:16:theorem tab2_5_40 : tabOKr 24576 (tab2 5) (384 * 40) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:17:theorem tab2_5_41 : tabOKr 24576 (tab2 5) (384 * 41) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:18:theorem tab2_5_42 : tabOKr 24576 (tab2 5) (384 * 42) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:19:theorem tab2_5_43 : tabOKr 24576 (tab2 5) (384 * 43) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:20:theorem tab2_5_44 : tabOKr 24576 (tab2 5) (384 * 44) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab08.lean:21:theorem tab2_5_45 : tabOKr 24576 (tab2 5) (384 * 45) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:10:theorem tab2_5_46 : tabOKr 24576 (tab2 5) (384 * 46) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:11:theorem tab2_5_47 : tabOKr 24576 (tab2 5) (384 * 47) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:12:theorem tab2_5_48 : tabOKr 24576 (tab2 5) (384 * 48) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:13:theorem tab2_5_49 : tabOKr 24576 (tab2 5) (384 * 49) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:14:theorem tab2_5_50 : tabOKr 24576 (tab2 5) (384 * 50) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:15:theorem tab2_5_51 : tabOKr 24576 (tab2 5) (384 * 51) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:16:theorem tab2_5_52 : tabOKr 24576 (tab2 5) (384 * 52) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:17:theorem tab2_5_53 : tabOKr 24576 (tab2 5) (384 * 53) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:18:theorem tab2_5_54 : tabOKr 24576 (tab2 5) (384 * 54) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:19:theorem tab2_5_55 : tabOKr 24576 (tab2 5) (384 * 55) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:20:theorem tab2_5_56 : tabOKr 24576 (tab2 5) (384 * 56) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab09.lean:21:theorem tab2_5_57 : tabOKr 24576 (tab2 5) (384 * 57) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:10:theorem tab2_5_58 : tabOKr 24576 (tab2 5) (384 * 58) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:11:theorem tab2_5_59 : tabOKr 24576 (tab2 5) (384 * 59) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:12:theorem tab2_5_60 : tabOKr 24576 (tab2 5) (384 * 60) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:13:theorem tab2_5_61 : tabOKr 24576 (tab2 5) (384 * 61) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:14:theorem tab2_5_62 : tabOKr 24576 (tab2 5) (384 * 62) 384 = true := by decide +kernel
+  Palprimes/Major2D/B2Tab10.lean:15:theorem tab2_5_63 : tabOKr 24576 (tab2 5) (384 * 63) 384 = true := by decide +kernel
+  Palprimes/Major2D/B3C000.lean:9:    (fun jk => checkRec cfg3 cfg3.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B3C001.lean:9:    (fun jk => checkRec cfg3 cfg3.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B3C002.lean:9:    (fun jk => checkRec cfg3 cfg3.dmax 0 (2 * jk.1 + 1) (2 * jk.2 + 1)) = true := by decide +kernel
+  Palprimes/Major2D/B3Chunks.lean:13:theorem chainOK3 : chainOK 0 chunks3 L3.length = true := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:10:theorem U2_3_ok : 2 * 2 ^ (64 * 50) ≤ U2_3 ^ 50 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:11:theorem V3_ok : ∀ j < 256, 256 * 2 ^ (64 * 50) ≤ getV V3 j ^ 50 * (256 + j) := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:12:theorem cover3 : coverOK 64 8 G3 L3 = true := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:13:theorem shiftT3 : ∀ ac ∈ shifts3, shiftOK T3terms ac.1 ac.2 8 0 = true := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:15:  decide +kernel
+  Palprimes/Major2D/B3Light.lean:16:theorem swapT3 : (T3terms.map (fun t => nrmT (swpT t))).Perm T3terms := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:17:theorem swapF3 : facs3.map (fun f => (f.1.map (fun t => nrmT (swpT t)), f.2)) = facs3.reverse := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:18:theorem nodup3 : (T3full.map Prod.fst).Nodup := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:19:theorem perm3 : (T3terms.flatMap expandH).Perm T3full := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:20:theorem even3 : evenOK T3terms = true := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:21:theorem L3lt : ∀ jk ∈ L3, jk.2 < 64 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:22:theorem G3ok : ∀ g ∈ G3, ((g.2.2.1 : ℤ), (g.2.2.2 : ℤ)) ∈ shifts3 ∧ g.2.2.1 < 8 ∧ g.2.2.2 < 8 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:23:theorem bounds3 : ∀ e ∈ T3full, e.1.1.natAbs < 27 ∧ e.1.2.natAbs < 27 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:24:theorem neg3 : ∀ e ∈ T3full, ((-e.1.1, -e.1.2), e.2) ∈ T3full := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:25:theorem zero3 : ((0 : ℤ), (0 : ℤ)) ∈ T3full.map Prod.fst := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:26:theorem t00_3 : lk T3full (0, 0) = 809729125563748 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:27:theorem A3 : (T3full.map Prod.snd).sum = 4518200408842788 := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:29:theorem cond2_3 : Nat.ble (condL 809729125563748 62500 3 97801 652) (condR 62500 3 652) = true := by decide +kernel
+  Palprimes/Major2D/B3Light.lean:31:theorem cond3_3 : Nat.ble (condL 4518200408842788 125000 3 3 1175) (condR 125000 3 1175) = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:10:theorem tab3_0_0 : tabOKr 256 (tab3 0) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:11:theorem tab3_1_0 : tabOKr 512 (tab3 1) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:12:theorem tab3_1_1 : tabOKr 512 (tab3 1) (256 * 1) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:13:theorem tab3_2_0 : tabOKr 1024 (tab3 2) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:14:theorem tab3_2_1 : tabOKr 1024 (tab3 2) (256 * 1) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:15:theorem tab3_2_2 : tabOKr 1024 (tab3 2) (256 * 2) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:16:theorem tab3_2_3 : tabOKr 1024 (tab3 2) (256 * 3) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:17:theorem tab3_3_0 : tabOKr 2048 (tab3 3) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:18:theorem tab3_3_1 : tabOKr 2048 (tab3 3) (256 * 1) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:19:theorem tab3_3_2 : tabOKr 2048 (tab3 3) (256 * 2) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:20:theorem tab3_3_3 : tabOKr 2048 (tab3 3) (256 * 3) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:21:theorem tab3_3_4 : tabOKr 2048 (tab3 3) (256 * 4) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:22:theorem tab3_3_5 : tabOKr 2048 (tab3 3) (256 * 5) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:23:theorem tab3_3_6 : tabOKr 2048 (tab3 3) (256 * 6) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:24:theorem tab3_3_7 : tabOKr 2048 (tab3 3) (256 * 7) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:25:theorem tab3_4_0 : tabOKr 4096 (tab3 4) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:26:theorem tab3_4_1 : tabOKr 4096 (tab3 4) (256 * 1) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:27:theorem tab3_4_2 : tabOKr 4096 (tab3 4) (256 * 2) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:28:theorem tab3_4_3 : tabOKr 4096 (tab3 4) (256 * 3) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:29:theorem tab3_4_4 : tabOKr 4096 (tab3 4) (256 * 4) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:30:theorem tab3_4_5 : tabOKr 4096 (tab3 4) (256 * 5) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:31:theorem tab3_4_6 : tabOKr 4096 (tab3 4) (256 * 6) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:32:theorem tab3_4_7 : tabOKr 4096 (tab3 4) (256 * 7) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:33:theorem tab3_4_8 : tabOKr 4096 (tab3 4) (256 * 8) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:34:theorem tab3_4_9 : tabOKr 4096 (tab3 4) (256 * 9) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:35:theorem tab3_4_10 : tabOKr 4096 (tab3 4) (256 * 10) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:36:theorem tab3_4_11 : tabOKr 4096 (tab3 4) (256 * 11) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:37:theorem tab3_4_12 : tabOKr 4096 (tab3 4) (256 * 12) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:38:theorem tab3_4_13 : tabOKr 4096 (tab3 4) (256 * 13) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:39:theorem tab3_4_14 : tabOKr 4096 (tab3 4) (256 * 14) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:40:theorem tab3_4_15 : tabOKr 4096 (tab3 4) (256 * 15) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:41:theorem tab3_5_0 : tabOKr 8192 (tab3 5) (256 * 0) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:42:theorem tab3_5_1 : tabOKr 8192 (tab3 5) (256 * 1) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:43:theorem tab3_5_2 : tabOKr 8192 (tab3 5) (256 * 2) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:44:theorem tab3_5_3 : tabOKr 8192 (tab3 5) (256 * 3) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:45:theorem tab3_5_4 : tabOKr 8192 (tab3 5) (256 * 4) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:46:theorem tab3_5_5 : tabOKr 8192 (tab3 5) (256 * 5) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:47:theorem tab3_5_6 : tabOKr 8192 (tab3 5) (256 * 6) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:48:theorem tab3_5_7 : tabOKr 8192 (tab3 5) (256 * 7) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:49:theorem tab3_5_8 : tabOKr 8192 (tab3 5) (256 * 8) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:50:theorem tab3_5_9 : tabOKr 8192 (tab3 5) (256 * 9) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:51:theorem tab3_5_10 : tabOKr 8192 (tab3 5) (256 * 10) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:52:theorem tab3_5_11 : tabOKr 8192 (tab3 5) (256 * 11) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:53:theorem tab3_5_12 : tabOKr 8192 (tab3 5) (256 * 12) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:54:theorem tab3_5_13 : tabOKr 8192 (tab3 5) (256 * 13) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:55:theorem tab3_5_14 : tabOKr 8192 (tab3 5) (256 * 14) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:56:theorem tab3_5_15 : tabOKr 8192 (tab3 5) (256 * 15) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:57:theorem tab3_5_16 : tabOKr 8192 (tab3 5) (256 * 16) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:58:theorem tab3_5_17 : tabOKr 8192 (tab3 5) (256 * 17) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:59:theorem tab3_5_18 : tabOKr 8192 (tab3 5) (256 * 18) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:60:theorem tab3_5_19 : tabOKr 8192 (tab3 5) (256 * 19) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:61:theorem tab3_5_20 : tabOKr 8192 (tab3 5) (256 * 20) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:62:theorem tab3_5_21 : tabOKr 8192 (tab3 5) (256 * 21) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:63:theorem tab3_5_22 : tabOKr 8192 (tab3 5) (256 * 22) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:64:theorem tab3_5_23 : tabOKr 8192 (tab3 5) (256 * 23) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:65:theorem tab3_5_24 : tabOKr 8192 (tab3 5) (256 * 24) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:66:theorem tab3_5_25 : tabOKr 8192 (tab3 5) (256 * 25) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:67:theorem tab3_5_26 : tabOKr 8192 (tab3 5) (256 * 26) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:68:theorem tab3_5_27 : tabOKr 8192 (tab3 5) (256 * 27) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:69:theorem tab3_5_28 : tabOKr 8192 (tab3 5) (256 * 28) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:70:theorem tab3_5_29 : tabOKr 8192 (tab3 5) (256 * 29) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:71:theorem tab3_5_30 : tabOKr 8192 (tab3 5) (256 * 30) 256 = true := by decide +kernel
+  Palprimes/Major2D/B3Tab.lean:72:theorem tab3_5_31 : tabOKr 8192 (tab3 5) (256 * 31) 256 = true := by decide +kernel
+## local/global instances (total 4)
+  Omega3/Items/L13.lean:54:instance (b N k : ℕ) : Decidable (l13inF b N k) := by unfold l13inF; infer_instance
+  Palprimes/Defs.lean:33:instance (b : ℕ) : DecidablePred (IsPalindrome b) := fun n => by
+  Palprimes/ExpSum/Collision.lean:407:instance {b : ℕ} (K1 K2 : Finset ℕ) (k : ℕ) : DecidablePred (coordOK (b := b) K1 K2 k) :=
+  Palprimes/Greaves/Brun.lean:25:noncomputable instance (σ : Bool) (z : ℝ) (P : ℕ) : Decidable (headOK σ z P) := Classical.dec _
+## attribute [...] commands (total 1)
+  Palprimes/Sieve/Vendor/Mertens.lean:678:attribute [fun_prop] measurable_from_top
+## @[...] attribute annotations summary (total 5)
+      5 @[simp]
+

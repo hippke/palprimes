@@ -1,0 +1,12 @@
+2026-12-07 13:32:48 build-palprimes threads 3 peak_MB 32223 wall_s 1554.6 rc 0 cg_peak_MB 30455 :: lake build Palprimes
+2026-12-07 13:42:24 build-default threads 8 peak_MB 49348 wall_s 576.5 rc 0 cg_peak_MB 17907 :: lake build
+2026-12-07 13:42:44 build-smallbases threads 8 peak_MB 34826 wall_s 19.5 rc 0 cg_peak_MB 3971 :: lake build B3Block B3High B3Level B4Block B4Level B2Level B2Cons SmallBases
+2026-12-07 13:42:49 lake-build-again threads 8 peak_MB 869 wall_s 4.5 rc 0 cg_peak_MB 280 :: lake build
+2026-12-07 13:42:56 axioms-readme threads 8 peak_MB 4699 wall_s 2.0 rc 0 cg_peak_MB 505 :: lake env lean scripts/axioms.lean
+2026-12-07 13:42:58 axioms-all threads 8 peak_MB 4314 wall_s 2.5 rc 0 cg_peak_MB 508 :: lake env lean /astro/palindromic-primes/palprimes_audit2/audit/axioms_all.lean
+2026-12-07 13:43:03 nontrivial threads 8 peak_MB 5662 wall_s 5.0 rc 0 cg_peak_MB 837 :: lake env lean /astro/palindromic-primes/palprimes_audit2/audit/nontrivial.lean
+2026-12-07 13:43:11 check-sh threads 8 peak_MB 4227 wall_s 7.5 rc 0 cg_peak_MB 513 :: bash scripts/smallbases/check.sh
+2026-12-07 13:48:34 leanchecker threads 8 peak_MB 31474 wall_s 323.1 rc 0 cg_peak_MB 30522 :: /astro/palindromic-primes/palprimes_audit2/audit/lc_lane.sh leanchecker lc
+2026-12-07 13:54:24 lc-paranoid threads 8 peak_MB 36573 wall_s 349.6 rc 0 cg_peak_MB 33539 :: /astro/palindromic-primes/palprimes_audit2/audit/lc_lane.sh leanchecker-paranoid lcp
+2026-12-07 14:36:28 comp-smallbases threads 8 peak_MB 23620 wall_s 3213.2 rc 0 cg_peak_MB 27272 :: lake comparator --config SmallBases/Audit/comparator.json --paranoid
+2026-12-07 15:26:18 fresh threads 8 peak_MB 23830 wall_s 6201.9 rc 0 cg_peak_MB 18018 :: lake env leanchecker --fresh SmallBases.Final

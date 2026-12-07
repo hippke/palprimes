@@ -1,7 +1,7 @@
 name = "palprimes"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Palprimes"]
+defaultTargets = ["Palprimes", "SmallBases.Final"]
 # Nothing here uses Lean's module system. Without this option lake warns at every `import Mathlib`, and (v4.37.0-rc1) hands
 # the warnings of a module twice to each module importing it: the logs stored in the .trace files double with every
 # import level (gigabytes), and at import depth 22 lake overflows its stack.
@@ -62,3 +62,8 @@ globs = ["B4Block.+"]
 name = "B4Level"
 roots = ["B4Level.Final"]
 globs = ["B4Level.+"]
+
+[[lean_lib]]
+name = "SmallBases"
+roots = ["SmallBases.Final", "SmallBases.Audit.Challenge", "SmallBases.Audit.Solution"]
+globs = ["SmallBases.+"]

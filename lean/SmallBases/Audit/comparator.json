@@ -1,0 +1,14 @@
+{
+  "challenge_module": "SmallBases.Audit.Challenge",
+  "solution_module": "SmallBases.Audit.Solution",
+  "theorem_names": ["palindromes_omega_le_three_base3",
+    "palindromes_omega_le_three_large_factors_base3",
+    "palindromes_omega_le_three_count_base3",
+    "palindromes_omega_le_three_base4",
+    "palindromes_omega_le_three_large_factors_base4",
+    "palindromes_omega_le_three_count_base4",
+    "palindromes_omega_le_three_every_base",
+    "palindromes_omega_le_three_large_factors_every_base",
+    "palindromes_omega_le_three_count_every_base"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

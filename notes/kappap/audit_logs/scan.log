@@ -1,0 +1,126 @@
+===== Palprimes
+set_option [('set_option linter.style.longLine false', 65), ('set_option maxHeartbeats 1600000', 1), ('set_option quotPrecheck false', 1), ('set_option linter.unusedSectionVars false', 1), ('set_option maxHeartbeats 4000000', 1)]
+rootdef [('namespace Palprimes', 34), ('namespace Palprimes.MT', 27), ('namespace Palprimes.E1', 12), ('namespace Palprimes.Greaves', 9), ('_root_', 5), ('namespace SelbergPort', 2), ('namespace WPar', 1), ('namespace Mertens', 1), ('namespace LogZetaInteg', 1), ('namespace EMBounds', 1), ('namespace M1D', 1)]
+variable 20
+     Palprimes.Greaves.Brun 18 variable (w : ℕ → ℝ)
+     Palprimes.Greaves.Subsets 24 variable (w : ℕ → ℝ)
+     Palprimes.MainTerm.Comb 16 variable (g : ℕ → ℝ)
+     Palprimes.Greaves.Lemma32 102 variable (P : WPar)
+     Palprimes.Greaves.Sieve 50 variable (P : WPar)
+     Palprimes.Squares.PropW 708 variable {N ℓ m : ℕ}
+     Palprimes.Sieve.Vendor.Selberg 108 variable (s : SelbergSieve)
+     Palprimes.Sieve.Vendor.Selberg 181 omit s in
+     Palprimes.Sieve.Vendor.Selberg 337 omit s in
+     Palprimes.Sieve.Numerics 105 variable (C₂ C₃ c₁ : ℝ)
+     Palprimes.Sieve.Numerics 114 include hC₂ hC₃ hB
+     Palprimes.Sieve.Numerics 176 include hc₁ in
+     Palprimes.Sieve.Certificate 62 variable (C₂ C₃ c₁ : ℝ)
+     Palprimes.Sieve.Certificate 71 include hC₂ hC₃ hc₁ hB
+     Palprimes.TL1.Ortho 13 variable {b l : ℕ}
+     Palprimes.E1.Boundary 29 variable (g : ℕ → ℝ)
+     Palprimes.E1.Cont 46 variable {f : ℝ → ℝ} {c M : ℝ}
+     Palprimes.MainTerm.Chains 14 variable (g : ℕ → ℝ)
+     Palprimes.MainTerm.Lemma52Comb 21 variable {N : ℕ}
+     Palprimes.MainTerm.Lemma52Comb 241 variable {n : ℕ}
+instance 3
+     Palprimes.Greaves.Brun 25 noncomputable instance (σ : Bool) (z : ℝ) (P : ℕ) : Decidable (headOK σ z P) := Classical.dec _
+     Palprimes.Defs 33 instance (b : ℕ) : DecidablePred (IsPalindrome b) := fun n => by
+     Palprimes.ExpSum.Collision 407 instance {b : ℕ} (K1 K2 : Finset ℕ) (k : ℕ) : DecidablePred (coordOK (b := b) K1 K2 k) :=
+openlocal 3
+     Palprimes.Defs 79 abbrev DigVec (b L : ℕ) := Fin (L + 1) → Fin b
+     Palprimes.ExpSum.Collision 277 abbrev Quad (b L : ℕ) := DigVec b L × DigVec b L × DigVec b L × DigVec b L
+     Palprimes.Squares.PropW 216 abbrev DigVec2 (b N : ℕ) := Fin (N + 1) ⊕ Fin (N + 1) → Fin b
+print 3
+attr [('@[simp]', 5), ('attribute', 1)]
+decide [('decide', 33)]
+meta 10
+     Palprimes.Sieve.Vendor.Selberg 109 local notation3 "S" => BoundingSieve.nu (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 110 local notation3 "S" => BoundingSieve.prodPrimes (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 111 local notation3 "S" => BoundingSieve.totalMass (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 112 local notation3 "S" => BoundingSieve.rem (s := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 113 local notation3 "S" => BoundingSieve.selbergTerms (s := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 114 local notation3 "S" => SelbergSieve.level (self := s)
+     Palprimes.Sieve.Vendor.Selberg 119 local notation3 "S" => Palprimes.SelbergPort.selbergBoundingSum s
+     Palprimes.Sieve.Vendor.Selberg 145 local notation3 "S" => Palprimes.SelbergPort.selbergWeights s
+     Palprimes.Sieve.Vendor.Selberg 301 local notation3 "S" => Palprimes.SelbergPort.selbergMuPlus s
+     Palprimes.Sieve.Certificate 32 macro "S" : tactic => `(tactic| norm_num [aR, vR, gR, aB, vB, gB, gQ, cIn, logub,
+localdef 9
+     Palprimes.Sieve.Vendor.Selberg 109 local notation3 "S" => BoundingSieve.nu (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 110 local notation3 "S" => BoundingSieve.prodPrimes (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 111 local notation3 "S" => BoundingSieve.totalMass (self := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 112 local notation3 "S" => BoundingSieve.rem (s := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 113 local notation3 "S" => BoundingSieve.selbergTerms (s := SelbergSieve.toBoundingSieve (self := s))
+     Palprimes.Sieve.Vendor.Selberg 114 local notation3 "S" => SelbergSieve.level (self := s)
+     Palprimes.Sieve.Vendor.Selberg 119 local notation3 "S" => Palprimes.SelbergPort.selbergBoundingSum s
+     Palprimes.Sieve.Vendor.Selberg 145 local notation3 "S" => Palprimes.SelbergPort.selbergWeights s
+     Palprimes.Sieve.Vendor.Selberg 301 local notation3 "S" => Palprimes.SelbergPort.selbergMuPlus s
+dk 6
+===== Omega3
+set_option [('set_option linter.style.longLine false', 107), ('set_option maxRecDepth 100000', 10), ('set_option linter.deprecated false', 10), ('set_option maxHeartbeats 4000000', 4), ('set_option maxHeartbeats 1000000', 4), ('set_option maxHeartbeats 8000000', 2), ('set_option maxRecDepth 20000', 2), ('set_option maxHeartbeats 2000000', 2), ('set_option maxHeartbeats 800000', 1)]
+rootdef [('namespace Omega3', 103), ('namespace S10', 11), ('namespace Omega3.M11', 10), ('namespace Omega3.M12', 9), ('namespace Omega3.M10', 7), ('namespace M10', 5), ('namespace Omega3.M07', 3), ('namespace Omega3.M08', 2), ('namespace Omega3.M11R', 2), ('namespace Omega3.L04g', 1), ('namespace Omega3.L05g', 1), ('namespace L08', 1), ('namespace L09', 1), ('namespace S05', 1), ('namespace Omega3.S11c', 1), ('namespace Omega3.S12c', 1), ('namespace Omega3.M01c', 1), ('namespace Omega3.M05c', 1), ('namespace Omega3.M06', 1), ('namespace M09', 1), ('namespace M12', 1)]
+openlocal 1
+     Omega3.DefsSieve 129 abbrev StepFn := List (ℚ × ℚ)
+dk 26
+decide [('decide', 74)]
+instance 1
+     Omega3.Items.L13 54 instance (b N k : ℕ) : Decidable (l13inF b N k) := by unfold l13inF; infer_instance
+variable 1
+     Omega3.Items.M12_Sem 37 variable {g : Grid}
+===== KappaP
+set_option [('set_option linter.style.longLine false', 14), ('set_option maxHeartbeats 4000000', 2), ('set_option linter.unusedVariables false', 1)]
+rootdef [('namespace KappaP', 5), ('namespace Omega3', 3), ('_root_', 3), ('namespace R2', 2), ('namespace KappaP.A01', 1), ('namespace KappaP.A02', 1), ('namespace KappaP.A03', 1), ('namespace KappaP.A04', 1), ('namespace KappaP.A05', 1), ('namespace KappaP.A06', 1), ('namespace KappaP.A07', 1), ('namespace KappaP.A08', 1), ('namespace KappaP.A14', 1), ('namespace KappaP.A15', 1), ('namespace KappaP.A09', 1), ('namespace KappaP.A11', 1), ('namespace KappaP.A12', 1), ('namespace KappaP.A13', 1), ('namespace KappaP.D01', 1), ('namespace KappaP.D02', 1), ('namespace KappaP.D06', 1), ('namespace KappaP.D03', 1), ('namespace KappaP.D07', 1), ('namespace KappaP.D04', 1), ('namespace KappaP.D05', 1)]
+print 2
+instance 1
+     KappaP.Defs 47 instance (b n : ℕ) : Decidable (IsKappaPal b n) := by unfold IsKappaPal; infer_instance
+decide [('decide', 2)]
+===== KappaOmega2
+set_option [('set_option linter.style.longLine false', 10)]
+rootdef [('namespace KappaOmega2', 24), ('namespace LK09', 2), ('namespace QK01', 1)]
+openlocal 4
+     KappaOmega2.DefsK 35 abbrev KVec (b N : ℕ) := Fin (mK N) → Fin b
+     KappaOmega2.DefsSieve 135 abbrev StepFn := List (ℚ × ℚ)
+     KappaOmega2.Items.LK09_Core 136 abbrev Idx (b W j : ℕ) := (Fin j → Fin (2 * b - 1)) × Fin (2 * W - 1)
+     KappaOmega2.Items.QK01_Exp 20 abbrev KIdx (b N : ℕ) := KVec b N × Fin (WK b N)
+instance 1
+     KappaOmega2.DefsK 46 instance (b n : ℕ) : Decidable (IsKappaPal b n) := by unfold IsKappaPal; infer_instance
+===== B3Block
+set_option [('set_option linter.style.longLine false', 17), ('set_option exponentiation.threshold 5000', 5), ('set_option exponentiation.threshold 2000', 3), ('set_option maxRecDepth 8000', 1)]
+rootdef [('namespace B3Block', 9), ('namespace B3Block.P01', 1), ('namespace B3Block.P02', 1), ('namespace B3Block.P03', 1), ('namespace B3Block.P04', 1), ('namespace B3Block.P05', 1), ('namespace B3Block.P06', 1), ('namespace B3Block.P07', 1), ('namespace B3Block.P08', 1), ('namespace B3Block.T01', 1), ('namespace B3Block.T02', 1), ('namespace B3Block.T03', 1), ('namespace B3Block.T04', 1), ('namespace B3Block.T05', 1), ('namespace B3Block.T06', 1), ('namespace B3Block.T07', 1), ('namespace B3Block.T08', 1), ('namespace B3Block.T09', 1), ('namespace B3Block.T10', 1), ('namespace B3Block.T11', 1), ('namespace B3Block.T12', 1), ('namespace B3Block.T13', 1), ('namespace B3Block.T14', 1), ('namespace B3Block.S03', 1), ('namespace B3Block.S04', 1)]
+attr [('@[irreducible]', 4)]
+variable 6
+     B3Block.SkelFar 11 variable {H : ℕ}
+     B3Block.SkelFar 160 variable {f : ℝ → ℝ} {φ : Fin (H + 1) → ℝ} {pen : (Fin (H + 1) → ℕ) → ℝ} {θ₁ η h Ph : ℝ} {k0 : Fin (H + 1)}
+     B3Block.SkelFar 390 variable (I : AllItems) {θ : ℝ} (hθ : 0 < θ) {R : ℕ} {κ : Fin R → ℕ} (hW : 1 ≤ farTot (H := H) pen θ κ)
+     B3Block.SkelFar 391 include I hθ hW
+     B3Block.SkelFar 400 omit I hθ hW in
+     B3Block.Skeleton 88 variable {R : ℕ} {κ : Fin R → ℕ} {k : ℕ}
+decide [('decide', 27)]
+dk 1
+print 1
+===== B3Level
+rootdef [('namespace B3Level', 2), ('namespace L0194', 1), ('namespace L0232', 1), ('namespace B3Level.B05', 1), ('namespace B3Level.B04', 1), ('namespace B3Level.B01', 1), ('namespace B3Level.B02', 1), ('namespace B3Level.G02', 1)]
+set_option [('set_option linter.style.longLine false', 2)]
+===== B3High
+set_option [('set_option linter.style.longLine false', 17), ('set_option maxHeartbeats 4000000', 14), ('set_option exponentiation.threshold 2000', 3), ('set_option exponentiation.threshold 5000', 2), ('set_option maxRecDepth 8000', 1)]
+rootdef [('namespace B3High', 12), ('namespace B3High.AP1', 1), ('namespace B3High.AP2', 1), ('namespace B3High.AP3', 1), ('namespace B3High.AP4', 1), ('namespace B3High.AP5', 1), ('namespace B3High.AP6', 1), ('namespace B3High.AP7', 1), ('namespace B3High.L01', 1), ('namespace B3High.L02', 1), ('namespace B3High.L03', 1), ('namespace B3High.L04', 1), ('namespace B3High.C02', 1), ('namespace B3High.C04', 1), ('namespace B3High.C05', 1), ('namespace B3High.C09', 1), ('namespace B3High.C10', 1), ('namespace B3High.C12', 1), ('namespace B3High.C14', 1), ('namespace B3High.C15', 1), ('namespace B3High.C16', 1), ('namespace B3High.C17', 1), ('namespace B3High.N02', 1), ('namespace B3High.N10', 1), ('namespace B3High.K02', 1)]
+decide [('decide', 63)]
+attr [('@[irreducible]', 3)]
+variable 3
+     B3High.SkelFar 11 variable {H : ℕ}
+     B3High.SkelFar 64 variable {f : ℝ → ℝ} {pen : (Fin (H + 1) → ℕ) → ℝ} {θ₁ η h Ph : ℝ}
+     B3High.Skeleton 50 variable {R : ℕ} {κ : Fin R → ℕ} {k : ℕ}
+dk 36
+print 1
+===== B4Block
+set_option [('set_option linter.style.longLine false', 9), ('set_option exponentiation.threshold 5000', 7), ('set_option exponentiation.threshold 2000', 2), ('set_option maxRecDepth 10000', 1)]
+rootdef [('namespace B4Block', 4), ('namespace B4Block.F01', 1), ('namespace B4Block.F02', 1), ('namespace B4Block.F03', 1), ('namespace B4Block.F04', 1), ('namespace B4Block.A2', 1), ('namespace B4Block.A3', 1), ('namespace B4Block.B1', 1), ('namespace B4Block.B2', 1), ('namespace B4Block.B3', 1), ('namespace B4Block.N02', 1), ('namespace B4Block.N05', 1), ('namespace B4Block.N10', 1), ('namespace B4Block.K03', 1), ('namespace B4Block.K06', 1), ('namespace B4Block.K07', 1), ('namespace B4Block.K08', 1), ('namespace B4Block.Q01', 1), ('namespace B4Block.R01', 1), ('namespace B4Block.W01', 1)]
+attr [('@[irreducible]', 3), ('attribute', 1)]
+decide [('decide', 3)]
+openlocal 1
+     B4Block.Skeleton 400 abbrev pen0 : (Fin (6 + 1) → ℕ) → ℝ := fun _ => 0
+variable 1
+     B4Block.Skeleton 462 variable {R : ℕ} {κ : Fin R → ℕ} {k : ℕ}
+print 2
+dk 1
+items importing:
+KappaP.Items.A01 ['KappaOmega2.Items.LK09']; KappaP.Items.A02 ['Palprimes.ExpSum.Collision', 'KappaOmega2.Items.LK09_Core']; KappaP.Items.A03 ['B3Level.Items.B05']; KappaP.Items.A04 []; KappaP.Items.A05 []; KappaP.Items.A16 ['Palprimes.Level.DivisorBound']; KappaP.Items.A06 ['KappaOmega2.SkelLevelK']; KappaP.Items.A07 ['KappaOmega2.SkelLevelK']; KappaP.Items.A08 ['KappaOmega2.SkelLevelK']; KappaP.Items.A14 ['KappaOmega2.SkelLevelK', 'Palprimes.Level.DivisorBound']; KappaP.Items.A15 ['KappaOmega2.SkelLevelK']; KappaP.Items.A09 ['Palprimes.Level.Level']; KappaP.Items.A10 ['KappaOmega2.SkelLevelK']; KappaP.Items.A11 ['KappaOmega2.Items.LK14']; KappaP.Items.A12 ['KappaOmega2.SkelLevelK']; KappaP.Items.A13 []; KappaP.Items.D01 []; KappaP.Items.D02 []; KappaP.Items.D06 []; KappaP.Items.D03 []; KappaP.Items.D07 []; KappaP.Items.D04 ['KappaOmega2.Items.LK09_Core', 'Palprimes.ExpSum.Collision']; KappaP.Items.D05 []; KappaP.Items.M01 []; KappaP.Items.M02 ['B3Level.Items.B04']; KappaP.Items.K01 []; KappaP.Items.K02 []; KappaP.Items.K03 []; KappaP.Items.K04 ['KappaOmega2.Items.LK10_Base']; KappaP.Items.K05 ['KappaOmega2.LemmaR', 'KappaOmega2.Items.LK10_Base']; KappaP.Items.K06 ['KappaOmega2.Items.LK10_Aux']; KappaP.Items.K07 []; KappaP.Items.K08 []; KappaP.Items.K09 ['Omega3.Items.L08']; KappaP.Items.K10 ['KappaOmega2.Items.LK10_Base']; KappaP.Items.K11 ['KappaOmega2.SkelLevelK']; KappaP.Items.K12 []; KappaP.Items.K15 []; KappaP.Items.K13 []; KappaP.Items.K14 ['KappaOmega2.LemmaR']; KappaP.Items.N01 []; KappaP.Items.N16 []; KappaP.Items.N17 []; KappaP.Items.N02 []; KappaP.Items.N03 []; KappaP.Items.N04 []; KappaP.Items.N05 ['KappaOmega2.Items.LK10_Base']; KappaP.Items.N06 ['KappaOmega2.Items.LK10_Base']; KappaP.Items.N07 []; KappaP.Items.N08 []; KappaP.Items.N09 []; KappaP.Items.N10 []; KappaP.Items.N11 []; KappaP.Items.N12 ['KappaOmega2.Items.LK10_Base', 'B3Level.Items.B04']; KappaP.Items.N13 []; KappaP.Items.N14 []; KappaP.Items.N15 []; KappaP.Items.C01 ['B3Level.Items.G01']; KappaP.Items.C02 ['B3Level.Items.B01', 'B3Level.Items.B02', 'B3Level.Items.B03', 'B3Level.Items.B08', 'B3Level.Items.G02']; KappaP.Items.C03 []; KappaP.Items.C04 []; KappaP.Items.C05 ['KappaOmega2.Items.LK06', 'KappaOmega2.Items.LK07', 'KappaOmega2.Items.L01', 'KappaOmega2.Items.L02', 'KappaOmega2.Items.L03', 'KappaOmega2.Items.LK01', 'Palprimes.Digits.LemmaThree']; KappaP.Items.C06 []; KappaP.Items.C07 ['KappaOmega2.Items.LK07', 'KappaOmega2.Items.L03', 'KappaOmega2.Items.L07_Fej', 'KappaOmega2.FejerPsi4']; 

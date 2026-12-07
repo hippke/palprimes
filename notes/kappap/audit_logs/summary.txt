@@ -1,0 +1,11 @@
+2026-12-07 18:42:26 build rc=0 wall=773s peak_GB= :: lake build KappaP.Final KappaP.TestStatements
+2026-12-07 18:42:39 ax rc=0 wall=2s peak_GB= :: lake env lean ../Ax.lean
+2026-12-07 18:42:41 nontriv rc=0 wall=2s peak_GB= :: lake env lean KAudit/Nontriv.lean
+2026-12-07 18:42:47 kaudit rc=1 wall=6s peak_GB= :: lake build KAudit.Challenge KAudit.Solution
+2026-12-07 18:46:57 rebuild_KappaP rc=0 wall=115s peak_GB=2.9 :: lake build KappaP.Final KappaP.TestStatements KAudit.Challenge KAudit.Solution
+2026-12-07 18:46:59 ax2 rc=0 wall=2s peak_GB=0.5 :: lake env lean ../Ax2.lean
+2026-12-07 18:47:43 trace rc=0 wall=6s peak_GB=0.6 :: python3 -I trace_cmp.py
+2026-12-07 18:48:53 leanchecker rc=0 wall=104s peak_GB=0.7 :: lake env ../lc.sh leanchecker
+2026-12-07 18:50:41 leanchecker-paranoid rc=0 wall=108s peak_GB=0.7 :: lake env ../lc.sh leanchecker-paranoid
+2026-12-07 19:19:19 fresh rc=0 wall=1718s peak_GB=9.7 :: lake env leanchecker --fresh KappaP.Final
+2026-12-07 19:27:54 comparator rc=0 wall=2450s peak_GB=32.6 :: lake comparator --paranoid --json --config KAudit/comparator.json

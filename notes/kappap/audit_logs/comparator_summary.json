@@ -1,0 +1,141 @@
+{
+ "version": "0.1.0",
+ "sandboxed": true,
+ "report": {
+  "resolve_dependencies": {
+   "output": {
+    "proc": {
+     "stdout": "",
+     "stderr": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "kernel_reports": {
+   "nanoda": {
+    "output": {
+     "proc": {
+      "stdout": "",
+      "stderr": ""
+     }
+    },
+    "judgement": "success"
+   },
+   "lean4lean": {
+    "output": {
+     "proc": {
+      "stdout": "…8\n[anonymous]:thmDecl Omega3.M12.sum_le._proof_1_1: lean4lean took 6473\n[anonymous]:thmDecl B3High.itemD07._proof_1_1: lean4lean took 3474\n[anonymous]:thmDecl B3High.itemD06._proof_1_1: lean4lean took 2135\n[anonymous]:thmDecl B3High.itemD05._proof_1_1: lean4lean took 1827\nchecked 74094 declarations\n",
+      "stderr": ""
+     }
+    },
+    "judgement": "success"
+   },
+   "con-ron": {
+    "output": {
+     "proc": {
+      "stdout": "con-ron: accepted 74097 declarations (--verified)\n",
+      "stderr": ""
+     }
+    },
+    "judgement": "success"
+   },
+   "con-leche": {
+    "output": {
+     "proc": {
+      "stdout": "con-leche: accepted 74097 declarations (--verified)\n",
+      "stderr": "con-leche: stats: phases: parse 2.7s (index 0.0s), check 96.1s\ncon-leche: stats: check pool: 96.126s wall, 20 workers, 74097 records, busy 971.126s (50.5%); tail 60.006s after the last start, 20 busy then, 249.411s worker-time in it (20.7%)\ncon-leche: stats: slowest checks: 85.958s theorem Omega3.M12.h2F_eq._proof_1_1 (#62885); 68.949s theorem Omega3.M12.restC_eq._proof_1_1 (#62904); 58.648s theorem Omega3.S10.chk0._proof_1_1 (#60002); 58.054s theorem Omega3.S10.chk1._proof_1_1 (#60006); 57.683s theorem Omega3.S10.chk4._proof_1_1 (#60015)\ncon-leche: stats: peak RSS 21.25 GiB\n"
+     }
+    },
+    "judgement": "success"
+   },
+   "Lean paranoid": {
+    "output": {
+     "proc": {
+      "stdout": "",
+      "stderr": ""
+     }
+    },
+    "judgement": "success"
+   },
+   "Lean default": {
+    "output": {
+     "proc": {
+      "stdout": "",
+      "stderr": ""
+     }
+    },
+    "judgement": "success"
+   }
+  },
+  "export_solution": {
+   "output": {
+    "proc": {
+     "stdout": "",
+     "stderr": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "export_challenge": {
+   "output": {
+    "proc": {
+     "stdout": "",
+     "stderr": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "config": {
+   "theorem_names": [
+    "audit_T1",
+    "audit_T1_count",
+    "audit_T2",
+    "audit_T2_count",
+    "audit_T1_implies_published"
+   ],
+   "solution_module": "KAudit.Solution",
+   "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "definition_names": null,
+   "challenge_module": "KAudit.Challenge"
+  },
+  "compare_statements": {
+   "output": {
+    "str": {
+     "string": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "check_axioms": {
+   "output": {
+    "str": {
+     "string": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "build_solution": {
+   "output": {
+    "proc": {
+     "stdout": "…f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲\nwarning: KAudit/Solution.lean:64:48: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead\n\nHint: Replace the deprecated name:\n  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲\nBuild completed successfully (19238 jobs).\n",
+     "stderr": ""
+    }
+   },
+   "judgement": "success"
+  },
+  "build_challenge": {
+   "output": {
+    "proc": {
+     "stdout": "⚠ [18291/18292] Built KAudit.Challenge (1.6s)\nwarning: KAudit/Challenge.lean:6:8: declaration uses `sorry`\nwarning: KAudit/Challenge.lean:12:8: declaration uses `sorry`\nwarning: KAudit/Challenge.lean:21:8: declaration uses `sorry`\nwarning: KAudit/Challenge.lean:26:8: declaration uses `sorry`\nwarning: KAudit/Challenge.lean:34:8: declaration uses `sorry`\nBuild completed successfully (18292 jobs).\n",
+     "stderr": ""
+    }
+   },
+   "judgement": "success"
+  }
+ },
+ "judgement": "accepted"
+}

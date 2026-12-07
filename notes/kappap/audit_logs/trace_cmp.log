@@ -1,0 +1,10 @@
+big Omega3.Items.M10
+big Omega3.Final
+('B3Block', 'same') 84
+('B3High', 'same') 49
+('B3Level', 'same') 12
+('B4Block', 'same') 23
+('KappaOmega2', 'same') 24
+('Omega3', 'same') 126
+('Omega3', 'skipped, trace >300MB') 2
+('Palprimes', 'same') 80

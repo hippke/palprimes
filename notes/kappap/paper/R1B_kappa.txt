@@ -1,0 +1,96 @@
+NOTE: excerpts of a report on kappa-palindromes with Omega <= 2, written 2026-12-07 by an AI agent: sections 1 and 4, the source of T1 of lean/KappaP/.
+NOTE: sections 0, 2, 3, 5 and 6 (other bases, sharper constants that are not in Lean) are left out. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (kappa = 37/50, every b >= 3); claims that are not theorems there are not formalised.
+
+REPORT.txt -- r1b: the kappa ladder for Omega <= 2 with the new block rates       2026-12-07, Claude Opus 5.5 (research subagent)
+Paths relative to /astro/palindromic-primes/. "K2" = archive/omega-2/PROOF_K2.md, "BT" = b3_block_2026-12-06/r8a_block_theorem_writeup/BLOCK_THEOREM.md,
+"R10" = b3_block_2026-12-06/r10b_base4_typeclass/REPORT.txt, "KO2" = palprimes/lean/KappaOmega2. Labels: PROVED, NUMERICAL, CONJECTURE,
+QUOTED (a project statement used as it stands, with its status on file, not re-audited here).
+
+
+1. THEOREM K2 AND THE ADMISSIBILITY OF THE BLOCKS (task 1)
+=====================================================================================================
+1.1 Objects. Base b, L digits, m mirrored outer digit pairs, 2m/L -> kappa in (0,1), W = b^(L-2m), x = b^L. A kappa-palindrome is an integer with
+exactly L digits whose first m digits mirror the last m; the middle L-2m digits are free. c_i = b^i + b^(L-1-i), g a digit weight (probability vector
+on 0..b-1), G_g(t) = sum g(d) e(dt). Weighted sequence a_n = 1_E(u_0) prod_{1<=i<m} g(u_i) on n = sum u_i c_i + w b^m, 0 <= w < W (E = leading digits
+coprime to b). Densities are exactly 1/d for (d,b) = 1, because the middle block is free. (KO2: kappa = 7/10, L = 2N+1, g on all m positions,
+and n coprime to b^3 - b.)
+
+1.2 Theorem K2 (QUOTED, C-1100, validated with corrections). Let T be a real trigonometric polynomial on T^K ("block", K >= 1 positions), coordinate
+degree <= H, with T >= prod |G_g|^p for some 0 < p < 1, psi_T = -(1/K) log_b T^(0), lA = (1/K) log_b sum |T^|, psi_4 = -log_b int |G_g|^4. Suppose
+   (h1) H <= b(b-1)                                     (no carry relation, K2 Lemma R; Lean: KO2 LemmaR.lean),
+   (h2) p(1-kappa) + kappa psi_T/2 > theta_2,           (h3) psi_4 >= 1,
+   (h4) kappa lA < (1-p) min{(1-kappa)/4, (1-kappa+kappa psi_4/2-theta)/2}.
+Then sum_{Omega(n)<=2, P^-(n) > x^c} a_n >> X_a/log x. Hence kappa_2(b) = (p - theta_2)/(p - psi_T/2), and for lA = 0 and any p < 1 allowed:
+            kappa_R(b) = (1 - theta_R)/(1 - psi/2)     (R = 2; the same with theta_3 for Omega <= 3).                                          (1.2)
+ - "Certified majorant" means: T >= |G_g|^p on the whole torus, with certified T^(0), lA and the degree box. Positivity of the coefficients is NOT
+   needed. p < 1 IS needed (the off-diagonal term is beaten only by the cut x^(-a'(1-p))), but any p < 1 does.
+ - Sieve: Greaves 1986 at R = 2 (3^omega-weighted absolute level x^theta, main term positive). theta_2 = 0.5114 in K2 (Greaves as published),
+   14005/27801 = 0.5037589 with the project's t21 (C-0895), 103/200 = 0.515 in KO2 (Lean), 85/167 = 0.508982 in Lean since today (section 4.1).
+ - Squares: sum over primes x^(theta m) < q <= x^(theta U) of A_{q^2} = o(X_a/log x), U, m the sieve parameters (theta U < 1/2). K2 uses Baier-Zhao;
+   KO2 uses Parseval mod q^2 and needs no literature. Both use the same T and need theta U < p(1-kappa) + kappa psi_T/2, which (h2) implies.
+1.3 Where 7/10 comes from. KO2 uses the one-coordinate Fejer majorant T = (1-p) + p P, p = 1 - b^-6, P = F_M (b = 2M-1) or (F_M+F_(M+1))/2
+(b = 2M), and theta = 103/200. Item LK07 needs (7/20) psi + (3/10) p >= theta + 1/1000. The worst base is b = 3, psi -> log_3 2 = 0.63093, where (1.2)
+gives 0.70851 (b = 4: 0.70881, b = 5: 0.73630). 7/10 is the round number below 0.7085 (palprimes/notes/kappa2/PLAN.md, decision 2).
+
+1.4 The type-class blocks are admissible. PROVED (given K2 and the block theorems).
+ (a) K astronomically large: K is fixed before L -> infinity. Use M = floor((m-1)/K) blocks on the positions m-MK..m-1; the < 2K positions left over
+     (and position 0) are bounded by 1 and cost a constant factor. No step of K2 sees K.
+ (b) exponent p: T is the transform of a probability law and T >= F = prod |G_g|. Then T_p = (1-p) + p T >= T^p >= F^p (Bernoulli). It is a law, so
+     lA = 0 and (h4) is empty. Zero-mass (and carry sum) grow by at most (1 + (1-p)/T^(0)) per block (B3Level item B03). Choose 1-p small against
+     T^(0) = b^(-psi K): the loss of rate is as small as we like. So (1.2) holds with the full rate psi.
+ (c) psi_4 >= 1: 1.27 for (3,4,3)/10 in base 3, 1.206 for (2,3,3,2)/10 in base 4, and [E] of verify_blocks.py for the new weights.
+ (d) degree box and carries. Bases b >= 4: H <= b(b-1), Delta = 0, (h1) holds. Base 3 with H = 8, 14, 16 violates (h1). Replacement:
+ LEMMA R' (PROVED). Let |t_j| <= H with H <= (b-1)^2(b+1), 1 <= n <= m, |s| <= W/2, W > 2(b^2-1). If sum_{j<n} t_j c_(m-n+j) + s b^m = 0, then s = 0,
+   sum t_j b^j = 0 and sum t_j b^(n-1-j) = 0. Moreover for b = 3, H <= 16 these two equations together are equivalent to
+   sum_j t_j (b^j + b^(2n-j)) = 0, the palindrome relation of BT 1.3 and of B3Block.carryNu.
+   Proof. Divide by b^(m-n): t(b) + W b^n t*(b) + s b^n = 0 with t(b) = sum t_j b^j, t*(b) = sum t_j b^(n-1-j). So t(b) = k b^n with
+   |k| <= H(b^n-1)/((b-1)b^n) < H/(b-1) <= b^2-1, and k + W t* + s = 0. |k| + |s| < W gives t* = 0, s = -k. K2's identity b t* = k - (b^2-1)Y, Y an
+   integer (write t(X) - kX^n = (X-b)q(X), evaluate at 1/b) gives (b^2-1) | k, so k = 0 and s = 0.
+   For the second claim: the two equations imply the palindrome relation t(b) + b^(n+1) t* = 0. Conversely that relation gives t(b) = k b^n, k = -b t*,
+   hence 2k = (b^2-1)Y and b | k. For b = 3: 4 | k, 3 | k, |k| < 8, so k = 0, t(b) = 0, t* = 0. []   (Brute force, base 3, H = 8 and 14: richert_check.py.)
+   The middle majorant K~ of K2 has Fourier support |s| < W/2 and K~^ >= 0. So the diagonal of K2 is exactly K~^(0) * nu(M) with the nu of BT, and
+   nu(M) <= 3^(-(psi-Delta)KM). Hence K2 and (1.2) hold with psi replaced by psi - Delta.
+ (e) BlockHyp of lean/b3block/level/B3Level/Defs.lean (majorant + carryNu H K mu N M <= 3^(-rho K M)) is therefore the right hypothesis here too, at
+     every H <= 16 (both Lean blocks: H = 8, 14). Base 4: BlockHyp of level4 (p = 0.999). Better feed B4Block's p = 1 block through (b), or accept
+     p = 0.999 in (h2), which costs 4e-4 in kappa.
+ Correction to the brief: the smallest coefficient of a carry relation is b^2-b+1, not b^2+1. PROVED: none in the box b(b-1) (K2 Lemma S), and
+ (-b, b^2-b+1, b^2-b+1, -b) is one for every b (checked b = 3..12). So H <= b(b-1) = 20, 30, 42, 56 is free for b = 5, 6, 7, 8.
+
+4. LEAN TARGET (task 4)
+=====================================================================================================
+4.1 The sieve in Lean. CHECKED IN LEAN: lean_probe/R2Sieve.lean, theorem Omega3.R2.item_AbsCountR2, axioms propext, Classical.choice, Quot.sound (R2Sieve.log).
+   For every b >= 2 there are c > 0, K >= 0, y0 such that for y >= y0, every finite S of integers 2 <= n < y^(167/85) coprime to b^3-b, weights a >= 0, X >= 0:
+     sum_{n in S, Omega(n) <= 2, P^-(n) > y^(1/85)} a(n) >= c X/log y - K sum_{d <= y squarefree, (d,b^3-b)=1} 3^omega(d)|R_d| - sum_{y^(1/85) < p <= y^(83/85)} A_{p^2}.
+   This is item 0232's AbsCountB with R = 2. Reason: R enters Greaves' sieve only through n < y^(V+RU) (C-0891, theta_2 = 5 theta_3/(3+theta_3)), so the
+   banded certificate of Omega3 at theta_3 = 17/50 (U = 83/85, V = 1/85) gives theta_2 = 85/167. In Lean only S01 and the last line of `pointwise` change. The file is
+   generated by gen.py from read-only copies (862 lines, 2 minutes, sha256 ddb36565...). It needs the usual audit. -j1 hangs the compiler; run.sh uses -j3.
+4.2 Largest kappa for "every base b >= 3", given (kappa/2) psi + 1 - kappa > theta_2:
+                                                              present sieve 0.515              new sieve 85/167
+   present majorants (Fejer, all b)                           0.708510 (b = 3)                 0.717301 (b = 3)
+   (i)  blocks in Lean (b = 3: 0.6801, b = 4: 0.687),
+        Fejer for b >= 5                                      0.734904 (b = 3 binds)           0.744022 (b = 3 binds)
+   (ii) plus blocks for b >= 5                                0.734904 (unchanged)             0.744022 (unchanged)
+   Reason for (ii): Fejer at b = 5 already gives 0.736302 / 0.745438. A b = 5 block matters only once base 3 has rate above 0.682606 (its degree-16 paper
+   block, 0.6824, is still below). What (ii) does buy, new sieve: b >= 4: 0.747932 (needs a block at b = 5, e.g. H = 6; without it 0.745438).
+   b >= 5: 0.759496 (blocks b = 5, H = 6 and b = 6, H = 8), 0.762695 (b = 5, H = 12 and b = 6; then Fejer at b = 7 binds).
+   RECOMMENDED TARGET. kappa = 37/50: for every b >= 3 infinitely many n whose first floor(37 L/100) base-b digits mirror the last ones, Omega(n) <= 2.
+   Slack (kappa/2) psi + (1-kappa) p - 85/167: 0.00265 (b = 3), 0.00494 (b = 4, p = 0.999), 0.0035 (b = 5). The extreme value kappa = 93/125 = 0.744 also works
+   (slack 1.5e-5, 2.3e-3, 9.4e-4) and costs nothing extra if kappa is a parameter.
+4.3 Statements that change (KO2 names).
+   DefsK:       mK, ellK, IsKappaPal (7/20 -> kappa/2); recGK at b = 3, 4 -> g3 = (3,4,3)/10, g4 = (2,3,3,2)/10; recPK; thS, UU, mm, c0, c1 -> 85/167, 83/85,
+                1/85, 1/167, 83/167 (take UU, mm from Omega3).
+   Lemma28KStmt/LK08 (one-coordinate T, H <= b(b-1)) -> interface MajK(b, g, p, psi): for every N a function P >= |prod G_g(c_k .)|^p and
+                sum_q sum_h P K~ <= (sum q) C b^(-psi m) K~^(0) + max q Td A(K~). Instances: Fejer (present LK08), base 4 (NoCarry is KO2.lemmaR, H = 6 <= 12),
+                base 3 (Lemma R' + carryNu; B02, B03, B08, B09 of B3Level are reusable).
+   LK06, LK07 (majorant and numerics of record), LK10, LK15, QK04 (7/20, 3/10, 3/20, 13/20 -> kappa/2, 1-kappa, (1-kappa)/2, 1-kappa/2; T -> MajK),
+   SkelLevelK, SkeletonK (sieve -> item_AbsCountR2), StatementsK, FinalK. LK09, LK13, LK14, LK17, LKM, QK01, QK03: same proofs, copied, because mK is hard-coded.
+   Not needed any more: the 28 sieve items of KO2 (S01..S15, M01..M13, about 26k lines), replaced by imports of Omega3.
+4.4 Work plan (model: lean/b3block/level4, 21 items). New package, imports Omega3, B3High, B4Block, R2Sieve. Estimates, not measured:
+   P0 statements + skeleton (1 designer, 2 to 3 h)  |  K1 copy of KO2's K-part with kappa as parameter (about 6.5k lines copied, 600 edited; 12 small items)
+   K2 Lemma R' (about 100 lines) and the base-3 diagonal (400)  |  K3 base-4 and Fejer instances of MajK (400)  |  K4 LK10/QK04 from MajK (500 edited)
+   K5 numerics for b >= 3 at the new kappa, theta (300)  |  K6 assembly with item_AbsCountR2, counting form (400)  |  audit.
+   About 22 items, 2k new lines, risk low: no new mathematics beyond Lemma R' and no new numerical certificate. Roughly one day of parallel workers.
+   Blocks for b >= 5 in Lean: one generic version of `base4` (19 items) with (b, g, H, families, tile) as data, then about 6 data items per base. Start with b5h6
+   (H = 6, weights in thousandths, 4 polynomials) and b6h8. Not on the path to the uniform statement.
+

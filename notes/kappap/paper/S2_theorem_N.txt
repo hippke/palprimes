@@ -1,0 +1,22 @@
+NOTE: excerpt of a report on Omega <= 2, written 2026-12-07 by an AI agent: Theorem N (integers near palindromes), the source of T2 of lean/KappaP/.
+NOTE: the rest of the report (other results, partly conjectural) is left out. Paths, labels like C-1100 and K2, and "on file" refer to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (exponent 13/100, every b >= 3); the exponents below 13/100 and base 2 are not formalised.
+
+REPORT s2_extensions_and_map: Omega <= 2, the certain extensions (Part 1) and the map of the full goal (Part 2)
+2026-12-07, 17:04 to 17:30. Claude Opus 5.5 (research subagent). Own programs, except where a file is named as copied. Nobody else has read this.
+Paths relative to /astro/palindromic-primes/. Labels: PROVED, LEAN (compiled here, standard axioms, NOT audited), NUMERICAL (float unless "certified"), QUOTED (project statement, status on
+file), SKETCH, CONJECTURE. theta_2: t21 = 14005/27801 = 0.503759 (paper, C-0895), 85/167 = 0.508982 (Lean-checked by r1b). psi = block rate, level of true palindromes = psi/2.
+
+
+ THEOREM N (near-palindromes). Let b >= 2, psi the block rate (b = 2: 2 x 0.314), theta = psi/2, beta > beta_2(b) = (theta_2 - theta)/(2(1 - theta)) = (1 - kappa_2(b))/2. There are infinitely many n
+   with Omega(n) <= 2 and a base-b palindrome m with |n - m| < n^beta.    PROVED, given the block and sieve quoted in 1(a), at the level of detail of K2 and r2c PROOF_T1 (b = 2 also needs r1a's (M_rho)).
+   Proof. n = v + b^f n' + b^(L-f) w: free low end v and high end w of f ~ beta L digits, palindromic core (digit weights). Replacing v by the mirror image of w gives a palindrome within b^f. The set
+   has x^(1/2+beta) elements and density exactly 1/d for (d,b) = 1. This is r2c's Theorem 1 with two changes.
+   (1) Level 2 beta + (1-2 beta) theta: the ends have Fejer majorants of mean x^(-beta) each. Relations s + (core) + s' b^(L-f) = 0: leaving g = O(log H) core digits unused, reduction mod b^f gives s = 0,
+       size gives s' = 0, and the core relation is that of palindromes (r2c Lemma 1; the same argument in base b). So the small points work up to that level, as in K2 section 3.
+   (2) Large points, now needed up to t = theta_2 > 1/2 (r2c had t <= 0.34). Put kappa = 1 - 2 beta, psi_4 > 1 the fourth-moment rate. D^2 <= x^kappa: innermost core positions, count <= x^(4a') D^(2-psi_4).
+       x^kappa < D^2 <= x: whole transform, energy <= O(1) x^(-2beta - kappa psi_4/2) (carries between core and ends change the energy by a bounded factor, because a shifted representation count
+       is at most the unshifted one), and kappa(1 - psi_4/2) < kappa/2 <= t. D^2 > x: t < 2 beta + kappa psi_4/2, true. Squares: Parseval mod p^2 in the same three ranges. []
+   beta_2 at t21: b = 2: 0.13831 (with 85/167: 0.14212). b = 3: 0.12404 (Lean block), 0.12338 (paper). b = 4: 0.12206, 0.11755. b >= 5: at most 0.12332 (Fejer), 0.11147 (block). b = 10: 0.0994. b = 16: 0.0964.
+   b = 100: 0.0679. b = 10^6: 0.0275. b -> infinity: theta_2 - 1/2 = 0.003759.
+   CLEAN: every b >= 3, |n - m| < n^(1/8) (slack 0.0013 at b = 3). With the Lean-checked sieve: n^(13/100) for b >= 3 (slack 0.0026), n^(1/7) for b = 2 (slack 0.0010).

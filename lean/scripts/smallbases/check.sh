@@ -1,7 +1,7 @@
 #!/bin/bash
-# Builds the libraries for the bases 3 and 4, checks the axioms of the public theorems and scans the sources.
+# Builds the libraries for the bases 2, 3 and 4, checks the axioms of the public theorems and scans the sources.
 cd "$(dirname "$0")/../.." || exit 2
-LIBS="B3Block B3High B3Level B4Block B4Level SmallBases"
+LIBS="B3Block B3High B3Level B4Block B4Level B2Level B2Cons SmallBases"
 OUT=$(lake build Palprimes $LIBS 2>&1) || { echo "$OUT" | grep -A20 -E '^(✖|error)' | head -60; echo "FAIL: build"; exit 1; }
 echo "build ok: $(echo "$OUT" | tail -1)"
 AX=$(lake env lean scripts/axioms.lean 2>&1) || { echo "$AX"; echo "FAIL: axioms.lean"; exit 1; }

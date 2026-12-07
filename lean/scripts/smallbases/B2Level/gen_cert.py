@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Converts r1a's cert_H10.json into the integer certificate of B2Level (mirror of the Lean checker) and reports all margins.
+Usage: python3 -I gen_cert.py [write]   -> writes lean/B2Level/Cert.lean and Cert/P1.lean to P8.lean"""
+import json,math,os,sys
+from fractions import Fraction as F
+HERE=os.path.dirname(os.path.abspath(__file__))
+C=json.load(open(HERE+'/cert_H10.json'))
+H=10; n=H+1; H1=4353600000
+ENDS=[(10520,11715),(11715,12685),(12685,13075),(13075,13465),(13465,14355),(14355,15065),(15065,17915),(17915,20000)]
+S40=1<<40
+def expUp(Y):
+    u=Y*S40//(10**14*256); T=S40+u+u*u//2**41+u**3//(6*2**80)
+    for _ in range(8): T=T*T//S40
+    return 2**80//T+1
+def expLo(Y):
+    u=Y*S40//(10**10*1024)+1; V=S40*max(0,2**41-u)//(2**41+u)
+    for _ in range(10): V=V*V//S40
+    return V
+ceil=lambda x:-((-x.numerator)//x.denominator)
+rel=lambda s:abs(s[0])<=9 and abs(s[1])<=9 and (s[0]+s[1])%3==0 and s not in((9,-9),(-9,9))
+rep=lambda s:max(s,(-s[0],-s[1]))
+reps=[(c,r) for c in range(10) for r in range(-9,10) if rel((c,r)) and rep((c,r))==(c,r)]
+idx={s:i for i,s in enumerate(reps)}; assert len(reps)==60
+def rows():
+    o=[]
+    for c,r in reps:
+        l=[]
+        for d in range(-H,H+1):
+            if (c+d)%2==0:
+                y=((c+d)//2,2*r+d)
+                if rel(y): l.append((abs(d),idx[rep(y)]))
+        o.append(l)
+    return o
+ROWS=rows()
+M={'norm':9,'level':9,'vac':9,'cw':0}; perpoly={}
+def level(L):
+    g=int(F(L['g'])*10**7); tau=[int(F(x)*10**7) for x in L['tau']]
+    w0={tuple(map(int,k.split(','))):F(x) for k,x in L['w'].items()}; assert set(w0)==set(reps); m=min(w0.values())
+    w=[ceil(w0[s]/m*10**8) for s in reps]
+    tt=[10**7]+tau; En=sum(g**k*(10**7)**(12-k)*(math.factorial(12)//math.factorial(k)) for k in range(13)); Ed=10**84*math.factorial(12)
+    for i,r in enumerate(ROWS):
+        l=sum(tt[d]*w[j] for d,j in r); assert l*Ed<=En*w[i]*10**7,(g,i,l*Ed/(En*w[i]*10**7)-1)
+        if l: M['level']=min(M['level'],math.log(En/Ed)-math.log(l/w[i]/1e7))
+    M['cw']=max(M['cw'],max(w)/min(w)); return dict(g=g,tau=tau,w=w)
+inD=lambda z,k:0<=k<len(z) and z[k]!=0
+def ab(z,f,d):
+    return [(f['a'][k] if inD(z,k) and inD(z,k+d) else 0)+(f['s']**2*10**14//(4*f['a'][k-d])+1 if k>=d and inD(z,k) and inD(z,k-d) else 0) for k in range(n)]
+def vac(z,f,d,tau):
+    x=ab(z,f,d); m=min([f['s']*tau-x[k] for k in range(n) if inD(z,k)])
+    if m>=0 and any(x): M['vac']=min(M['vac'],m/1e10/(f['s']/1e3))
+    return m>=0
+def norm(z,lz,P,phi):
+    s=0
+    for k in range(n):
+        if inD(z,k):
+            x=(P-10**4)*(phi[k]+H1)-P*lz[k]; assert x<=0
+            s+=expUp(-x)
+    return -math.log(s/S40) if s<=S40 else -1
+def mkfn(z,d,s,om):
+    S=max(1,round(s*1000)); a=[0]*n
+    for k,o in om.items(): a[int(k)]=max(1,ceil(F(S,1000)*F(o)/2*10**10))
+    return dict(s=S,a=a)
+def fnof(z,d,v):
+    if v is None: return dict(s=1000,a=[0]*n)
+    if v[0]=='v': return mkfn(z,d,100000,v[1])
+    return mkfn(z,d,float(v[1]),v[2])
+U=level(C['universal']); Ufn=[fnof([1]*n,d+1,v) for d,v in enumerate(C['universal']['viol'])]
+for d,f in enumerate(Ufn): assert vac([1]*n,f,d+1,U['tau'][d]),d
+certs=[]; nt=0
+for P,(p0,p1) in zip(C['polys'],ENDS):
+    z=[int(F(x)*10**6) for x in P['z']]; lz=[0]*n; mm={p0:9,p1:9}
+    for k in range(n):
+        if z[k]:
+            lo,hi=0,int(-math.log(abs(z[k])/1e6)*1e10)+10
+            while hi-lo>1:
+                m=(lo+hi)//2
+                if abs(z[k])*S40<=expLo(m)*10**6: lo=m
+                else: hi=m
+            lz[k]=lo
+    rungs=[]; g=U['g']
+    Ls=P['levels']
+    for jj,L in enumerate(Ls):
+        l=level(L); fns=[]; assert l['g']<=U['g']
+        for d in range(1,n):
+            f=fnof(z,d,L['viol'][d-1]); fns.append(f)
+            if not vac(z,f,d,l['tau'][d-1]):
+                assert jj>0
+                x=ab(z,f,d); phi=[g*1000+x[k]-f['s']*l['tau'][d-1] for k in range(n)]
+                for p in (p0,p1):
+                    q=norm(z,lz,p,phi); assert q>=0,(P['name'],jj,d,p); mm[p]=min(mm[p],q)
+                nt+=1
+        rungs.append(dict(lev=l,fns=fns)); g=l['g']
+    for p in (p0,p1):
+        q=norm(z,lz,p,[g*1000]*n); assert q>=0,P['name']; mm[p]=min(mm[p],q)
+    certs.append(dict(z=z,lz=lz,p0=p0,p1=p1,rungs=rungs)); print(P['name'],len(rungs),mm)
+print(M,'functionals',nt,'levels',sum(len(c['rungs']) for c in certs),'transitions in table',sum(map(len,ROWS)))
+h1=H1/1e10; print('h1 - 2*0.314 ln2 =',h1-0.628*math.log(2),' V4:',0.47*math.log(4/3)/3-2*(1-1/1.05)*(h1+certs[-1]['rungs'][-1]['lev']['g']/1e7))
+if len(sys.argv)>1 and sys.argv[1]=='write':
+    ls=lambda x:'['+', '.join(map(str,x))+']'
+    lev=lambda l:'⟨%d, %s,\n    %s⟩'%(l['g'],ls(l['tau']),ls(l['w']))
+    def fn(f):
+        a=list(f['a'])
+        while a and a[-1]==0: a.pop()
+        return '⟨%d, %s⟩'%(f['s'],ls(a))
+    hd='''import B2Level.Defs
+
+/-! # The certificate%s (generated by `scripts/gen_cert.py` from r1a's `cert_H10.json`; frozen) -/
+
+set_option linter.style.longLine false
+
+namespace B2Level
+
+'''
+    for i,c in enumerate(certs):
+        o=hd%(', polynomial P%d'%(i+1)); rn=[]
+        for j,r in enumerate(c['rungs']):
+            rn.append('rg%d_%d'%(i+1,j)); o+='def rg%d_%d : Rung :=\n  ⟨%s,\n   [%s]⟩\n\n'%(i+1,j,lev(r['lev']),',\n    '.join(map(fn,r['fns'])))
+        o+='/-- Polynomial P%d. -/\ndef cert%d : PCert :=\n  ⟨%s,\n   %s,\n   %d, %d, [%s]⟩\n\nend B2Level\n'%(i+1,i+1,ls(c['z']),ls(c['lz']),c['p0'],c['p1'],', '.join(rn))
+        os.makedirs(HERE+'/../../../B2Level/Cert',exist_ok=True)
+        open(HERE+'/../../../B2Level/Cert/P%d.lean'%(i+1),'w').write(o)
+    o=hd%', universal level and the list of polynomials'; o=''.join('import B2Level.Cert.P%d\n'%(i+1) for i in range(8))+o.split('\n',1)[1]
+    o+='/-- The universal level: it fits every probability vector. -/\ndef uniL : Level :=\n  %s\n\n/-- Why it fits. -/\ndef uniFns : List Fn :=\n  [%s]\n\n'%(lev(U),',\n   '.join(map(fn,Ufn)))
+    o+='def certs : List PCert := [%s]\n\n/-- All levels of the ladders. -/\ndef levels : List Level := certs.flatMap fun C => C.rungs.map Rung.lev\n\nend B2Level\n'%', '.join('cert%d'%(i+1) for i in range(8))
+    open(HERE+'/../../../B2Level/Cert.lean','w').write(o)

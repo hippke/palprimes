@@ -63,6 +63,17 @@ name = "B4Level"
 roots = ["B4Level.Final"]
 globs = ["B4Level.+"]
 
+# Base 2: level of distribution 0.314 and its consequences.
+[[lean_lib]]
+name = "B2Level"
+roots = ["B2Level.Final"]
+globs = ["B2Level.+"]
+
+[[lean_lib]]
+name = "B2Cons"
+roots = ["B2Cons.Final"]
+globs = ["B2Cons.+"]
+
 [[lean_lib]]
 name = "SmallBases"
 roots = ["SmallBases.Final", "SmallBases.Audit.Challenge", "SmallBases.Audit.Solution"]

@@ -1,0 +1,148 @@
+NOTE: report on what can be proved about base-2 palindromes short of Omega <= 3, written 2026-12-07 by an AI agent. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (lean/B2Cons/; claims of this report that are not theorems there are not formalised).
+
+REPORT.txt -- r2c_near_miss: what can be proved about base-2 palindromes short of Omega <= 3        2026-12-07, Claude Opus 5.5 (research subagent)
+Nobody else has read this. Labels: PROVED (complete argument, finite facts exact or in ball arithmetic), LEAN (compiled here, standard axioms, NOT audited), QUOTED (project record used as
+it stands), NUMERICAL, SKETCH, CONJECTURE. Paths relative to /astro/palindromic-primes/. Proofs of section 2: PROOF_T1.txt.
+
+=====================================================================================================
+0. ANSWER
+=====================================================================================================
+ (A) T2, the dichotomy. LEAN, no hypothesis, every base b >= 2: infinitely many palindromes n with Omega(n) <= 3, or Omega(n) = 4 and every prime factor below sqrt(n)
+     (lean_probe/T2.lean, compiled here in 12 s after the 3-minute file Shape.lean, axioms propext, Classical.choice, Quot.sound). General form (Theorem 5): a level theta gives >> X/log x palindromes n all of whose divisors d > 1 satisfy
+             d > x^(theta (83 Omega(d) - 82)/85).
+     At theta = 0.31405 (r1a): Omega <= 3, or n = p1p2p3p4 with p1p2 > x^0.3103 and p4 < x^0.3830. These shapes hold 16 % (theta = 0.2703), 6.1 % (0.31405), 4.0 % (0.3257) of the
+     four-prime integers with p1 > x^0.0326 (NUMERICAL). Up to the factors 84/85 and 167/170 the bounds p1p2 > x^theta, p4 < x^(1-2theta) are the limit of level-only sieves.
+ (B) T1. PROVED given r1a's level and the sieve of record: for every beta > (theta_3 - theta)/(2(1-theta)) = 0.0161 (theta = 0.31405), every large odd length L: >> X/log x integers n with
+     Omega(n) <= 3 whose L bits are palindromic except for the lowest beta L bits. A positive proportion of the binary palindromes m have an n with Omega(n) <= 3 at |n - m| < 2 m^0.0162 (Cor. 1).
+ (C) Two more dichotomies with a large least prime (exact constants): at most two prime factors below x^(0.9 theta), none below x^(theta/4) (Theorem 6); p1 >= x^(theta/5), p3 >= x^(4theta/5),
+     p4 <= x^(1-9theta/5) (Theorem 7). And Omega <= 4 with all primes > x^0.125 instead of x^0.0326 (Theorem 8, theta = 0.314).
+ (D) Recommendation: put (A) into Lean properly now (about one day with the audit), raise its theta when the base-2 level 0.314 is in Lean, and add (B) as second theorem.
+ The scout's T2 (p3 > x^0.2957, p1 > x^0.065 at 0.3257) is superseded: Theorem 6 gives p3 > x^0.2931 with p1 > x^0.0814 by hand, Theorem 5 is stronger in mass.
+ The brief's "equivalently kappa-palindromes" is not an equivalence: the project's kappa-palindromes have a free MIDDLE. Same exponent with kappa = 1 - 2 beta, different set (section 2).
+
+=====================================================================================================
+1. THE PARAMETER theta
+=====================================================================================================
+ P = binary palindromes of L = 2N+1 bits prime to 6, x = 2^L, X = #P ~ (2/3) 2^N. "Level theta" means: for every theta' < theta,
+ sum_{d<=x^theta', (d,6)=1} 3^omega(d) |#{n in P: d|n} - X/d| << X/(log x)^3, and the squares of primes up to x^theta' are negligible (o(X/log x) for p > x^c0).
+   theta      status
+   0.2608     LEAN, every base (Palprimes.MT.level_piStar_theta); squares up to x^0.2499 (squares_piStar2), so Theorem 5 in Lean uses theta = 0.2558
+   0.265      LEAN (L2) for b = 2 (C-3210)
+   0.2703     certified (C-7174, spot-checked)
+   0.31405    r1a (PROOF.txt; rate 0.6281; claimed proved, not refereed). Squares at this level: PROOF_T1.txt section 3 (Parseval mod p^2), beta = 0
+   0.316      expected limit of the type-class method (<= 0.31656 by r1c Theorem 4)
+   0.325748   ceiling of absolute methods in the torus model (proved cap on the actual points: 0.3289, see r2b section 2)
+ Sieve for Omega <= 3: theta_3 = 8403/25000 = 0.33612 (t21, C-0895 validated with its audit qualifications, C-2412 for (Sq-CRI)) or 17/50 in Lean (L0232.Item_AbsCountB, every base).
+
+=====================================================================================================
+2. T1: Omega <= 3 NEXT TO A PALINDROME
+=====================================================================================================
+ THEOREM 1 (PROVED given QUOTED inputs). Let theta be a level of r1a's type [(M_rho), rho = 2 theta, in PROOF_T1.txt], beta > beta_3(theta) := (theta_3 - theta)/(2(1-theta)), beta < 3/20. For
+  every large odd L, at least c X_beta/log x of the X_beta ~ x^(1/2+beta) odd integers n of L bits, 3 !| n, with bit i = bit L-1-i for beta L <= i <= L-1-beta L, have Omega(n) <= 3.
+  (Equivalently: n differs from a palindrome of L bits only in its beta L lowest bits; |n - palindrome| < 2 x^beta.)
+  Idea: the low and the high block of beta L bits are free; their Fejer kernels have mean x^(-beta) each, so the level becomes theta + 2 beta(1-theta). The only new point is that the
+  frequencies of the free blocks and of the core do not interact; leaving O(log H) digits unused guarantees this for every degree H (Lemma 1, checked by brute force).
+ COROLLARY 1. (a) A positive proportion of the palindromes m of L bits have >= c x^beta/log x integers n, Omega(n) <= 3, with the same top L - beta L bits.
+  (b) A positive proportion of the shifts |h| < 2x^beta satisfy Omega(m + h) <= 3 for >> X/log x palindromes m.
+ THEOREM 1' (free middle: the project's kappa-palindromes). kappa_3(2) = (1 - theta_3)/(1 - theta).
+  - Today: every kappa < 0.909861 (0.904545 with theta_3 = 17/50). PROVED in Arb from C-7174 and C-5651's criterion (kap7174_arb.py). On file: 0.903752.
+  - At 0.31405: 0.967825. SKETCH (the relation lemma is proved, so Delta and the rate are those of palindromes; the window of Theorem K with a majorant of r1a's type is not written out).
+ THEOREM 2 (no free bits). Words v m v with m a palindrome, |v| = tau L/2, tau > (theta_3-theta)/(1/2-theta): as many integers as palindromes (x^(1/2)), >> x^(1/2)/log x with Omega <= 3. PROVED as Theorem 1.
+ THEOREM 3 (almost all shifts a = 6b in every interval of length x^beta), beta > (theta_3-theta)/(1/2-theta). PROVED given a block in the form of BT; at 0.31405 the block form is r1a's SKETCH.
+  On file: beta > 0.2880 (C-2274 at theta_3 = 0.33612; Lean C-2548: 0.332).
+      (thresholds rounded to the safe side. At 0.2703 only the kappa_3 entry is covered by a proof: C-7174 is not a majorant of r1a's type, so Theorems 1 to 3 are formulas there.)
+      theta                          0.2703     0.31405    0.316      0.325748
+      beta_3   (t21 / Lean 0.34)     0.0452     0.0161     0.0148     0.0077      /  0.0478  0.0190  0.0176  0.0106
+      kappa_3  (t21 / Lean 0.34)     0.909798   0.967825   0.970584   0.984617    /  0.904481 0.962169 0.964912 0.978862
+      tau_3    (t21), Theorems 2, 3  0.2866     0.1187     0.1094     0.0596
+  Trivial comparison: an interval of length x^theta_3 = x^0.336 at any integer contains Omega <= 3 by the same sieve.
+ In Lean today: the kappa-palindrome package KappaOmega2 (b >= 3, Omega <= 2, free middle, Fejer weight); nothing for b = 2. A Lean proof of Theorem 1 needs (i) the base-2 majorant of r1a in Lean
+ (119-state automaton, 8 polynomials, 1136 functionals; B3High is the model), (ii) Lemma 1 (40 lines), (iii) the window estimate: copies of KO2's LK09..LK17 with two Fejer factors, (iv) squares: QK01..QK04,
+ (v) the sieve L0232.Item_AbsCountB (done). With today's Lean level 0.2608 (two-dimensional base-2 majorants, Major2D) the same route without (i) would give beta = 0.054.
+
+=====================================================================================================
+3. T2: THE DICHOTOMY FOR TRUE PALINDROMES
+=====================================================================================================
+ (There is no Theorem 4.)
+ THEOREM 5. Let theta be a level of P, theta > 85/333 = 0.25526. Then >= c X/log x of the n in P have: every divisor d > 1 of n satisfies d > x^(theta(83 Omega(d) - 82)/85). In particular
+   Omega(n) <= 3, or n = p1 p2 p3 p4 (p1 <= .. <= p4), p1 > x^(theta/85), p1p2 > x^(84 theta/85), p1p2p3 > x^(167 theta/85), p4 < x^(1 - 167 theta/85).
+  Status: the sieve statement is LEAN (lean_probe/Shape.lean: for every finite weighted set prime to b^3-b); from it the theorem for any theta is LEAN as an implication
+  (T2.lean, many_goodDiv: LevelHyp and SquareHyp imply the count), and with theta = 0.2558 it is LEAN without hypothesis in every base (many_palindromes_goodDiv). All three compile with the standard axioms.
+  Proof. Greaves' sieve at level y = x^theta counts, up to squares, n with weight Sigma(n) > 0, and (Greaves 1986, Lemma 1; Lean ItemS01) Sigma(n) > 0 forces
+     sum_{p|n, p<y^U} (U - log p/log y) < U - V,  U = 83/85, V = 1/85.                                                                             (*)
+   Usually (*) is combined with n < y^(V+RU) to give Omega <= R; the sieve itself does not use the size of n. For d | n the sum over p | d is at most the sum over p | n, so
+   Omega(d) U - log d/log y <= sum_{p|d, p<y^U} (U - log p/log y) < U - V (small primes divide n once). d = n gives Omega <= 4 as soon as theta(4U+V) > 1; d = n/p4 bounds p4. []
+  With the t21 weights (U = 41597/42015, V = 209/42015) the constants 84/85, 167/85 become 0.99502, 1.98507 (not checked: that every t21 device ends in the same Lemma 1).
+  Sharpness. The sets of C-0763 (R = 3) have level theta, no Omega <= 3, and their four-prime elements fill {p1p2, p3, p4 > x^theta} (C-6016). So no level-only argument can improve
+  p4 < x^(1-cx theta) beyond c = 2 or p1p2 > x^(c theta) beyond c = 1. Theorem 5 has c = 1.965 and 0.988.
+ THEOREM 6 (by hand). Level theta: >= cX/log x of the n in P have no prime factor below x^(theta/4) and at most two below x^(b theta), any b < 9/10. If theta > 5/16: Omega <= 3, or n = p1p2p3p4,
+   p1 >= x^(theta/4), p3 >= x^(b theta).
+  Proof. Weight 1 - (1/3) #{p | n: p < x^(b theta)} on n free of primes < z = x^(theta/4). Linear sieve with s = 4 (f(4) = (e^gamma/2) log 3, F(s) = 2e^gamma/s for s <= 3), units K X/log x:
+   (2/theta)[ log 3 - (1/3) log(3b/(1-b)) ] > 0 iff b < 9/10. The weight is <= 0 if three primes are below x^(b theta). Five primes: 2/4 + 3b > 1/theta is impossible for b near 9/10 and theta > 5/16. []
+  (r in place of 2: b = 1/(1+3^(-r)), Richert's constant. With s = 5: b = 0.9404 and the dichotomy from theta > 0.3105, NUMERICAL.)
+ THEOREM 7. For every theta > 5/17: >= cX/log x of the n in P have all primes >= x^(theta/5) and Omega <= 3, or n = p1p2p3p4 with p3 >= x^(4theta/5), p4 <= x^(1-9theta/5).
+   (Also p1 >= x^(theta/4), p3 >= x^(3theta/4), p4 <= x^(1-7theta/4) for theta > 4/13.)
+  Proof. Weight 1 - sum_{p|n} g(tau_p) - h(tau_min), tau = log p/(theta log x), g, h step functions on [1/5, 1). If tau3 < 4/5 or tau1+tau2+tau3 < 9/5 then g(tau1)+g(tau2)+g(tau3)+h(tau1) >= 1
+   (50,804 boxes, exact rationals), so the weight is <= 0, also for five or more primes; and five primes with tau3 >= 4/5, tau1+tau2+tau3 >= 9/5 have sum >= 17/5 > 1/theta. Main term:
+   lower sieve 2.80236 against cost <= 2.72153, margin 0.0808 > 0 (200-bit Arb, verify_S.py, cert_S5.json; negative control fails as it must). The certificate does not depend on theta. []
+ THEOREM 8 (Omega <= 4 with large primes; Richert). theta = 0.2703: all primes > x^0.0732; 0.314: x^0.1250; 0.316: x^0.1274; 0.3257: x^0.1362. (Lean today: x^0.0326 at 0.2608.) Arb (tables.py): with
+   s = theta/u in (2,4], V < 1: (5V - 1/theta) log(s-1) > V log(sV) - (1-V) log((s-1)/(s(1-V))). Omega <= 5: x^0.118, x^0.1516, x^0.1533, x^0.1604. Rough palindromes exist up to x^(theta/2).
+      theta                                          0.2608   0.2703   0.31405  0.316    0.325748
+      Thm 5   p1p2 >                                 0.2577   0.2671   0.3103   0.3122   0.3219
+              p4 <                                   0.4877   0.4690   0.3830   0.3792   0.3601      (limit 1 - 2 theta: 0.4784 0.4594 0.3719 0.3680 0.3485)
+      Thm 6   p1 >= / p3 >=                           -        -       0.0785/0.2826  0.0790/0.2844  0.0814/0.2931   (theta <= 5/16: at most two primes < x^(0.9 theta), Omega <= 5)
+      Thm 7   p1 >= / p3 >= / p4 <=                   -        -       0.0628/0.2512/0.4348  0.0632/0.2528/0.4312  0.0651/0.2605/0.4137
+      share of four-prime integers, p1 > x^(theta/5):  Thm 5: 26.7 % (0.2703), 13.5 % (0.31405), 9.7 % (0.3257).  Thm 7: 30.7 %, 23.7 %.  Thm 6: 23.7 %, 18.8 % (NUMERICAL, 0.31405 and 0.3257)
+ What T2 adds to the record. Lean has Omega <= 4 in base 2 with all primes > x^0.0326. Theorem 5 says the fourth prime is needed only for balanced n: no large prime (p4 below sqrt n), no small product.
+  It does not say that Omega = 4 occurs, and it does not give a positive proportion with Omega <= 3.
+
+=====================================================================================================
+4. OTHER STATEMENTS (task 3)
+=====================================================================================================
+ Kept: Corollary 1 (positive proportion of shifts / of palindromes), Theorem 3, Theorem 8.
+ Dropped, one line each:
+ - One or boundedly many free positions: the exponents do not move, so the level stays below 1/3 and C-0763 applies. A positive share of free bits is needed (Theorem 1).
+ - A bounded number of free positions on average over lengths: only log x lengths, no gain of a power. (All theorems here hold for EVERY large odd length.)
+ - A fixed shift h != 0: same level theta as h = 0, nothing new.
+ - "At most three prime factors above x^sigma": trivial for sigma >= 1/4; below that Theorem 6 (r primes below x^(theta/(1+3^-r))) is the right form.
+ - Chen type with p1 small: the adversary has p1 anywhere up to x^((1-2theta)/2) (0.186 at 0.31405), so p1 <= x^rho gives nothing better than the shapes above.
+
+=====================================================================================================
+5. DISTANCE TO THE GOAL (task 4)
+=====================================================================================================
+      theta                                                          0.2703          0.31405         0.316           0.325748
+  a  signed strip to x^0.33612: width in the exponent               0.0658          0.0221          0.0201          0.0104
+     = saving needed at the top over the proved absolute bound       x^0.0658        x^0.0221        x^0.0201        x^0.0104       (random size would give x^0.082)
+     saving needed at the floor 1/3                                  x^0.0630        x^0.0193        x^0.0173        x^0.0076
+     moduli that cannot be avoided: primes up to x^(1-2theta)        x^0.4594        x^0.3719        x^0.3680        x^0.3485
+  b  four-prime bound: S4 <= gamma x truth suffices, gamma =         3.86            12.39           12.65           14.08          NUMERICAL
+     generic upper bound / need (U/M; < 1 would prove the goal)      8.18            1.56            1.52            1.33           NUMERICAL
+     level-only adversary / need (J/M)                               5.13            1.48            1.44            1.28           NUMERICAL
+  c  Liouville level on smooth moduli (C-1167, "reported")           near 0.26       near 0.14       near 0.137      0.1075         exponent of x; see note
+  T1 distance from a palindrome, beta_3                              0.0452          0.0161          0.0148          0.0077
+  T2 largest prime of the fourth kind, p4 <                          0.4690          0.3830          0.3792          0.3601
+ Notes. b: clipped-linear weights, s = 5, best v for each line (tab4.py, reproduces r1d's 1.325 and 14.0); U/M and J/M stay above 1 for every theta < 1/3 by C-0763. c: C-1167 has 0.2588 at
+ level 0.2611 (base 2), 0.1378 at 0.31546 and 0.1366 at 0.31576 (bases 3, 4), 0.1075 at 0.32573 (base 4). Referee 2b confirms the transfer to base 2 (0.134 to 0.143 at the levels in reach).
+ Reading: going from 0.2703 to 0.31405 closes two thirds of the gap in (a), (b) and T1. What is left at the ceiling is small in size and needs a different kind of information.
+
+=====================================================================================================
+6. RECOMMENDATION (task 5)
+=====================================================================================================
+ First: Theorem 5 in Lean, in this form (it compiles here, names Omega3.Shape.*):
+   theorem infinite_palindromes_dichotomy (b) (hb : 2 <= b) : {n | IsPalindrome b n /\ n != 0 /\ (forall p in n.primeFactors, n^(3/1000) < p) /\
+        (Omega n <= 3 \/ (Omega n = 4 /\ forall p in n.primeFactors, p < n^(1/2)))}.Infinite
+  plus the counting form many_palindromes_goodDiv. Text: "In base 2 there are infinitely many palindromes with at most three prime factors, or with four prime factors all smaller than sqrt(n)."
+  Work left: project audit (comparator, kernels, statement file), cleaning of the generated file: about one day. New for b = 2 only (bases b >= 3 have Omega <= 3).
+  After the base-2 level 0.314 is in Lean (r1a section 8) the same file gives p4 < n^0.384 and p1p2 > n^0.310; only the two hypotheses LevelHyp, SquareHyp change. Squares up to x^0.307 are needed then.
+ Second: Theorem 1 with Corollary 1(a), "a positive proportion of binary palindromes m have an integer with at most three prime factors within m^0.019" (theta_3 = 17/50, theta = 0.31405). It is the closest statement
+  to the goal. Work: after the level, about 12 to 15 items (copies of KappaOmega2's K-part), estimate two days.
+ Limits of the Lean check: no audit, no comparator run. The negative control (exponent 49/100 in place of 1/2) does not compile, but by a time-out of the arithmetic, so it proves little.
+ A referee should check first: (1) the use of (*) without the size of n (one line in S01); (2) PROOF_T1 section 3 (3), small points, with r1a 3.2-3.4; (3) Lemma 1.
+
+=====================================================================================================
+7. FILES AND LIMITS
+=====================================================================================================
+ PROOF_T1.txt; lean_probe/ (gen.py, tail.lean -> Shape.lean, T2.lean, logs); verify_S.py/.log + cert_S4/5/6.json (Theorem 7); tables.py/.log (Theorem 8, all tables); kap7174_arb.py/.log;
+ rel_test.py. NUMERICAL only: lp.py, lp2.py, scaled.py (search), share.py, tab4.py, pmin4.py, scan*.py, look.py, mkcert.py, f*.log. Arb runs use the venv archive/main/r149_omega3_blocks/venv.
+ Theorems 1 to 3 rest on r1a's unrefereed PROOF.txt at 0.31405. Theorems 5 to 8 are implications from the level; only Theorem 5 at 0.2558 is unconditional in Lean.

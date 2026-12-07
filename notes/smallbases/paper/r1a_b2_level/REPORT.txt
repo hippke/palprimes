@@ -1,0 +1,152 @@
+NOTE: report on the base-2 level of distribution and on the limits of the method, written 2026-12-07 by an AI agent. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (B2Level.main_level in lean/B2Level/; the other claims of this report are not formalised).
+
+REPORT.txt -- r1a: the base-2 level by type classes                        2026-12-07, Claude Opus 5.5 (sub-agent). No human has read this.
+Paths relative to /astro/palindromic-primes/. "BT" = b3_block_2026-12-06/r8a_block_theorem_writeup/BLOCK_THEOREM.md, "r10a" = b3_block_2026-12-06/r10a_block_above_068/.
+Labels: PROVED (argument complete, finite facts exact/interval), NUMERICAL, CONJECTURE, SKETCH (argument given, not written out), QUOTED (project record).
+Rates rho are in base 2: level theta = rho/2. Need for Omega <= 3: rho > 2/3 (floor C-0763), rho > 0.67224 (sieve 0.33612).
+
+=====================================================================================================
+0. RESULT
+=====================================================================================================
+ (1) PROVED (PROOF.txt; certificate cert_H10.json, verify_b2.py, 48 checks PASS): rho = 0.6281. Base-2 palindromes of 2N+1 digits coprime to 6 have
+     level of distribution theta with 3^omega weights for EVERY theta < 0.31405 (before: 0.2703439 certified, 0.265 in Lean).
+     The target of Q-013 (level above 0.2761) is reached.
+ (2) The proof is much shorter than BT: no near-origin tile, no gluing, no K >= 10^290. Works for bases 3 and 4 too (section 3.2).
+ (3) The type-class method does NOT reach the ceiling 0.325748 in base 2. Its own ceiling is about rho = 0.632, level 0.316 (NUMERICAL value,
+     PROVED mechanism, section 4). With a large-sieve refinement perhaps 0.634 (NUMERICAL).
+ (4) Non-uniform or correlated weights cannot beat uniform ones in any method that majorises on the torus T^K: PROVED for every weight (section 5). The flip
+     argument is right there; it is NOT valid on the actual curve alpha -> (c_k alpha), and there correlated weights are not excluded by proof.
+ (5) Nothing here changes the obstruction for Omega <= 3: 0.31405 < 1/3. No idea of task 5 gains the missing 0.011 (section 7).
+
+=====================================================================================================
+1. THE INTERFACE (task 1)
+=====================================================================================================
+ - Sequence: P = palindromes of 2N+1 binary digits coprime to 6 (even lengths are all divisible by 3). c_k = 2^k + 2^(2N-k). The middle digit and the first digit
+   are dropped. Coprimality to 3 costs nothing: it is handled by the shifts beta = k/6, covered by "all beta". Moduli q coprime to 6.
+ - What consumes the estimate: the LEAN theorem Palprimes.level_theta (palprimes/lean/Palprimes/TL1/LevelTheta.lean:243), any b >= 2, 6/25 <= theta < 1/2. Its
+   hypothesis hTL is: for N >= N0, (2^N)^0.47 <= R0 <= x^theta, all finite sets Q of odd q in [R0, 2 R0], all beta:
+      sum_{q in Q} sum*_h Fprod 2 N (h/q + beta) <= R0 (2^N)^(-kappa),   Fprod 2 N (a) = prod_{1 <= k < N} |cos(pi c_k a)|  (PropC.lean:16).
+   On paper: C-0155 (TL1 => level), C-0175 (3^omega weights). So the analogue of Theorem A in base 2 is already in Lean; only hTL is needed.
+ - The old base-2 "block" (C-2598 ... C-7174) is a majorant on the 2-torus (s,s') with frequencies <= 2^l - 1. It is not needed any more.
+ - Carries. Relations = digit polynomials divisible by (z-2)(2z-1) = 2z^2 - 5z + 2 (PROVED). None of size <= 2; first (2,-3,-3,2) and (2,-3,-1,..,-1,-3,2) at size 3,
+   (2,-5,2) at size 5. (Agrees with Prop. S, C-0167: box b(b-1) = 2.) Automaton: state (c,r); u allowed iff c+u even; -> ((c+u)/2, 2r+u); accept c+2r = 0.
+   Relevant states H = 3..10: 7 15 25 39 55 73 95 119. Checked against brute force for N <= 5 at H = 10 [V1d]. So base 2 ALWAYS has carries above rho = log2(3/2) = 0.585.
+
+=====================================================================================================
+2. THE POLYNOMIAL HYPOTHESIS AND THE RATES (task 2)
+=====================================================================================================
+ - f = |cos(t/2)|. The remark "P = (1+e^{it})/2 is exact at p = 2" does not help: |P|^2 = f^2 <= f, while (A) asks |P|^2 >= f. f^2 being a polynomial only gives the L^2 norm
+   (rate 1) and the exact 4th moment. It does make (A) checkable by one Sturm sequence: |P|^2 = Q(c), (A) <=> Q^2 >= (1+c)/2 on [-1,1].
+   The zero at t = pi is harmless (T >= 0 is trivial there); as a kink it is what makes the line converge only like 1/H^2.
+ - The line in closed form: q0(H) = 1/(n sin(pi/(2n))), n = H+1. "mean >= q0" PROVED (quadrature at the n nodes pi + pi(2j+1)/n); attained: NUMERICAL (LP, 5 digits).
+   Rate = log2(pi/2) - 0.593/n^2 + ...
+ - (B) binds NOT at p = 2 but at p = 1.30..1.33 (the "dip"). Table (NUMERICAL; one real P per p; "carry" = with the ladder charge, best found):
+      H     line     p=2 with carry cost    dip, no carry    dip, with ladder
+      4    0.62769        0.62767              0.6200            0.6199
+      5    0.63498        0.63486              0.6253            0.6249
+      6    0.63937        0.63911              0.6267            0.6265
+      8    0.64416        0.64363              0.6286            0.6277
+     10    0.64659        0.64580              0.6301            0.6288     <- certified 0.6281
+     12    0.64798        0.64696              0.6305            -
+     16    0.64944        0.64803              0.6312            -
+     20    0.6501         -                    0.6314            -
+   (H = 14, 18 only for the p = 2 columns: 0.64763, 0.64827 with carries.)  log2(pi/2) = 0.651496.
+   Complex coefficients, geometric mixtures of two P, sums of squares: +0.0005 at the dip. Section 4 says why.
+ - True absolute ceiling on the curve for uniform digits, carries included: rho = 0.651370, theta = 0.325685 (NUMERICAL, curve.py), 0.00006 below C-1331's 0.325748.
+
+=====================================================================================================
+3. THE THEOREM (task 3)
+=====================================================================================================
+3.1 THEOREM (PROVED). For every theta < 0.31405 hTL holds (some kappa > 0); hence by level_theta
+       sum_{q <= x^theta, (q,6)=1} 3^omega(q) |#{n in P: q | n} - #P/q| <= #P/(log x)^3   for all large N.
+ Data: H = 10, h1 = 0.4354351 (rho = 0.62820), 8 polynomials, p-range [1.05, 2], carries by the ladder of r10a section 2 (flat weights were not tried: the
+ relations use the digits 2, 3 which carry real mass). 144 levels incl. the universal one, 1136 functionals. Polynomials (z_0..z_10, leading/trailing zeros kept in polys_H10.json):
+   [1.05, 1.172]   .000124 0 0 -.001366 0 0 .070701 .859482 .071082
+   [1.171, 1.269]  .00078 .000607 -.003263 -.000345 .082449 .841833 .081914 -.000363 -.003333
+   [1.268, 1.308]  -.000374 .000108 .001644 -.004301 -.002463 .088863 .832627 .089066 -.002466 -.004339 .001639
+   [1.307, 1.347]  -.00043 0 .001584 -.003218 -.005818 .095371 .825576 .09448 -.005915 -.003215 .001592
+   [1.346, 1.436]  .000335 -.000735 0 .002664 -.001499 -.010292 .102297 .816965 .102149 -.010281 -.001535
+   [1.435, 1.507]  -.000883 .002569 0 -.013866 .10991 .810296 .106237 -.014257
+   [1.506, 1.792]  -.003041 .006894 -.026082 .129406 .789916 .123727 -.028795 .00798
+   [1.791, 2]      .002358 -.009279 .026928 -.077198 .202304 .768356 .086894
+ Run: python3 -I verify_b2.py cert_H10.json 0.6281   (1 s, standard library).  test_cert.py: float test of the ladder logic on 2880 sampled types, no violation.
+3.2 THE SIMPLIFICATION (for the orchestrator; applies to bases 3, 4). Theorem A already treats the points with |f| > Xi^-c by the fourth moment (c < 2 theta theta_w/3). So the
+ mixture T_far of BT section 5 is needed only where F <= Xi^-c, and BT Prop. 5 with d = c (instead of the tiny d = 0.6 delta) does the rest, applied once to all N positions
+ with sub-blocks of a FIXED length kappa. BT sections 6, 7 (tile, partitions, Jensen, gluing), super-blocks and (B4) disappear, and polynomials are needed only for p >= 1.05.
+3.3 "For every admissible K a block with psi - Delta >= rho": not proved in this form (it is not needed). SKETCH: the tile with digits -1,0,1 in the proportions
+ 0.062, 0.876, 0.062 has variance 0.124 < 1/8 and entropy 0.6648 > rho, so BT sections 6-8 would go through.
+
+=====================================================================================================
+4. THE CEILING OF THE TYPE-CLASS METHOD IN BASE 2
+=====================================================================================================
+ PROPOSITION (PROVED). Let T = sum_c pi_c |mu_c^|^2, mu_c probability measures on Z^K (this contains all mixtures of difference laws, in particular all type-class mixtures).
+ If T >= prod f(x_j) on T^K, then for every 1 < p < 2, tau = 2 - 2/p, and every positive measure nu on the circle
+     T^(0)^(tau/K) >= int f dnu / ||M_nu||,    ||M_nu|| = sup { int |sum z_k e^{ikt}|^2 dnu : ||z||_p = 1 } .
+ Proof. Integrate T >= F against nu^{tensor K}. Left: (int f dnu)^K. Right: int |mu^|^2 dnu^K <= ||M_nu^{tensor K}||_{p->p'} ||mu||_p^2; the norm p -> p' is multiplicative for p <= p',
+ and ||mu||_p^2 <= ||mu||_2^{2 tau} (Hoelder, ||mu||_1 = 1). Then sum pi_c ||mu_c||_2^{2tau} <= (sum pi_c ||mu_c||_2^2)^tau = T^(0)^tau.  []
+ So the dip is intrinsic. Primal values of the dual programme (sums of squares, H = 12): 0.6311 at p = 1.30..1.32; H -> infinity about 0.632: NUMERICAL.
+ At the dip the bad points have F about 2^(-0.21 N) and angles spread over |t| < 1.75. General positive-definite blocks are NOT limited by this argument (dnn.py: the corresponding bound for
+ T^ >= 0, T >= 0 has no dip). A block beyond 0.632 would have to be positive definite but not a mixture of |mu^|^2. Open, and worth only 0.01 in the level.
+ Refinement tried (ls4.py): apply the large sieve on the innermost 2 theta N positions with a test polynomial R adapted to the bad points: dip moves to p = 1.35..1.4, value about 0.634 (NUMERICAL).
+
+=====================================================================================================
+5. WEIGHTS (task 1, last part)
+=====================================================================================================
+ PROVED (torus): for ANY complex weight w on {0,1}^K with sum w = 1 and W(y) = sum w(e) e(e.y): int_{T^K} |W| >= (2/pi)^K.
+   Proof: test against g = prod e(y_j/2) sgn cos(pi y_j), |g| = 1, whose Fourier coefficients at all 2^K vectors e in {0,1}^K equal (2/pi)^K.  []
+   Hence every torus majorant T >= |W| has T^(0) >= (2/pi)^K and psi - Delta <= psi <= log2(pi/2): level <= 0.325748 for EVERY weight, sparse subfamily or forced bits.
+   This is Prop. W2 (C-0747) with a shorter proof. The orchestrator's flip argument is correct here, and only here.
+ CORRECTION: on the curve a single flip is not a symmetry (only the flip of all bits is), so the argument does not cover a method that majorises only on the curve. Status there:
+   uniform digits rho <= 0.657815 (C-0744, validated); product weights rho <= 0.663738 (C-0273, float); any weights: rho <= log2(sqrt 3) = 0.79248 PROVED here (same duality with
+   cubic test functions (2/sqrt3)(cos t - cos(3t)/6), t = pi y, sup 1, frequencies |u| <= 2, so no relation); any weights, test functions of degree 12 and 16: 0.6661 and 0.6652 over all periodic words of length <= 8 and <= 7 (NUMERICAL, words.py),
+   worst word 000111, i.e. below 2/3. A proof fails where r246 failed (neutral loops). C-0747 reports a true gain of at most 1.3e-4 from weights on the curve.
+
+=====================================================================================================
+6. CONSEQUENCES (task 4)
+=====================================================================================================
+   quantity                                   formula / record                         before        at 0.31405            at the ceiling 0.3257
+ kappa_3(2), theta_3 = 0.33612 (0.3366)   (1-theta_3)/(1-rho/2), C-0573/0574    0.903752      0.967826 (0.967126)   0.984525 (0.983813)
+ kappa_2(2), theta_2 = 0.5037589          (1-theta_2)/(1-rho/2), C-1100         0.675621      0.723436              0.735919
+     (SKETCH: Theorem K / K2 are stated for majorants without carries; base 2 needs the carry form. The new automaton has NO new relevant state [V1c], so the same norm bound holds.
+      C-0577's caps 0.98854, 0.72807 use the sieve levels of its time and the curve cap 0.657815.)
+ Q-013 (level above 0.2761)                                                     open          REACHED
+ Conditional Omega <= 3 in base 2         C-0780, C-0316: thresholds 0.27609 (with H4), 0.30067 (with the odd share): both PASSED. QUOTED, numerical thresholds, not re-audited.
+ Route 2, hybrid cap W*u_hyb              C-7160 code, run at 0.314: 75.6       7.78          75.6                  81.6     (Arb values of that code; QUOTED model)
+   even-Liouville (C-7017/C-7206, 0.26743)   clears     C-6904 Minkowski (0.267269)  clears     FORCED_HI (0.271722; needs cap > 9.45 at L = 35)  clears
+   100 % prime-free cap > 1 (0.2920)         clears (1.85 at 0.314)
+   FORCED_MID, q = x^0.310 as tested         excluded by Type I itself at 0.31405. With q in (x^0.31405, x^(1/3)]: REMAINS (x^0.3257 .. x^(1/3) at the ceiling)
+   L_3 = C-0763 with R = 3                   REMAINS at every level below 1/3, by theorem (Lean, OLP). Its members have all primes above x^theta inside (x^theta, x^(1-2theta)] (C-6018):
+                                             band (x^0.314, x^0.372], so "a positive share with P+ > x^0.372" (was 0.4692 of C-6018 at 0.2654) would exclude it. One-sided: mass ratio (1-theta)/(1-3theta) = 11.9.
+ What remains for Omega <= 3 in base 2: as before, information that L_3 violates (signed level, second moment beyond the level, or a Type II / one-sided bound at primes in x^0.314 .. x^0.372).
+ Q-012, remaining form: for every dyadic D in (x^0.31405, x^0.33612] (at best (x^0.3257, x^0.33612]):  sum_{d ~ D, (d,6)=1} mu^2(d) 3^omega(d) |E*(d)| << X (log x)^-A.
+   Absolute values lose x^(theta - 0.31405) by the proved bound and x^(theta - 0.3257) in truth, i.e. at theta = 0.33612 a saving x^0.0104 over the triangle inequality in h is needed
+   (x^0.0076 at theta = 1/3). C-1433's reduction to the conditioned sum is stated only up to D = x^(1/3).
+
+=====================================================================================================
+7. IDEAS TO PASS 0.325748 WITHOUT A SIGNED ESTIMATE (task 5)
+=====================================================================================================
+ - Other sequences of base-2 palindromes, sparse subfamilies, weights depending on mirrored positions (a mirrored pair is ONE digit e_k here), forced bits: closed on the torus by section 5. On the
+   curve: no proof, NUMERICAL cap below 2/3.
+ - Base 4 / twisted mirror: even lengths are multiples of 3 (Omega goes up by one); odd lengths are the same sequence, the relation lattice does not depend on the grouping. No gain. PROVED (trivially).
+ - Arithmetic progressions inside palindromes: base-2 palindromes of one length contain no 3-term progression and are Freiman 2-isomorphic to the cube (PROVED: no relation of size 2). So no AP-like subfamily.
+ - Cauchy-Schwarz / L2 in place of L1 per modulus: gives |R_d| <= X^(1/2), worse than the L1 value X^0.3486. Hoelder splits are worse too. Fewer moduli: the L1 bound is per modulus. No gain.
+ - The barrier C-0763 is for level-only sieves; every absolute level is below 1/3 by the above, so any success must use information of another kind.
+
+=====================================================================================================
+8. FOR A REFEREE / LEAN
+=====================================================================================================
+ 1 PROOF.txt section 3 (one page): claim (3.2), in particular case (ii) and the split at F_u = 2^(-cN) with J inside the used positions.   2 Lemmas C, P, L of r10a (unchanged; in Lean for base 3: lean/b3block/high).
+ 3 Lemma 2.4 = Palprimes.TL1 inner_term_le (already Lean, b >= 2).   4 level_theta (Lean).
+ Lean plan: target hTL at theta = 157/500 = 0.314. Reuse B3High items for Lemmas C, P, L, BT 5 (Prop. 5), Lemma 9; new: base-2 automaton (119 states), the 8 polynomials (degree 10, one Sturm/SOS each
+ for Q^2 - (1+c)/2), (P2) at 16 ends for 1136 functionals (the bulk). A lighter certificate should exist at H = 6, about rho = 0.625 (39 states), level 0.3125 (estimate, not built).
+ Not proved here: section 4's numbers, kappa values (SKETCH), Route-2 values (QUOTED), everything marked NUMERICAL.
+ Caveats: same model family as the earlier authors. All polynomials were found by local search; their optimality is not claimed. 1136/144 count data in cert_H10.json; the verifier's figure 1669 repeats
+ some in its negative controls. CPU rule: for short times 4 processes ran (3 search workers + 1 script), above the 3-core limit; scripts were mostly run without -I (the verifier with -I).
+
+=====================================================================================================
+9. FILES
+=====================================================================================================
+ PROOF.txt (proof)  verify_b2.py, cert_H10.json, verify_H10.log (certificate)  polys_H10.json, test_cert.py/.log
+ auto2.py (automaton) line2.py (line, p = 2) ccp2.py, scan48.log, scan_4_8.pkl, scanp.py (dip) mklad2.py, ladder.py, mkcert2.py, cover2.py, cover10.log, cand*.py/.log/.pkl (certificate search)
+ sos.py, dual.py, dnn.py (section 4) ls2/3/4.py (large-sieve refinement) sig.py, cplx.py, mix2.py (failed attempts) curve.py (ceiling) words.py, words16.py/.log (weights) kap.py (kappa automaton) route2.py/.log

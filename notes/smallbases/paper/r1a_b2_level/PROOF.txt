@@ -1,0 +1,95 @@
+NOTE: paper proof of the base-2 level of distribution (every theta < 0.31405), written 2026-12-07 by an AI agent. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (B2Level.main_level in lean/B2Level/, theta = 157/500).
+
+PROOF.txt -- r1a: the base-2 level theorem, complete proof (the finite facts: verify_b2.py on the certificate)
+2026-12-07, Claude Opus 5.5. No human has read this. "BT" = b3_block_2026-12-06/r8a_block_theorem_writeup/BLOCK_THEOREM.md,
+"r10a" = b3_block_2026-12-06/r10a_block_above_068/REPORT.txt. ln = natural logarithm; log_2 as written.
+
+=====================================================================================================
+1. STATEMENT
+=====================================================================================================
+Base 2, N >= 1, x = 2^(2N+1), c_k = 2^k + 2^(2N-k). f(t) = |cos(t/2)| = |(1+e^{it})/2|.
+F(alpha) := prod_{k=1}^{N-1} f(2 pi c_k alpha)  (the normalised transform of the palindromes of 2N+1 binary digits is, in modulus,
+F times the factor of the middle digit, with the first digit fixed to 1; the Lean object Fprod 2 N of palprimes/lean/Palprimes is at most F
+up to which of the O(1) outermost and middle factors are kept, and all of them are <= 1).
+
+THEOREM 1. Let rho be the rate of the certificate (verify_b2.py). For every theta with 6/25 <= theta < rho/2 there are kappa0 > 0 and N0
+ such that for N >= N0, every R0 with 2^(0.47 N) <= R0 <= x^theta, every finite set Q of odd integers in [R0, 2 R0] and every real beta
+        sum_{q in Q} sum_{h mod q, (h,q)=1} F(h/q + beta)  <=  R0 2^(-kappa0 N).                                              (TL1)
+COROLLARY 2 (Lean theorem Palprimes.level_theta, palprimes/lean/Palprimes/TL1/LevelTheta.lean:243, whose hypothesis hTL is (TL1), any b >= 2,
+ 6/25 <= theta < 1/2; on paper C-0155 + C-0175). For every theta < rho/2, with P = palindromes of 2N+1 binary digits coprime to 6:
+        sum_{q <= x^theta, (q,6)=1} 3^omega(q) | #{n in P : q | n} - #P/q |  <=  #P/(log x)^3      for all large N
+ (paper version: <= #P exp(-c sqrt(log x))).
+
+Values: see REPORT.txt section 3.
+
+=====================================================================================================
+2. INGREDIENTS
+=====================================================================================================
+2.1 Automaton (base 2). State (c,r), start (0,0); the digit u is allowed if c+u is even, and leads to ((c+u)/2, 2r+u). Accept c + 2r = 0.
+ For u_k (k0 <= k < N): sum u_k c_k = 2^N (c + 2r) if all steps are allowed, and sum u_k c_k != 0 if some step is not allowed (look at the first
+ one, 2-adic valuation). Proof as BT Lemma 0 with 3 -> 2 (sum u_k 2^k = 2^N c, sum u_k 2^(2N-k) = 2^(N+1) r). For |u_k| <= H relevant states have
+ |c| < H (|c'| <= (|c|+H)/2) and |r| < H (|r| = |c|/2 at the end, |r| <= (|r'|+H)/2 backwards).
+ The relations are the digit polynomials divisible by (z-2)(2z-1) = 2z^2 - 5z + 2. None with |u| <= 2. First ones: size 3:
+ (2,-3,-3,2), (2,-3,-1,-3,2), (2,-3,-1,-1,-3,2), ... (a loop u = -1 at the state (-1,1)); size 5: (2,-5,2).
+ Relevant states for H = 1..10: 1 1 7 15 25 39 55 73 95 119. (From H = 7 on (+-6,-+3) is a second accepting pair; harmless.)
+ So in base 2 every degree H >= 3 has carries, and the box without carries, H <= 2, stops at log_2(3/2) = 0.585 (C-0555).
+
+2.2 Types. For kappa >= 2, a type m = (m_0..m_H), sum m_k = kappa; C_m, N_m, S_m, T_m = |S_m|^2, V = C(kappa+H, H): BT 3.1.
+ B_T: the carry operator on relevant states (BT 1.3); B of a product law = product of the B's; max row sum norm.
+
+2.3 Charges. Levels (g, tau, w), charge phi(beta) in [g_min, g_top], N^eff_m = N_m e^{-kappa phi(m/kappa)}: r10a 2.1, with the base-2 automaton.
+ LEMMA C (r10a 2.2, same proof): ||B_{T_m}|| <= C_w V / N^eff_m.
+ LEMMA P + LEMMA L (r10a 2.3, 2.4, same proofs): for every p in [p0, 2], p0 = 1.05, the certificate gives a real polynomial P with
+   (A) |P(t)|^2 >= f(t) for all t,   and for every y in R^kappa:
+   prod_j |P(y_j)| <= e^{-lam kappa h1} V max_m (N^eff_m)^lam |S_m(y)|,   lam = 1 - 1/p,   h1 = rho ln 2.                              (P)
+ For a constant type (one digit only): N_m = 1, T_m = 1, rho_beta(d) = 0 for d >= 1, so phi = g_min := the smallest g in the list.
+
+2.4 Large values (C-0157, first half of the proof; Lean: Palprimes.TL1 `inner_term_le`; r160 DOSSIER 2.9, validated r144). If D = 2^(d' N),
+ 0.47 <= d' <= 2 theta + o(1), then for every c >= 0, every beta, with J = floor(d' N) innermost positions and g_J = prod_{k in J} cos(pi c_k alpha):
+   sum over q in [D,2D) odd, (h,q) = 1 of |g_J(h/q+beta)|^4  <=  D 2^{-d' theta_2 N + o(N)},    theta_2 = log_2(4/3) = 0.41503...
+ (large sieve for g_J^2 after the unit 2^(N-J) is removed; mean of |g_J|^4 is (3/8)^J exactly, because the digits of |g_J|^4 are <= 2 and 2.1
+ says there is no relation of size 2).
+
+=====================================================================================================
+3. PROOF OF THEOREM 1
+=====================================================================================================
+Fix theta < rho/2. Put eta = (h1 - 2 theta ln 2)/3 > 0. Constants: c := 0.0650 (bits; 3 c < 0.47 theta_2), tau1 := 2(1 - 1/1.05) = 0.09524.
+[V4]: (0.47 theta_2/3) ln 2 > tau1 (h1 + g_min); take c close enough to 0.47 theta_2/3 that also c ln 2 > tau1 (h1 + g_min) + c2, some c2 > 0.
+kappa: an integer, fixed, large (chosen in 3.4). R = floor((N-1)/kappa). The used positions are the R kappa innermost ones with k <= N-1,
+cut into R consecutive sub-blocks of length kappa; y^i(alpha) in R^kappa is the vector (2 pi c_k alpha) for k in sub-block i.
+F_u(alpha) := product of f over the used positions. F <= F_u (all factors are <= 1). N_u := R kappa >= N - kappa - 1.
+Let D = R0 = 2^(d'N). A point is alpha = h/q + beta.
+
+3.1 Large points: F_u(alpha) > 2^(-cN). Then |g_J| >= F_u > 2^(-cN) (if J is inside the used positions, i.e. for large N), hence
+ F <= F_u <= |g_J| <= 2^(3cN) |g_J|^4, and by 2.4 their total is <= D 2^((3c - d' theta_2) N + o(N)) <= D 2^(-kappa1 N), kappa1 > 0.
+
+3.2 Small points: F_u(alpha) <= 2^(-cN). (F_u = 0 is trivial.) For a type m put a_m = ln N^eff_m - kappa (h1 - eta). For a tuple M = (m^1..m^R):
+   T_M(alpha) = prod_i T_{m^i}(y^i),   a_M = sum a_{m^i},   w_M = min(1, e^{a_M}).
+ CLAIM. There is c1 > 0 (independent of N, kappa) with    max_M w_M T_M(alpha)  >=  F_u(alpha) exp( c1 N - 2 R ln V - C(kappa) ).          (3.2)
+ Proof. s_i(tau) = max_m [ ln T_m(y^i) - ln F(y^i) + tau a_m ], s = sum_i s_i, for tau in [0,1], F(y^i) the product of f over sub-block i.
+  (i) tau >= tau1: p = 1/(1 - tau/2) in [1.05, 2]; square (P), use (A): F(y^i) <= e^{-tau kappa h1} V^2 max_m (N^eff_m)^tau T_m(y^i), so
+      s_i(tau) >= tau kappa eta - 2 ln V  and  s(tau) >= tau1 eta N_u - 2 R ln V.
+  (ii) tau <= tau1: constant types: s(tau) >= -ln F_u - tau N_u (h1 + g_min) >= c N ln 2 - tau1 N (h1 + g_min) >= c2 N.
+  So s >= c1 N - 2 R ln V on [0,1] for large N, c1 := min(tau1 eta, c2)/2.
+  Selection: word for word BT Prop. 5 (three cases: s'(0+) >= 0; s'(1-) <= 0; interior minimum tau*, exchange the active types one sub-block
+  at a time until a_M >= 0). The overshoot is max a_m - min a_m <= kappa (ln(H+1) + g_top) =: C(kappa).  []
+ Hence for small points F <= F_u <= exp(-c1 N + 2 R ln V + C(kappa)) sum_M w_M T_M(alpha)   (all terms are >= 0).
+
+3.3 Sum over all points. T_M is the transform of a law with coefficients T^_M(u) >= 0, sum 1, on u in [-H,H]^{N_u}. For each q
+   sum_{h mod q} T_M(h/q + beta) <= q sum_{u: q | W(u)} T^_M(u),   W(u) = sum u_k c_k.
+ W(u) = 0 contributes q nu_M, nu_M = sum over accepted runs <= prod_i ||B_{T_{m^i}}|| <= prod_i C_w V/N^eff_{m^i}. W(u) != 0: |W| < 2 H x, at most
+ x^{o(1)} divisors q. So the sum over q in [D, 2D] is <= 4 D^2 nu_M + 2 D x^{o(1)}. (This is TRANSFER.txt Lemma 2.1.) Multiply by w_M <= min(1, e^{a_M})
+ and use e^{a_M} prod 1/N^eff = e^{-(h1-eta) N_u}; there are V^R tuples:
+   sum_points sum_M w_M T_M <= V^R [ 4 D^2 e^{-(h1 - eta) N_u} (C_w V)^R + 2 D x^{o(1)} ].
+ D = 2^{d'N}, d' ln 2 <= 2 theta ln 2 + o(1) = h1 - 3 eta + o(1): D^2 e^{-(h1-eta)N_u} <= D e^{-eta N} e^{O(kappa)+o(N)} <= D for large N.
+
+3.4 Together, the small points contribute at most D exp( -c1 N + R (5 ln V + ln C_w) + o(N) ). R <= N/kappa and ln V <= H ln(kappa+1): choose kappa
+ (fixed, depending on theta) with (5 H ln(kappa+1) + ln C_w)/kappa <= c1/2. The total is <= D exp(-c1 N/3).   QED
+
+Remarks.
+ - No tile, no gluing, no block that majorises everywhere, no lower bound like K >= 10^290. Compared with BT: sections 6 and 7 of BT (near-origin
+   law, random partitions, Jensen, gluing) and the passage block -> Theorem A (super-blocks) are replaced by the large-value lemma 2.4, which
+   Theorem A needs anyway. The same shortening works in bases 3 and 4 (with theta_w instead of theta_2). It does not change the rates there.
+ - kappa is of moderate size: c1 is about tau1 eta/2, e.g. eta = 10^-3 gives kappa about 10^7.
+ - Where 1 - p > 0 was used in Prop. C / Theorem A (to beat the term D x^o(1)), the gain here is c1 (BT Prop. 5).

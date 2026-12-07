@@ -1,0 +1,109 @@
+NOTE: paper proof of Omega <= 3 close to base-2 palindromes, written 2026-12-07 by an AI agent. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. Superseded by the Lean proof (B2Cons.main_almost and B2Cons.main_near in lean/B2Cons/, exponent 1/50).
+
+PROOF_T1.txt -- r2c: Omega <= 3 close to base-2 palindromes (Theorems 1 to 3 of REPORT.txt), proofs
+2026-12-07, Claude Opus 5.5 (research subagent). Nobody else has read this.
+
+=====================================================================================================
+1. SETTING
+=====================================================================================================
+L = 2N+1 odd, x = 2^L, f = ceil(beta L), 0 < beta < 3/20, L' = L - 2f = 2n+1 (so n = N - f), kappa = 1 - 2 beta.
+A_beta(L) = { n in [2^(L-1), 2^L) : n odd, 3 does not divide n, bit i = bit L-1-i for f <= i <= L-1-f }.
+So n = v + 2^f m' + 2^(L-f) w, v < 2^f odd, w in [2^(f-1), 2^f), m' a symmetric string of L' bits (leading zeros allowed).
+X = #A_beta(L), X ~ (2/3) 2^(N+f-1), i.e. X = x^(1/2+beta+o(1)).
+Replacing the f lowest bits of n by the reversal of its f highest bits gives a palindrome m(n) of L bits with |n - m(n)| < 2^f <= 2 x^beta.
+F_n(alpha) = prod_{1 <= k < n} |cos(pi c'_k alpha)|, c'_k = 2^k + 2^(2n-k). (Palindromes of L' bits; first and middle digit dropped.)
+
+(M_rho)  [the only thing used about the level]  For every rho' < rho there are H, c > 0, c1 > 0, n0 and for every n >= n0 a function
+   Pi_n(alpha) = sum_u pi(u) e(W(u) alpha),  u in [-H,H]^{n-1},  W(u) = sum_k u_k c'_k,  pi(u) >= 0,  sum pi(u) <= 1,
+   (a) F_n(alpha) <= 2^(-c1 n) Pi_n(alpha) at every alpha with F_n(alpha) <= 2^(-c n);
+   (b) sum_{u: W(u) = 0} pi(u) <= 2^(-rho' n);      (c) 3c < rho' log_2(4/3).
+ Status: rho = 0.6281 from r1a PROOF.txt, 3.2 to 3.4: Pi = V^(-R) sum_M w_M T_M, c = 0.065 (3c = 0.195 < 0.26). [r1a works with F_u >= F_n, the product
+ over the used positions, which drops O(1) innermost or outermost factors. Read F_u for F_n below; every step is the same.]
+ If the level comes from a block in the sense of BT with psi - Delta = rho, (M_rho) holds too (TRANSFER.txt 2.3, 2.4), then for every alpha below the cut.
+(Lev_theta)  theta = rho/2: for every theta1 < theta the absolute sums
+   sum_{1<e<=x^theta1,(e,6)=1} 3^omega(e) e^(-1) sum*_{h mod e} max_{k mod 3} F_N(h/e + k/3) <= exp(-c sqrt(log x))
+ (paper form of the level: C-0155, C-0175, and C-2274 Lemma S2, which checked that this chain bounds the absolute sums).
+
+=====================================================================================================
+2. THE RELATION LEMMA
+=====================================================================================================
+LEMMA 1. Let 2^g >= 4H, and let u be supported on the positions g <= k < n. If |s|, |s'| < 2^(f-1) and
+      2s + 2^f W(u) + 2^(L-f) s' = 0,       then s = s' = 0 and W(u) = 0.
+Proof. Modulo 2^f: 2^f | 2s and |2s| < 2^f, so s = 0. Then W(u) = -2^(L-2f) s' = -2^(L') s'. But |W(u)| <= H sum_{k>=g} (2^k + 2^(2n-k)) < H (2^n + 2^(2n-g+1))
+ <= 4H 2^(L'-1-g) <= 2^(L'-1) < 2^(L') when g <= n-1, so s' = 0 and W(u) = 0. []
+ (rel_test.py, H = 3: without the gap there are mixed relations, with it none.) The g outermost core positions are dropped from F_n and Pi_n; they cost a factor O_H(1).
+
+=====================================================================================================
+3. THEOREM 1
+=====================================================================================================
+THEOREM 1. Assume (M_rho), (Lev_theta), theta = rho/2 >= 0.27. For every beta in (0,3/20) the set A_beta(L) has level of distribution (moduli prime to 6, weights 3^omega)
+   x^t for every t < Theta(beta) := 1 - (1-2beta)(1-theta) = theta + 2 beta (1-theta)   with t <= 0.34,
+ and sum_{x^c0 < p <= x^t} #{n in A_beta(L): p^2 | n} <= X x^(-eta) for every c0 > 0.
+ Hence for beta > beta_3(theta) = (theta_3 - theta)/(2(1-theta)) and every large odd L:
+   #{ n in A_beta(L) : Omega(n) <= 3, all prime factors > x^c } >= c X/log x.
+ theta_3 = 8403/25000 (t21, C-0895 + C-2412) or 17/50 (Lean: L0232.Item_AbsCountB, any base; there c = 1/250).
+
+Proof of the level. (1) For (d,6) = 1, A_d - X/d = d^(-1) sum_{e|d, e>1} sum*_{h mod e} S(h/e), S(alpha) = sum_{n in A} e(n alpha). The condition 3 !| n is a
+ combination of the shifts alpha + k/3. So |S(alpha)| <= 2^(N+f) max_k |Phi0(2 alpha_k)| |Phi0(2^(L-f) alpha_k)| F_n(2^f alpha_k), alpha_k = alpha + k/3,
+ Phi0(y) = |D_M(y)|/M, M = 2^(f-1), D_M(y) = sum_{j<M} e(jy). Everything below is uniform in real shifts of alpha. As usual (regrouping d = em)
+     sum_{d<=y} 3^omega(d)|A_d - X/d| <= (1+log y)^3 sum_{1<e<=y} 3^omega(e) e^(-1) sum*_h |S(h/e)|.
+ (2) e <= x^(kappa theta1), theta1 < theta close to theta: drop Phi0 <= 1. h -> 2^f h permutes the reduced residues mod e (e odd). This is (Lev_theta) at length L'.
+ (3) D <= e < 2D, D = x^t, kappa theta1 <= t <= t1 < Theta(beta). It suffices to show  Sigma := sum_e sum*_h Phi0 Phi0 F_n <= D x^(-delta).
+  Large points, F_n > 2^(-cn). Let J be the j = floor(log_2 D) innermost core positions (j < n because t <= 0.34 < kappa/2), g_J the product over J. Then
+   F_n <= 2^(3cn) |g_J|^4 and (large sieve, exact fourth moment (3/8)^j, r1a PROOF 2.4) sum |g_J|^4 <= D 2^(-j log_2(4/3) + o(L)). Now j >= 2 theta1 n (1 - o(1)), so by (c)
+   the large points give <= D 2^(3cn - 2 theta1 log_2(4/3) n + o(n)) <= D x^(-delta) (theta1 close to theta).
+  Small points. F_n <= 2^(-c1 n) Pi_n(2^f alpha) by (a) (Pi_n, F_n without the g outermost core positions).
+   Fejer: Phi0 <= Phi, Phi(y) = C sum_{0<=i<f} 2^(-i) (|D_{M_i}(y)|/M_i)^2, M_i = max(1, 2^(f-1-i)). [|D_M|/M <= min(1, 1/(2M||y||)), and (|D_m|/m)^2 >= 4/pi^2 for ||y|| <= 1/(2m).]
+   Phi has coefficients >= 0, frequencies |s| < M, total mass <= 2C, mean Phi^(0) <= C f/M.
+   Extend the sum to all h mod e, expand Phi(2 alpha) Pi_n(2^f alpha) Phi(2^(L-f) alpha): the frequencies are 2s + 2^f W(u) + 2^(L-f) s'. By Lemma 1 the zero frequency
+   has mass <= (C f/M)^2 2^(-rho' n) = x^(-2beta - (1-2beta) rho'/2 + o(1)) and contributes 4D^2 times this. A nonzero frequency is O(H x), so it is divisible by x^o(1) of the e,
+   and the total mass is O(1): contribution D x^o(1). With the factor 2^(-c1 n):
+       Sigma_small <= x^(-c1 kappa/2 + o(1)) D ( x^(t - 2beta - (1-2beta) rho'/2) + 1 ) <= D x^(-delta),
+   because t <= t1 < 2beta + (1-2beta) theta = Theta(beta) and rho'/2 is close to theta. []
+Squares. For p in (Q,2Q], Q = x^t: A_{p^2} <= X/p^2 + p^(-2) sum_{h mod p^2, h != 0} |S(h/p^2)|. t >= kappa theta1 (as in (3)), small points: zero frequency
+ Q x^(-Theta(beta)+o(1)), other frequencies x^o(1), all times x^(-c1 kappa/2). Large points: for each p, g_J^2 with j = floor(log_2 p) - 3 innermost positions has (after removing a unit
+ 2^r) frequencies in an interval of length < p^2, so by Parseval mod p^2, sum_{h mod p^2} |g_J|^4 = p^2 (3/8)^j; divide by p^2 and sum over p:
+ Q^(1 - log_2(8/3) + o(1)) = Q^(-log_2(4/3)+o(1)), the same exponent as in (3). For x^c0 < Q < x^(kappa theta1) apply the same with a shorter core (the innermost
+ positions of a palindrome of length L'' with x''^(theta1) = Q; F_n(alpha) <= F_{n''}(2^r alpha)), as in Lemma SS. []
+Sieve. Level x^t and squares up to x^t with t > theta_3 is all the sieve needs; density 1/d for (d,6) = 1, n < x. []
+
+Corollary 1 (same hypotheses, beta > beta_3(theta), beta fixed).
+ (a) A positive proportion of the binary palindromes m with L bits have >= c x^beta/log x integers n with Omega(n) <= 3 and |n - m| < 2 x^beta (same top L - f bits).
+ (b) A positive proportion of the shifts |h| < 2 x^beta satisfy Omega(m + h) <= 3 for >= c 2^N/log x palindromes m of L bits.
+Proof. Let G be the good n of Theorem 1, #G >= c 2^(N+f)/log x, all their prime factors are > x^c0. (a) n -> m(n); for given m the n lie in one interval of 2^f integers,
+ which contains O(x^beta/log x) integers without prime factors <= x^min(c0,beta/2) (upper sieve). There are 2^N palindromes m of L bits. (b) h = n - m(n); for given h the number of m
+ with m + h free of primes <= x^c0 is O(2^N/log x) uniformly in h (upper sieve; the level of {m + h}, e.g. x^(1/5), is an absolute one and does not see h). Pigeonhole. []
+
+Remark (exponents cannot be improved inside the method). The mean of |S|/X over the torus is x^(-2beta-(1-2beta) theta_abs), so absolute methods stop at Theta(beta) with theta = theta_abs.
+
+=====================================================================================================
+4. VARIANTS
+=====================================================================================================
+Theorem 2 (no free bits at all: repeated ends). B_tau(L) = { n = v + 2^f m' + 2^(L-f) v : v < 2^f with first and last bit 1, m' symmetric of L' bits, 3 !| n }, f = ceil(tau L/2).
+ I.e. the binary word of n is v m' v, the two ends are equal instead of mirrored. #B ~ x^(1/2) up to a constant, as for palindromes. Under the hypotheses of Theorem 1 the level is
+ (1-tau) theta + tau/2, so Omega <= 3 for >= c #B/log x elements as soon as tau > tau_3(theta) = (theta_3 - theta)/(1/2 - theta).
+ Proof. As above with one Fejer factor at the frequency 1 + 2^(L-f): relation s(1 + 2^(L-f)) + 2^f W(u) = 0 forces 2^f | s, |s| < 2^f, s = 0. Mean M^(-1) = x^(-tau/2). []
+ (s runs over the differences of the f-2 free bits, so multiply by 2; |2s| < 2^f as in Lemma 1. 3 does not divide c'_k, so the class mod 3 is equidistributed.)
+
+Theorem 1' (free middle, the project's kappa-palindromes: the outer floor(kappa L/2) pairs mirror, the middle (1-kappa) L bits are free). Same level formula with
+ kappa = 1 - 2beta: 1 - kappa(1-theta), so kappa_3(2) = (1-theta_3)/(1-theta). Relation lemma: W(u) + s 2^m = 0 with u on positions k < m - g, 2^g > H, |s| <= W/2. With c_k = 2^k + 2^(L-1-k),
+ j0 the lowest position used, r the number of positions, t(2) = sum u 2^(k-j0), t* = sum u 2^(j0+r-1-k), one gets t(2) + W 2^(2g+r) t* + s 2^(g+r) = 0, so t(2) = k' 2^r with |k'| < H,
+ k' + W 2^(2g) t* + s 2^g = 0, hence t* = 0 (size), 2^g | k', k' = 0, s = 0, t(2) = 0: the palindrome relations only. So Delta and psi are those of palindromes.
+ The rest is Theorem K (C-0573) with the cut of C-5651 section 3 at each dyadic D (the free middle serves D <= x^(1-kappa)). SKETCH for majorants of the r1a type: the cut c1-condition
+ was checked by hand (available 0.138 rho bits per position against 0.060 needed), not written out.
+
+Theorem 3 (almost all shifts). Suppose a block in the sense of BT with psi - Delta >= 2 theta exists (T >= F on the whole torus). For beta > (theta_3 - theta)/(1/2 - theta), every
+ interval of x^beta shifts a = 6b, |a| <= x: all but x^(beta-eta) of them have Omega(m + a) <= 3 for >= c 2^N/log x palindromes m of L bits.
+ Status: PROVED given such a block. At theta = 0.31405 r1a gives (M_rho), and the block form only as a SKETCH (its section 3.3), so at this level Theorem 3 is a SKETCH.
+ Proof. The sieve weights are fixed, so the remainder is R(a) = sum_{1<e<=y} C_e A_a(e), A_a(e) = e^(-1) sum*_h S(h/e) e(ha/e), |C_e| <= x^o(1). e <= x^theta1: absolute, for every a.
+ e ~ E = x^t, theta1 <= t <= theta_3: smooth the interval of a by a Fejer weight, F_B(y) = its transform >= 0, F_B(0) = 2B, frequencies |s| < 2B, coefficients <= 1. Then
+ sum_a |R_E(a)|^2 <= x^o(1) E^(-2) sum_{alpha,alpha'} |S(alpha)||S(alpha')| F_B(alpha-alpha') =: x^o(1) Q. Q is a nonnegative form with a positive definite kernel, so it suffices to
+ treat the large points (F_core > 2^(-cn)) and the small points separately. Large: F_B <= 2B and Sum |S| <= X E x^(-delta) (Theorem 1 (3)), so Q_large <= 2B X^2 x^(-2delta). Small: bound |S(alpha)|
+ by x^(-c1) T(alpha) with all positions and |S(alpha')| by x^(-c1) T'(alpha') with the core positions k >= f + g, 2^f >= 4B. Frequencies: e | W(u) + s, e' | W(v) - s.
+  both zero: W(v) = s is divisible by 2^f, so s = 0: E^2 x^(-theta) x^(-theta(1-2beta)) [relative to X^2, after the division by E^2], need < x^(beta): t < theta + beta(1/2-theta).
+  W(u) = -s, W(v) != s: E x^o(1) sum_{|s|<2B} mass(W(u) = -s). Given the outer part of u the core part is determined (multiples of 2^f), and the mass of one value of a nonnegative
+  transform is at most that of 0: <= E x^(-theta(1-2beta)+o(1)) < x^beta if t < theta + beta(1-2theta). The case W(v) = s = 0, W(u) != 0: the same bound.
+  both nonzero: x^o(1) 2B, times the saving x^(-2c1). Together Q <= B X^2 x^(-delta). Chebyshev.
+  Squares of primes: p <= x^theta1 absolute for every a; p in (x^theta1, x^theta_3]: first moment over a, zero frequency Q x^(-theta(1-2beta)-beta). []
+ HEURISTIC (not proved): with the outer positions used in T' too the threshold would be 2(theta_3 - theta).

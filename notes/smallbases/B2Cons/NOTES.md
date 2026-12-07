@@ -1,0 +1,11 @@
+# Notes (design agent, 2026-12-07; started see START)
+- Read r2c REPORT/PROOF_T1, lean_probe, base2, level. `Shape.lean` copied from r2c's lean_probe (namespace changed): Greaves without the size of n is kernel-checked, so that doubt is settled.
+- Route: one theorem for "n core positions + 2 x (m free bits at each end)": GG n m. m = 0 is the palindrome. Cut, large sieve, K02, K03 of B2Level reused.
+- Squares: Parseval mod p^2 (Omega3 item Q03 at b = 2), same cut as TL1; below (2^n)^0.47 a shorter core. No use of squares_piStar2.
+- T1: the free blocks get the Fejer weight (v = 1 + 2(a+b)), so |S| is exactly a nonnegative transform with mean 2^-m at each end; r2c's Fejer majorant (loss f) is not needed. Sieve: shape sieve at y = x^(17/50).
+- No lake: scripts/env.sh sets LEAN_PATH; scripts/mk.py compiles with `lean -o` into .lake/build here. Other packages are only read.
+- Stage D (linear sieve) added because `RosserAsymp` is proved in Palprimes for s <= 9: gives Omega <= 4 with primes >= x^(1/8) and the second dichotomy (r2c Theorem 6). A first version of target 3 (x^0.078 from Palprimes.Greaves.omega4_skeleton with U = 2499/3140, V = 1/785, T0 = 39/157 < 1/4) compiled and was replaced; it is a fallback if W03/W04 resist: then one item `0 < Mval P` is needed instead of W01-W06 (Mval about 0.14).
+- sanity.py: no counterexample for E01, E02, E04, S01-S03, R01-R03, P01, P02, P04, N02, W01, W02. Final.lean was test-compiled with `allItems := sorry`.
+- R03 split into R03, R04 (cosine expansion) to make them smaller.
+- W04 split into W07 (Mertens on one cell, two-sided) and W04 (Riemann sum).
+- **Design finished.** 30 items, 2 installed. frozen.sha256 covers the Lean files except Final and the items.

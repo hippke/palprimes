@@ -1,6 +1,6 @@
-# Scripts for the bases 2, 3 and 4
+# Scripts for the bases 2, 3 and 4, and for KappaP
 
-`check.sh` builds the libraries `B3Block`, `B3High`, `B3Level`, `B4Block`, `B4Level`, `B2Level`, `B2Cons`, `SmallBases`, prints the axioms of the
+`check.sh` builds the libraries `B3Block`, `B3High`, `B3Level`, `B4Block`, `B4Level`, `B2Level`, `B2Cons`, `KappaP`, `SmallBases`, prints the axioms of the
 public theorems (`scripts/axioms.lean`) and scans the sources for forbidden constructs. Run it from anywhere.
 
 The other files generate certificate items. The proof does not depend on them: the Lean files hold all the data, and Lean
@@ -19,7 +19,7 @@ checks every inequality. Run in `lean/`; plain `python3`, no packages. All outpu
 | `python3 scripts/smallbases/B2Level/gen_A.py AP1` (to `AP8`) `> B2Level/Items/AP1.lean` | Bernstein certificates of the base-2 polynomials of degree 10 |
 | `python3 scripts/smallbases/B2Level/gen_A.py data > B2Level/Data.lean` | the polynomials `QP1` to `QP8` |
 
-`B2Cons` has no generated certificates. (`B2Cons/Shape.lean` was derived once from files of `Omega3` and `B3Level` by a script that
+`B2Cons` and `KappaP` have no generated certificates. (`B2Cons/Shape.lean` was derived once from files of `Omega3` and `B3Level` by a script that
 is not kept; it is an ordinary proof file.)
 
 Inputs: `B2Level/cert_H10.json`, `B3High/cert_H14.json` and `B4Block/instances.json`, found by numerical optimisation (not included: it only produced

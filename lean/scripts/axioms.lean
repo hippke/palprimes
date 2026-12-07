@@ -53,3 +53,15 @@ import SmallBases.Final
 #print axioms SmallBases.many_almost_palindromes_Omega_le_three_base2
 #print axioms SmallBases.near_palindromes_Omega_le_three_base2
 #print axioms SmallBases.palSet_eq_piStar_base2
+-- Ω ≤ 2 in every base b ≥ 3: κ-palindromes with κ = 37/50, near palindromes
+#print axioms KappaP.infinite_kappaPal_Omega_le_two
+#print axioms KappaP.many_kappaPal_Omega_le_two
+#print axioms KappaP.infinite_nearPal_Omega_le_two
+#print axioms KappaP.many_nearPal_Omega_le_two
+#print axioms kappa_palindromes_37_50_omega_le_two
+#print axioms kappa_palindromes_37_50_omega_le_two_count
+#print axioms near_palindromes_omega_le_two
+#print axioms SmallBases.infinite_kappa_palindromes_Omega_le_two
+#print axioms SmallBases.many_kappa_palindromes_Omega_le_two
+#print axioms SmallBases.infinite_near_palindromes_Omega_le_two
+#print axioms SmallBases.many_near_palindromes_Omega_le_two

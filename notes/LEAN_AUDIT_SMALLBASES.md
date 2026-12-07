@@ -2,7 +2,7 @@
 
 **Every check of the new theorems passed.** All six kernels accept the nine theorems of the comparator
 challenge. Not run: `lake exe cache get` of the README (no network; the Mathlib packages were copied).
-The re-runs of the older comparators are in the section "The other commands of the README".
+The re-run of the Ω ≤ 4 comparator, an older theorem, did not finish: see the section "The other commands of the README".
 
 Audited commit: `975e08a63cddae83e5138aebcc14c4e5eca0dc8a` (branch `omega3-bases-3-4`), Lean and Mathlib v4.37.0-rc1 (Mathlib
 `31ce06ea`, the revision of `lake-manifest.json`). Audit copy: a fresh clone with the branch's `lean/.lake/packages`, no build
@@ -85,7 +85,7 @@ The older libraries are unchanged on this branch. Their commands were run again 
 |---|---|---|---|
 | `lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid` | **accepted** by all six kernels, exit 0 | 1463 s | cg 26.9 GB |
 | `lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid` | **accepted** by all six kernels, exit 0 | 879 s | cg 15.6 GB |
-| `lake build Audit && lake comparator --config Audit/comparator.json --paranoid` (Ω ≤ 5 and Ω ≤ 4) | **in progress at the time of writing**: built and exported, the first kernel (Lean paranoid) is running. Nothing about the theorems of this audit depends on it | – | – |
+| `lake build Audit && lake comparator --config Audit/comparator.json --paranoid` (Ω ≤ 5 and Ω ≤ 4) | **stopped unfinished**, no failure: built and exported, statements and axioms match, Lean paranoid **accepts**; the run was stopped after two hours by a time limit of the session, during lean4lean. The other kernels were not reached. The verdicts of `LEAN_AUDIT.md` stand (there con-ron runs out of memory on these theorems). Nothing about the theorems of this audit depends on it | 2 h, stopped | – |
 
 ## Findings
 1. **The stack overflow of lake at import depth 22 is gone.** `SmallBases.Final` is at depth 24 and `SmallBases.Audit.Solution` at 25, and

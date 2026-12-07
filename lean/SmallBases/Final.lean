@@ -1,4 +1,5 @@
 import Omega3.Final
+import SmallBases.Base2
 import SmallBases.Base3
 import SmallBases.Base4
 
@@ -6,6 +7,7 @@ import SmallBases.Base4
 # Ω ≤ 3 in every base `b ≥ 3`
 
 Bases 3 and 4 from `SmallBases.Base3` and `SmallBases.Base4`, bases `b ≥ 5` from `Omega3.Final`.
+`SmallBases.Base2` (weaker theorems in base 2) is imported so that this module contains all public theorems.
 -/
 
 open Finset

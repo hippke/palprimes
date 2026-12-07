@@ -37,3 +37,19 @@ import SmallBases.Final
 #print axioms SmallBases.noCarry_base4
 #print axioms SmallBases.palSet_eq_piStar_base3
 #print axioms SmallBases.palSet_eq_piStar_base4
+-- base 2: level of distribution 0.314, the dichotomy, Ω ≤ 4 with large factors, almost-palindromes
+#print axioms SmallBases.level_base2
+#print axioms SmallBases.level_elementary_base2
+#print axioms SmallBases.squares_base2
+#print axioms SmallBases.many_palindromes_divisors_base2
+#print axioms SmallBases.infinite_palindromes_dichotomy_base2
+#print axioms SmallBases.many_palindromes_dichotomy_base2
+#print axioms SmallBases.infinite_palindromes_dichotomy_large_factors_base2
+#print axioms SmallBases.many_palindromes_dichotomy_large_factors_base2
+#print axioms SmallBases.infinite_palindromes_Omega_le_four_large_factors_base2
+#print axioms SmallBases.many_palindromes_Omega_le_four_large_factors_base2
+#print axioms SmallBases.infinite_almost_palindromes_Omega_le_three_base2
+#print axioms SmallBases.infinite_almost_palindromes_Omega_le_three_digits_base2
+#print axioms SmallBases.many_almost_palindromes_Omega_le_three_base2
+#print axioms SmallBases.near_palindromes_Omega_le_three_base2
+#print axioms SmallBases.palSet_eq_piStar_base2

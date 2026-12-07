@@ -280,7 +280,8 @@ Remarks:
 - The κ = 37/50 theorem contains the κ = 7/10 theorem, but its counting form does not contain that of κ = 7/10, where the prime factors are above x^{1/100}
   instead of x^{1/167}. Both counting forms are for odd numbers of digits only, and their lower bounds are smaller than the expected order by a power
   of x, as for κ = 7/10.
-- The theorem on near palindromes does not say that a positive proportion of the palindromes has such an n nearby, as the Ω ≤ 3 theorem in base 2 does.
+- The theorem on near palindromes does not say that a positive proportion of the palindromes has such an n nearby, as the base-2 theorem on Ω ≤ 3
+  near palindromes does.
 - The constants c and N₀ are not explicit. Base 2 is not covered. GRH is not used.
 
 The proofs were found, written and formalised by AI agents, and the paper versions (excerpts in `notes/kappap/paper/`) are unrefereed. What is

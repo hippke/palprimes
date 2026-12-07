@@ -36,3 +36,29 @@ globs = ["Omega3.+"]
 name = "KappaOmega2"
 roots = ["KappaOmega2.FinalK", "KappaOmega2.Audit.Challenge", "KappaOmega2.Audit.Solution"]
 globs = ["KappaOmega2.+"]
+
+# The bases 3 and 4 (Ω ≤ 3), and every base b ≥ 3 together in SmallBases.Final.
+[[lean_lib]]
+name = "B3Block"
+roots = ["B3Block.Final"]
+globs = ["B3Block.+"]
+
+[[lean_lib]]
+name = "B3High"
+roots = ["B3High.Final"]
+globs = ["B3High.+"]
+
+[[lean_lib]]
+name = "B3Level"
+roots = ["B3Level.Final"]
+globs = ["B3Level.+"]
+
+[[lean_lib]]
+name = "B4Block"
+roots = ["B4Block.Final"]
+globs = ["B4Block.+"]
+
+[[lean_lib]]
+name = "B4Level"
+roots = ["B4Level.Final"]
+globs = ["B4Level.+"]

@@ -31,15 +31,21 @@ available.
 ![Status of "infinitely many base-b palindromes with Ω ≤ k" for b = 2 to 5 and k = 1 to 6](figures/omega_vs_base.svg)
 
 Status of the statement "infinitely many palindromes in base b with at most k prime factors (Ω ≤ k)". Green: known before
-this project (Tuxanidy and Panario, Ω ≤ 6). Blue: proved here in Lean and kernel-audited (Ω ≤ 3 holds in every base b ≥ 5,
-shown at b = 5). Orange: open; "conditional" marks results that rest on unproved hypotheses. The figure is about true
-palindromes; the Ω ≤ 2 result for κ-palindromes (7/10 of the digits mirrored) is not shown.
+this project (Tuxanidy and Panario, Ω ≤ 6). Blue: proved here in Lean (what has been checked is listed under Verification).
+Ω ≤ 3 holds in every base b ≥ 3; the column b = 5 stands for all larger bases. Orange: open; "conditional" marks results that
+rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 result for κ-palindromes (7/10 of the digits mirrored) is not shown.
 
 | Result | Status |
 |---|---|
 | Infinitely many palindromic primes in every base | open (the goal; `Palprimes.PalprimesInfinite b` in `lean/Palprimes/Statements.lean`) |
-| **Infinitely many palindromes with at most 3 prime factors (with multiplicity) in every base b ≥ 5** | **proved in Lean** (`Omega3.infinite_palindromes_Omega_le_three`) |
+| **Infinitely many palindromes with at most 3 prime factors (with multiplicity) in every base b ≥ 3** | **proved in Lean** (`SmallBases.infinite_palindromes_Omega_le_three`; the parts are `SmallBases.infinite_palindromes_Omega_le_three_base3`, `SmallBases.infinite_palindromes_Omega_le_three_base4` and, for b ≥ 5, `Omega3.infinite_palindromes_Omega_le_three`) |
+| Stronger form in base 3: infinitely many palindromes n with Ω(n) ≤ 3 and every prime factor > n^{1/250}. Among the palindromes with 2N + 1 digits coprime to 6, at least c·(5/2)^N/N are of this kind, with every prime factor > x^{1/250}, x = 3^{2N+1}, for N ≥ N₀ (c > 0 and N₀ are not explicit) | proved in Lean (`SmallBases.infinite_palindromes_Omega_le_three_large_factors_base3`, `SmallBases.many_palindromes_Omega_le_three_base3`) |
+| Stronger form in base 4: the same with palindromes coprime to 60, at least c·(10/3)^N/N of them, x = 4^{2N+1} | proved in Lean (`SmallBases.infinite_palindromes_Omega_le_three_large_factors_base4`, `SmallBases.many_palindromes_Omega_le_three_base4`) |
 | Stronger form: infinitely many palindromes n with Ω(n) ≤ 3 and every prime factor > n^{1/250} in every base b ≥ 5. Among the palindromes with 2N + 1 digits coprime to b³ − b, at least c·3^N/log x, x = b^{2N+1}, are of this kind | proved in Lean (`Omega3.infinite_palindromes_Omega_le_three_large_factors`, `Omega3.many_palindromes_Omega_le_three`) |
+| Level of distribution of the digit-weighted palindromes in base 3 (digit weights 3/10, 2/5, 3/10; not the palindromes counted equally): every θ < 0.34005 with weights 3^ω, over all moduli coprime to 6, error exp(−c√log x). General form: a majorant block of any degree with rate ρ gives every θ < 1/2 with 2θ < ρ | proved in Lean (`SmallBases.level_base3`, `SmallBases.level_of_block_base3`) |
+| Level of distribution of the digit-weighted palindromes in base 4 (digit weights 1/5, 3/10, 3/10, 1/5): every θ < 0.3435 with weights 3^ω, over all moduli coprime to 60, error exp(−c√log x) | proved in Lean (`SmallBases.level_base4`) |
+| Prime-square divisors of the same digit-weighted palindromes: Σ A_{p²} ≤ x^{−η} over the primes x^{c₀} < p ≤ x^{c₁}, for all 0 < c₀ < c₁ with c₁ < 0.34005 (base 3) or c₁ < 0.3435 (base 4), where A_{p²} is the total weight of the palindromes divisible by p² and η > 0 depends on c₀, c₁ | proved in Lean (`SmallBases.squares_base3`, `SmallBases.squares_base4`) |
+| Majorant blocks for the exponential sums of the digit-weighted palindromes: base 3, degree 8, rate 0.6739 (length K ≥ 10^294, 200 ∣ K) and degree 14, rate 0.6801 (K ≥ 10^556, 400 ∣ K); base 4, degree 6, rate 0.687 at exponent 0.999 (K ≥ 10^235, 120000 ∣ K), where Σ u_k(4^k + 4^{2N−k}) = 0 with all \|u_k\| ≤ 12 forces u = 0 (no carries) | proved in Lean (`B3Block.main`, `B3High.main`, `B4Block.main`) |
 | **Infinitely many κ-palindromes with at most 2 prime factors (with multiplicity) in every base b ≥ 3, for κ = 7/10: integers whose last ⌊7L/20⌋ digits mirror their first ⌊7L/20⌋ digits (L = number of digits)** | **proved in Lean** (`kappa_palindromes_omega_le_two`, `KappaOmega2.infinite_kappaPal_Omega_le_two`) |
 | Counting form: among the integers with 2N + 1 digits coprime to b³ − b whose first m = ⌊7(2N + 1)/20⌋ digits mirror the last ones, at least c·2^m·W/log x, W = b^{2N+1−2m}, x = b^{2N+1}, have Ω ≤ 2 and every prime factor > x^{1/100} | proved in Lean (`kappa_palindromes_omega_le_two_count`, `KappaOmega2.many_kappaPal_Omega_le_two`) |
 | **Infinitely many palindromes with at most 4 prime factors (with multiplicity) in every base b ≥ 2** | **proved in Lean** (`Palprimes.MT.infinite_palindromes_Omega_le_four`) |
@@ -63,7 +69,7 @@ released a proof of it as a Lean library ([announcement](https://alpo.ge/remark.
 Mathlib communities [certified the Lean verification of the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/),
 and this project treats GRH as a theorem.
 
-The main theorem, as stated in `lean/Palprimes/Omega4/Final.lean`:
+The Ω ≤ 4 theorem, which also covers base 2, as stated in `lean/Palprimes/Omega4/Final.lean`:
 
 ```lean
 theorem infinite_palindromes_Omega_le_four (b : ℕ) (hb : 2 ≤ b) :
@@ -120,6 +126,66 @@ fixed in `lean/Omega3/Statements.lean` and composed in `lean/Omega3/Skeleton.lea
 found on the way (among them three misprinted lemmas of Greaves 1986, Lemmas 2, 9 and 10, in cases the proof does not
 use) are in `notes/omega3/`. GRH is not used.
 
+### Ω ≤ 3 in bases 3 and 4
+
+The Ω ≤ 3 theorem for every base b ≥ 3, in the library `lean/SmallBases/`:
+
+```lean
+theorem infinite_palindromes_Omega_le_three (b : ℕ) (hb : 3 ≤ b) :
+    {n : ℕ | Palprimes.IsPalindrome b n ∧ Nat.IsAtMostAlmostPrime 3 n}.Infinite
+```
+
+For b ≥ 5 it is the theorem above. For b = 3 and b = 4 the sieve is the same one (level 17/50, `lean/Omega3/`), and what is
+new is the level of distribution it needs. The one-digit majorants used for b ≥ 5 are replaced by majorants in many digits.
+
+*Blocks.* Let f(t) be the modulus of the digit sum Σ_d g(d)e^{idt} of the weights g. A block of degree H and length K is a
+probability law on {−H, …, H}^K whose Fourier transform T is real and satisfies T(x) ≥ f(x₁)⋯f(x_K) everywhere. Put M
+independent copies on the digit positions k < N of a palindrome with 2N + 1 digits, and let ν(M) be the probability that
+the resulting integers u_k satisfy Σ u_k(b^k + b^{2N−k}) = 0. The block has rate ρ if ν(M) ≤ b^{−ρKM}. The sieve needs
+ρ > 2 · 17/50 = 0.68.
+
+*Construction.* Take two independent uniform vectors with the same digit counts (a type class with N_m elements). Their
+difference has the transform |S_m|² ≥ 0, with S_m the normalised sum of the characters of the class, and vanishes with
+probability only 1/N_m. The block is a fixed mixture of products of such laws over about √K sub-blocks. To see that it lies
+above the product of the f(x_j), take a polynomial P with |P|² ≥ f on the unit circle, expand ∏ P(x_j) over the type classes
+and split each coefficient by Hölder with an exponent p in [1, 2]: up to a factor polynomial in the sub-block length, a
+single class then carries the product. This needs, for every p, a polynomial whose coefficients have a small (weighted) ℓ^p norm. Finitely many
+polynomials suffice (five at degree 8, seven at degree 14, three in base 4), and their inequalities are checked in Lean. The
+gain vanishes at the origin, where a second explicit law takes over. Closing the gap between the two makes K astronomically
+large.
+
+*Carries.* In base 3 there are nonzero relations Σ u_k(3^k + 3^{2N−k}) = 0, for example with the digits (3, −7, −7, 3), and
+they lower the rate. They are the runs of a finite automaton. At degree 8 (`lean/B3Block/`) a flat charge on the large digits
+pays for them and the rate is 0.6739, which is not enough for the sieve. At degree 14 (`lean/B3High/`, 19 states) each type
+class pays its own certified growth rate, and a ladder of 350 AM–GM bounds shows that the classes with a large charge are too
+rare to matter. This gives the rate 0.6801. In base 4 (`lean/B4Block/`) coefficients of size at most 12 have no relation
+at all, so the degree-6 block has no carry loss, and its rate is 0.687.
+
+*From a block to Ω ≤ 3* (`lean/B3Level/`, `lean/B4Level/`). A block majorises the exponential sum of the weighted palindromes
+raised to a power slightly below 1. Averaging it over fractions with denominators up to x^θ, 2θ < ρ, and bounding the large
+values by a fourth moment gives the L¹ bound behind the level of distribution θ (Theorem A of the notes). The squares of primes
+follow from the same majorant and the Parseval identity modulo p². The weighted sieve was already in Lean for the b ≥ 5 theorem.
+The last step removes the weights by bounding each by its maximum, (2/5)^{N+1} or (3/10)^{N+1}, which is why the counting forms have
+(5/2)^N and (10/3)^N instead of the order 3^N or 4^N of the number of palindromes.
+
+<!-- TODO(lines): add the line counts of B3Block, B3High, B3Level, B4Block, B4Level and SmallBases here and in Layout. -->
+
+Remarks:
+
+- The constants c and N₀ are not explicit, and the proofs only take effect for palindromes with an astronomically large
+  number of digits: the block lengths are at least 10^556 in base 3 and 10^235 in base 4. This does not affect "infinitely many",
+  but the theorems say nothing about palindromes of a size that can be computed.
+- Base 2 is not covered, and this method cannot reach it. The zeroth Fourier coefficient of a block is at least the K-th power of
+  the mean of f. With independent digit weights in base 2 that mean is smallest for equal weights, where it is the mean
+  2/π of |cos(t/2)|. So the rate of any block, of any degree, is at most log₂(π/2) = 0.6515, and the level stays below 0.326,
+  short of the 0.34 of the sieve.
+- The paper proofs behind the formalisation were written and checked by AI agents and have not been read by a human. What is
+  claimed here is the Lean proof.
+
+Statements, proof structure and the paper proofs are in `notes/smallbases/`. GRH is not used.
+
+### Ω ≤ 2 for κ-palindromes
+
 The Ω ≤ 2 theorem for κ-palindromes, in `lean/KappaOmega2/FinalK.lean`:
 
 ```lean
@@ -160,6 +226,12 @@ The proof uses only the standard axioms `propext`, `Classical.choice` and `Quot.
 - **Ω ≤ 2 for κ-palindromes (`lean/KappaOmega2/`, `notes/LEAN_AUDIT_KAPPA2.md`):** `leanchecker` on all 125 modules and
   `leanchecker --fresh KappaOmega2.FinalK`; `lake comparator` against `lean/KappaOmega2/Audit/Challenge.lean` (main
   theorem and counting form with Mathlib definitions only), and all six kernels accept the export.
+<!-- TODO(audit): update this item, and only this item, when the final audit of the integrated libraries is done:
+     link notes/LEAN_AUDIT_SMALLBASES.md, module counts, leanchecker, comparator challenge and kernels. Then also add the
+     comparator command of SmallBases to the commands below. -->
+- **Ω ≤ 3 in bases 3 and 4 (`lean/SmallBases/` with `B3Block`, `B3High`, `B3Level`, `B4Block`, `B4Level`):** the theorems
+  compile and depend on the three standard axioms only (`#print axioms`), with no `sorry` and no `native_decide`. The
+  kernel replay and the comparator run described above have not been completed for these theorems yet.
 
 To reproduce, with Lean and Mathlib v4.37.0-rc1:
 
@@ -171,6 +243,7 @@ lake env lean scripts/axioms.lean
 lake build Audit && lake comparator --config Audit/comparator.json --paranoid
 lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid
 lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid
+lake build SmallBases
 ```
 
 The Ω ≤ 4 proof is large (about 39k lines in total, 244 modules). The kernel check of the base-2 and
@@ -186,8 +259,8 @@ modules in parallel, each loading Mathlib, and needs a lot of memory.
 ## Layout
 
 ```
-lean/                    Lean 4 project (libraries Palprimes, about 39k lines, Omega3, about 36k lines, and KappaOmega2,
-                         about 35k lines)
+lean/                    Lean 4 project (libraries Palprimes, about 39k lines, Omega3, about 36k lines, KappaOmega2,
+                         about 35k lines, and the six libraries of the Ω ≤ 3 theorem in bases 3 and 4)
   Palprimes/Defs.lean        palindromes, Π*_b, exponential-sum notation
   Palprimes/Statements.lean  target statements (definitions only)
   Palprimes/Digits/          digit API, Lemma 3 (injectivity), counting Π*_b
@@ -210,6 +283,12 @@ lean/                    Lean 4 project (libraries Palprimes, about 39k lines, O
   KappaOmega2/               the Ω ≤ 2 theorem for κ-palindromes (κ = 7/10, b ≥ 3): port of Omega3 to R = 2, κ items
                              (Items/LK*, Items/QK*), Lemmas R and E (LemmaR.lean), final theorems (FinalK.lean),
                              comparator challenge (Audit/)
+  SmallBases/                the Ω ≤ 3 theorems for b = 3, b = 4 and every b ≥ 3, and the side results (public statements)
+  B3Block/                   base 3: the block theorem at degree 8 (rate 0.6739), and the parts shared by the other blocks
+  B3High/                    base 3: the block theorem at degree 14 (rate 0.6801), with its integer certificate (Cert.lean)
+  B3Level/                   base 3: from a block to the level of distribution, squares of primes and Ω ≤ 3
+  B4Block/                   base 4: the block theorem at degree 6 (rate 0.687), no carries
+  B4Level/                   base 4: from the block to the level of distribution, squares of primes and Ω ≤ 3
   scripts/                   certificate generators (omega4/: the Ω ≤ 4 majorants; omega3/: band and h-table data,
                              statement sanity checks; kappa2/: sanity checks of the κ items and the
                              M12 restriction of the sieve port), axiom check
@@ -221,7 +300,7 @@ papers/                  paper drafts (TeX and PDF, or Markdown)
   digits01-almost-primes/    Almost primes with digits 0 and 1 in every base (Dartyge–Mauduit problem)
 notes/                   the mathematics behind the Lean proof: proofs, sieve route, plan, audit (omega3/: blueprint,
                          notes and statement corrections of the Ω ≤ 3 proof; kappa2/: plan, status and sieve port of the
-                         κ-palindrome proof)
+                         κ-palindrome proof; smallbases/: guide to the Ω ≤ 3 proof in bases 3 and 4, with the paper proofs)
 figures/                 status figure (Ω ≤ k against the base)
 data/                    exact palprime counts (base, digits, palindromes, palprimes)
 numerics/                Python checks used to design the sieve and audit Proposition W,

@@ -1,0 +1,892 @@
+## library B3Block: 85 modules, 7951 lines
+# B3Block
+files: 85
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 28)
+      9 set_option exponentiation.threshold
+     18 set_option linter.style.longLine
+      1 set_option maxRecDepth
+### all set_option lines
+  B3Block/Data.lean:7:set_option linter.style.longLine false
+  B3Block/Defs.lean:11:set_option linter.style.longLine false
+  B3Block/Items/AW2.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW3.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW4.lean:2:set_option linter.style.longLine false
+  B3Block/Items/AW5.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW1.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW1.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW2.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW2.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW3.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW3.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW4.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW4.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/BW5.lean:2:set_option linter.style.longLine false
+  B3Block/Items/BW5.lean:3:set_option exponentiation.threshold 5000
+  B3Block/Items/K06.lean:7:set_option exponentiation.threshold 2000
+  B3Block/Items/K06.lean:8:set_option maxRecDepth 8000
+  B3Block/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B3Block/SkelCarry.lean:5:set_option linter.style.longLine false
+  B3Block/SkelFar.lean:5:set_option linter.style.longLine false
+  B3Block/SkelNear.lean:5:set_option linter.style.longLine false
+  B3Block/SkelPoly.lean:5:set_option linter.style.longLine false
+  B3Block/Skeleton.lean:7:set_option linter.style.longLine false
+  B3Block/Skeleton.lean:8:set_option exponentiation.threshold 2000
+  B3Block/Statements.lean:11:set_option linter.style.longLine false
+  B3Block/TestStatements.lean:5:set_option linter.style.longLine false
+  B3Block/TestStatements.lean:131:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 4)
+  B3Block/Items/N10.lean:15:  decide +kernel
+  B3Block/TestStatements.lean:122:    3 ∣ q.1.1 + q.2 ∧ ((q.1.1 + q.2) / 3, 3 * q.1.2 + q.2) ∈ relStates).card = 15 := by decide +kernel
+  B3Block/TestStatements.lean:126:example : (types 2 3).card = 10 := by unfold types; decide +kernel
+  B3Block/TestStatements.lean:127:example : (cls (H := 2) 4 ![1, 2, 1]).card = 12 := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 4)
+      4 @[irreducible]
+
+## library B3High: 50 modules, 6048 lines
+# B3High
+files: 50
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 39)
+      6 set_option exponentiation.threshold
+     18 set_option linter.style.longLine
+     14 set_option maxHeartbeats
+      1 set_option maxRecDepth
+### all set_option lines
+  B3High/Cert.lean:5:set_option linter.style.longLine false
+  B3High/Data.lean:5:set_option linter.style.longLine false
+  B3High/Defs.lean:13:set_option linter.style.longLine false
+  B3High/Items/AP1.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP1.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP2.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP2.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP3.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP3.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP4.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP4.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP5.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP5.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP6.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP6.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/AP7.lean:2:set_option linter.style.longLine false
+  B3High/Items/AP7.lean:3:set_option maxHeartbeats 4000000
+  B3High/Items/K06.lean:7:set_option exponentiation.threshold 2000
+  B3High/Items/K06.lean:8:set_option maxRecDepth 8000
+  B3High/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B3High/Items/N10.lean:6:set_option exponentiation.threshold 5000
+  B3High/Items/N10.lean:21:set_option exponentiation.threshold 5000 in
+  B3High/SkelCarry.lean:5:set_option linter.style.longLine false
+  B3High/SkelFar.lean:5:set_option linter.style.longLine false
+  B3High/SkelLad.lean:5:set_option linter.style.longLine false
+  B3High/SkelNear.lean:5:set_option linter.style.longLine false
+  B3High/SkelPoly.lean:5:set_option linter.style.longLine false
+  B3High/SkelPoly.lean:81:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:89:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:97:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:105:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:113:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:121:set_option maxHeartbeats 4000000 in
+  B3High/SkelPoly.lean:129:set_option maxHeartbeats 4000000 in
+  B3High/Skeleton.lean:6:set_option linter.style.longLine false
+  B3High/Skeleton.lean:7:set_option exponentiation.threshold 2000
+  B3High/Statements.lean:12:set_option linter.style.longLine false
+  B3High/TestStatements.lean:5:set_option linter.style.longLine false
+  B3High/TestStatements.lean:13:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 50)
+  B3High/Items/C02.lean:44:  decide +kernel
+  B3High/Items/C02.lean:48:  decide +kernel
+  B3High/Items/C02.lean:85:  have h00 : ((0 : ℤ), (0 : ℤ)) ∈ relStates := by decide +kernel
+  B3High/Items/C09.lean:19:lemma f_0_0 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (0, 0) d = true) = {(-6), (-3), 0, 3, 6} := by decide +kernel
+  B3High/Items/C09.lean:21:lemma f_1_m5 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (1, -5) d = true) = {11, 14} := by decide +kernel
+  B3High/Items/C09.lean:23:lemma f_m1_5 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-1, 5) d = true) = {(-14), (-11)} := by decide +kernel
+  B3High/Items/C09.lean:25:lemma f_1_3 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (1, 3) d = true) = {(-13), (-10), (-7), (-4)} := by decide +kernel
+  B3High/Items/C09.lean:27:lemma f_m1_m3 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-1, -3) d = true) = {4, 7, 10, 13} := by decide +kernel
+  B3High/Items/C09.lean:29:lemma f_2_m2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (2, -2) d = true) = {1, 4, 7, 10} := by decide +kernel
+  B3High/Items/C09.lean:31:lemma f_m2_2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-2, 2) d = true) = {(-10), (-7), (-4), (-1)} := by decide +kernel
+  B3High/Items/C09.lean:33:lemma f_2_6 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (2, 6) d = true) = {(-14)} := by decide +kernel
+  B3High/Items/C09.lean:35:lemma f_m2_m6 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-2, -6) d = true) = {14} := by decide +kernel
+  B3High/Items/C09.lean:37:lemma f_3_1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (3, 1) d = true) = {(-9), (-6), (-3), 0, 3} := by decide +kernel
+  B3High/Items/C09.lean:39:lemma f_m3_m1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-3, -1) d = true) = {(-3), 0, 3, 6, 9} := by decide +kernel
+  B3High/Items/C09.lean:41:lemma f_4_m4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (4, -4) d = true) = {8, 11, 14} := by decide +kernel
+  B3High/Items/C09.lean:43:lemma f_m4_4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-4, 4) d = true) = {(-14), (-11), (-8)} := by decide +kernel
+  B3High/Items/C09.lean:45:lemma f_4_4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (4, 4) d = true) = {(-13), (-10), (-7)} := by decide +kernel
+  B3High/Items/C09.lean:47:lemma f_m4_m4 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-4, -4) d = true) = {7, 10, 13} := by decide +kernel
+  B3High/Items/C09.lean:49:lemma f_5_m1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (5, -1) d = true) = {(-2), 1, 4, 7} := by decide +kernel
+  B3High/Items/C09.lean:51:lemma f_m5_1 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-5, 1) d = true) = {(-7), (-4), (-1), 2} := by decide +kernel
+  B3High/Items/C09.lean:53:lemma f_6_2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (6, 2) d = true) = {(-12), (-9), (-6), (-3), 0} := by decide +kernel
+  B3High/Items/C09.lean:55:lemma f_m6_m2 : (Finset.Icc (-((14 : ℕ) : ℤ)) ((14 : ℕ) : ℤ)).filter (fun d => ok (-6, -2) d = true) = {0, 3, 6, 9, 12} := by decide +kernel
+  B3High/Items/C10.lean:9:  decide +kernel
+  B3High/Items/C10.lean:15:  decide +kernel
+  B3High/Items/C10.lean:21:  decide +kernel
+  B3High/Items/C10.lean:25:  decide +kernel
+  B3High/Items/C12.lean:25:    decide +kernel
+  B3High/Items/D01.lean:5:  decide +kernel
+  B3High/Items/D02.lean:5:  decide +kernel
+  B3High/Items/D03.lean:5:  decide +kernel
+  B3High/Items/D04.lean:5:  decide +kernel
+  B3High/Items/D05.lean:5:  decide +kernel
+  B3High/Items/D06.lean:5:  decide +kernel
+  B3High/Items/D07.lean:5:  decide +kernel
+  B3High/Items/D08.lean:5:  decide +kernel
+  B3High/Items/N10.lean:17:  decide +kernel
+  B3High/TestStatements.lean:31:example : relStates.card = 19 := by decide +kernel
+  B3High/TestStatements.lean:35:    3 ∣ q.1.1 + q.2 ∧ ((q.1.1 + q.2) / 3, 3 * q.1.2 + q.2) ∈ relStates).card = 67 := by decide +kernel
+  B3High/TestStatements.lean:38:example : relStates = repStates.toFinset ∪ (repStates.map fun s => -s).toFinset := by decide +kernel
+  B3High/TestStatements.lean:42:example : ∀ s ∈ relStates, s.1 + 3 * s.2 = 0 → s = (0, 0) := by decide +kernel
+  B3High/TestStatements.lean:49:example : levels.length = 32 := by decide +kernel
+  B3High/TestStatements.lean:52:example : certOK uniL.g { cert7 with p0 := 18500 } = false := by decide +kernel
+  B3High/TestStatements.lean:54:example : certOK uniL.g { cert7 with rungs := cert7.rungs.dropLast } = false := by decide +kernel
+  B3High/TestStatements.lean:56:example : certOK uniL.g { cert7 with rungs := cert7.rungs.eraseIdx 5 } = false := by decide +kernel
+  B3High/TestStatements.lean:58:example : certOK uniL.g { cert7 with z := cert7.z.set 1 625000 } = false := by decide +kernel
+  B3High/TestStatements.lean:60:example : certOK uniL.g { cert4 with lz := cert4.lz.map (· + 10 ^ 7) } = false := by decide +kernel
+  B3High/TestStatements.lean:62:example : (cert7.rungs.map fun r => levelOK { r.lev with g := r.lev.g * 9 / 10 }).any id = false := by decide +kernel
+  B3High/TestStatements.lean:65:example : expUp 0 = 2 ^ 40 + 1 := by decide +kernel
+  B3High/TestStatements.lean:66:example : 36787944 * 2 ^ 40 < expUp (10 ^ 14) * 10 ^ 8 ∧ expUp (10 ^ 14) * 10 ^ 8 < 36787945 * 2 ^ 40 := by decide +kernel
+  B3High/TestStatements.lean:67:example : 36787930 * 2 ^ 40 < expLo (10 ^ 10) * 10 ^ 8 ∧ expLo (10 ^ 10) * 10 ^ 8 < 36787945 * 2 ^ 40 := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 3)
+      3 @[irreducible]
+
+## library B3Level: 37 modules, 3891 lines
+# B3Level
+files: 37
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 8)
+      6 set_option linter.style.longLine
+      2 set_option maxHeartbeats
+### all set_option lines
+  B3Level/Defs.lean:13:set_option linter.style.longLine false
+  B3Level/Items/L01.lean:5:set_option maxHeartbeats 1000000 in
+  B3Level/Sieve/AbsCount.lean:14:set_option linter.style.longLine false
+  B3Level/Sieve/AbsCount.lean:42:set_option maxHeartbeats 4000000 in
+  B3Level/SkelBlock.lean:5:set_option linter.style.longLine false
+  B3Level/Skeleton.lean:11:set_option linter.style.longLine false
+  B3Level/Statements.lean:10:set_option linter.style.longLine false
+  B3Level/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 7)
+  B3Level/Items/L03.lean:83:  have hcard : (Palprimes.bigB 3).divisors.card = 8 := by decide +kernel
+  B3Level/TestStatements.lean:15:example : palSet 0 = {1} := by decide +kernel
+  B3Level/TestStatements.lean:16:example : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:17:example : palSet 2 = {91, 121, 151, 173, 203, 233} := by decide +kernel
+  B3Level/TestStatements.lean:25:  have h : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:28:  have h : palSet 1 = {13, 23} := by decide +kernel
+  B3Level/TestStatements.lean:33:  have h : palSet 0 = {1} := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+## library B4Block: 24 modules, 3087 lines
+# B4Block
+files: 24
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 21)
+     10 set_option exponentiation.threshold
+     10 set_option linter.style.longLine
+      1 set_option maxRecDepth
+### all set_option lines
+  B4Block/Defs.lean:11:set_option linter.style.longLine false
+  B4Block/Items/A2.lean:5:set_option linter.style.longLine false
+  B4Block/Items/A2.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/A3.lean:5:set_option linter.style.longLine false
+  B4Block/Items/A3.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B1.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B1.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B2.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B2.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/B3.lean:5:set_option linter.style.longLine false
+  B4Block/Items/B3.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/F04.lean:5:set_option linter.style.longLine false
+  B4Block/Items/F04.lean:6:set_option exponentiation.threshold 5000
+  B4Block/Items/K06.lean:7:set_option maxRecDepth 10000
+  B4Block/Items/K07.lean:7:set_option exponentiation.threshold 2000
+  B4Block/Items/N10.lean:21:set_option exponentiation.threshold 5000
+  B4Block/Skeleton.lean:8:set_option linter.style.longLine false
+  B4Block/Skeleton.lean:9:set_option exponentiation.threshold 2000
+  B4Block/Statements.lean:10:set_option linter.style.longLine false
+  B4Block/TestStatements.lean:5:set_option linter.style.longLine false
+  B4Block/TestStatements.lean:151:set_option exponentiation.threshold 2000 in
+## decide +kernel (total 1)
+  B4Block/Items/N10.lean:17:  decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 1)
+  B4Block/Skeleton.lean:206:attribute [irreducible] tileMu4
+## @[...] attribute annotations summary (total 3)
+      3 @[irreducible]
+
+## library B4Level: 28 modules, 3178 lines
+# B4Level
+files: 28
+## forbidden-token scan
+### sorry: 0 hits
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 6)
+      5 set_option linter.style.longLine
+      1 set_option maxHeartbeats
+### all set_option lines
+  B4Level/Bridge.lean:10:set_option linter.style.longLine false
+  B4Level/Defs.lean:16:set_option linter.style.longLine false
+  B4Level/Items/L01.lean:5:set_option maxHeartbeats 1000000 in
+  B4Level/Skeleton.lean:11:set_option linter.style.longLine false
+  B4Level/Statements.lean:10:set_option linter.style.longLine false
+  B4Level/TestStatements.lean:5:set_option linter.style.longLine false
+## decide +kernel (total 9)
+  B4Level/Items/L03.lean:83:  have hcard : (Palprimes.bigB 4).divisors.card = 12 := by decide +kernel
+  B4Level/TestStatements.lean:17:example : palSet 0 = {1} := by decide +kernel
+  B4Level/TestStatements.lean:18:example : palSet 1 = {17, 29, 59} := by decide +kernel
+  B4Level/TestStatements.lean:19:example : palSet 2 = {257, 289, 341, 373, 409, 461, 493, 509, 787, 803, 839, 871, 887, 907, 923, 991, 1007} := by decide +kernel
+  B4Level/TestStatements.lean:22:example : ∀ n ∈ palSet 2, n % 4 = 1 ∨ n % 4 = 3 := by decide +kernel
+  B4Level/TestStatements.lean:25:example : ((palSet 1).image fun n => n / 4 % 4) = {0, 3, 2} := by decide +kernel
+  B4Level/TestStatements.lean:29:  have h : palSet 0 = {1} := by decide +kernel
+  B4Level/TestStatements.lean:32:  have h : palSet 1 = {17, 29, 59} := by decide +kernel
+  B4Level/TestStatements.lean:35:  have h : palSet 1 = {17, 29, 59} := by decide +kernel
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+## library SmallBases: 6 modules, 459 lines
+# SmallBases
+files: 6
+## forbidden-token scan
+### sorry: 9 hits
+  SmallBases/Audit/Challenge.lean:10:  sorry
+  SmallBases/Audit/Challenge.lean:16:  sorry
+  SmallBases/Audit/Challenge.lean:26:  sorry
+  SmallBases/Audit/Challenge.lean:32:  sorry
+  SmallBases/Audit/Challenge.lean:38:  sorry
+  SmallBases/Audit/Challenge.lean:48:  sorry
+  SmallBases/Audit/Challenge.lean:54:  sorry
+  SmallBases/Audit/Challenge.lean:60:  sorry
+  SmallBases/Audit/Challenge.lean:70:  sorry
+### admit: 0 hits
+### axiom: 0 hits
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 0 hits
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 0 hits
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 0)
+### all set_option lines
+## decide +kernel (total 0)
+## local/global instances (total 0)
+## attribute [...] commands (total 0)
+## @[...] attribute annotations summary (total 0)
+
+closure of SmallBases.Final: 426 modules; by library: {'B3Block': 84, 'B3High': 49, 'B3Level': 36, 'B4Block': 23, 'B4Level': 27, 'SmallBases': 4, 'Omega3': 128, 'Palprimes': 75, 'KappaOmega2': 0, 'Audit': 0}
+external imports in closure: ['Mathlib', 'Mathlib.Tactic']
+new modules outside that closure: ['B3Block.TestStatements', 'B3High.TestStatements', 'B3Level.TestStatements', 'B4Block.TestStatements', 'B4Level.TestStatements', 'SmallBases.Audit.Challenge', 'SmallBases.Audit.Solution']
+depth SmallBases.Final: 24 Solution: 25 Omega3.Final 21
+### old-library modules in closure
+   Omega3.Corollaries
+   Omega3.Defs
+   Omega3.DefsSieve
+   Omega3.Final
+   Omega3.Items.L01
+   Omega3.Items.L02
+   Omega3.Items.L03
+   Omega3.Items.L04
+   Omega3.Items.L04_Gen
+   Omega3.Items.L05
+   Omega3.Items.L05_Gen
+   Omega3.Items.L06
+   Omega3.Items.L07
+   Omega3.Items.L07_Fej
+   Omega3.Items.L07_Gen
+   Omega3.Items.L08
+   Omega3.Items.L09
+   Omega3.Items.L10
+   Omega3.Items.L11
+   Omega3.Items.L12
+   Omega3.Items.L13
+   Omega3.Items.L14
+   Omega3.Items.L15
+   Omega3.Items.L16
+   Omega3.Items.L16_tent
+   Omega3.Items.L17
+   Omega3.Items.M01
+   Omega3.Items.M01_Core
+   Omega3.Items.M02
+   Omega3.Items.M02_A
+   Omega3.Items.M02_C
+   Omega3.Items.M02_D
+   Omega3.Items.M02_E
+   Omega3.Items.M02_G
+   Omega3.Items.M02_I
+   Omega3.Items.M02_L
+   Omega3.Items.M02_P
+   Omega3.Items.M02_R
+   Omega3.Items.M02_S
+   Omega3.Items.M03
+   Omega3.Items.M04
+   Omega3.Items.M04_Band
+   Omega3.Items.M05
+   Omega3.Items.M05_Core
+   Omega3.Items.M06
+   Omega3.Items.M06_Comb
+   Omega3.Items.M07
+   Omega3.Items.M07_Chi
+   Omega3.Items.M07_Exact
+   Omega3.Items.M08
+   Omega3.Items.M08_Comb
+   Omega3.Items.M09
+   Omega3.Items.M10
+   Omega3.Items.M10_Analytic
+   Omega3.Items.M10_Bridge
+   Omega3.Items.M10_Buch
+   Omega3.Items.M10_Comb
+   Omega3.Items.M10_Defs
+   Omega3.Items.M10_Exact
+   Omega3.Items.M10_L
+   Omega3.Items.M10_P2
+   Omega3.Items.M10_Regroup
+   Omega3.Items.M10_Rosser
+   Omega3.Items.M10_Sets
+   Omega3.Items.M10_U
+   Omega3.Items.M10_X
+   Omega3.Items.M10_XB
+   Omega3.Items.M11
+   Omega3.Items.M11_A
+   Omega3.Items.M11_B
+   Omega3.Items.M12
+   Omega3.Items.M12_Base
+   Omega3.Items.M12_Crude
+   Omega3.Items.M12_Data
+   Omega3.Items.M12_G
+   Omega3.Items.M12_KC
+   Omega3.Items.M12_KF
+   Omega3.Items.M12_Lists
+   Omega3.Items.M12_Lit
+   Omega3.Items.M12_Sem
+   Omega3.Items.M13
+   Omega3.Items.M13_H
+   Omega3.Items.Q01
+   Omega3.Items.Q02
+   Omega3.Items.Q03
+   Omega3.Items.Q04
+   Omega3.Items.S01
+   Omega3.Items.S02
+   Omega3.Items.S02_Base
+   Omega3.Items.S02_Fixed
+   Omega3.Items.S03
+   Omega3.Items.S04
+   Omega3.Items.S04_Base
+   Omega3.Items.S05
+   Omega3.Items.S06
+   Omega3.Items.S07
+   Omega3.Items.S07_Base
+   Omega3.Items.S08
+   Omega3.Items.S08_A
+   Omega3.Items.S08_E
+   Omega3.Items.S08_G
+   Omega3.Items.S08_L
+   Omega3.Items.S08_P
+   Omega3.Items.S08_S
+   Omega3.Items.S09
+   Omega3.Items.S10
+   Omega3.Items.S10_Band
+   Omega3.Items.S10_Box
+   Omega3.Items.S10_Check
+   Omega3.Items.S10_Chk
+   Omega3.Items.S10_Cost
+   Omega3.Items.S10_Data
+   Omega3.Items.S10_Glue
+   Omega3.Items.S10_Log
+   Omega3.Items.S10_Mono
+   Omega3.Items.S10_Real
+   Omega3.Items.S11
+   Omega3.Items.S11_Core
+   Omega3.Items.S12
+   Omega3.Items.S12_Core
+   Omega3.Items.S13
+   Omega3.Items.S14
+   Omega3.Items.S15
+   Omega3.SkelLevel
+   Omega3.SkelMain
+   Omega3.SkelSieve
+   Omega3.Skeleton
+   Omega3.Statements
+   Palprimes.AlmostPrime.OmegaLeFive
+   Palprimes.Defs
+   Palprimes.Digits.LemmaThree
+   Palprimes.Digits.Palindromes
+   Palprimes.E1.Boundary
+   Palprimes.E1.Constants
+   Palprimes.E1.Cont
+   Palprimes.E1.Finite
+   Palprimes.E1.HFun
+   Palprimes.E1.Ident
+   Palprimes.E1.IintRec
+   Palprimes.E1.Main
+   Palprimes.E1.Mertens
+   Palprimes.E1.PrimeSum1
+   Palprimes.E1.Series
+   Palprimes.E1.Tail
+   Palprimes.ExpSum.ColBound
+   Palprimes.ExpSum.Collision
+   Palprimes.ExpSum.Farey
+   Palprimes.ExpSum.LargeSieve
+   Palprimes.Greaves.Brun
+   Palprimes.Greaves.Lemma31
+   Palprimes.Greaves.Lemma32
+   Palprimes.Greaves.Remainder
+   Palprimes.Greaves.Sieve
+   Palprimes.Greaves.Subsets
+   Palprimes.Level.DivisorBound
+   Palprimes.Level.Level
+   Palprimes.MainTerm.AeCont
+   Palprimes.MainTerm.Approx2
+   Palprimes.MainTerm.Approx3
+   Palprimes.MainTerm.Chains
+   Palprimes.MainTerm.CoV
+   Palprimes.MainTerm.Comb
+   Palprimes.MainTerm.Decomp
+   Palprimes.MainTerm.Defs
+   Palprimes.MainTerm.E1
+   Palprimes.MainTerm.FchReg
+   Palprimes.MainTerm.Identify
+   Palprimes.MainTerm.JR
+   Palprimes.MainTerm.Lemma52
+   Palprimes.MainTerm.Lemma52Comb
+   Palprimes.MainTerm.Lemma52Defs
+   Palprimes.MainTerm.Lemma52H
+   Palprimes.MainTerm.Limit
+   Palprimes.MainTerm.LogCoord
+   Palprimes.MainTerm.Mval
+   Palprimes.MainTerm.MvalPos
+   Palprimes.MainTerm.PrimeRiemann
+   Palprimes.MainTerm.Reduce
+   Palprimes.MainTerm.Regular
+   Palprimes.MainTerm.Simplex
+   Palprimes.MainTerm.Tuples
+   Palprimes.MainTerm.Tuples3
+   Palprimes.MainTerm.VB
+   Palprimes.Major1D.Poly
+   Palprimes.Omega4.Skeleton
+   Palprimes.Sieve.Assembly
+   Palprimes.Sieve.Bounds
+   Palprimes.Sieve.Certificate
+   Palprimes.Sieve.Combinatorics
+   Palprimes.Sieve.Intervals
+   Palprimes.Sieve.Numerics
+   Palprimes.Sieve.PrimeSums
+   Palprimes.Sieve.SelbergSum
+   Palprimes.Sieve.Totals
+   Palprimes.Sieve.Vendor.Mertens
+   Palprimes.Sieve.Vendor.Selberg
+   Palprimes.Sieve.Weighted
+   Palprimes.Squares.PropW
+   Palprimes.Statements
+   Palprimes.TL1.Asymp
+   Palprimes.TL1.Majorant
+   Palprimes.TL1.Ortho
+   Palprimes.TL1.PropC
+# Omega3 + Palprimes closure
+files: 203
+## forbidden-token scan
+### sorry: 3 hits
+  Omega3/Skeleton.lean:9:`skeleton : AllItems → MainTheorem ∧ MainCount`, sorry-free. The weighted sieve sum
+  Palprimes/AlmostPrime/OmegaLeFive.lean:8:This file has no `sorry`. It derives the main theorem from `level_piStar_weighted` (M10),
+  Palprimes/Defs.lean:7:Everything here is a definition; there are no `sorry`s in this file.
+### admit: 0 hits
+### axiom: 1 hits
+  Palprimes/MainTerm/E1.lean:15:It is a hypothesis of the conditional Ω ≤ 4 theorem, not an axiom.
+### native_decide: 0 hits
+### implemented_by: 0 hits
+### extern: 0 hits
+### unsafe: 0 hits
+### opaque: 0 hits
+### partial: 2 hits
+  Palprimes/E1/Tail.lean:119:    -- the partial sum is at most `V(x_u) − V(c)`
+  Palprimes/Sieve/SelbergSum.lean:159:/-- Finite partial sums of `1/m` over `t`-factored numbers are below the Euler product. -/
+### debug.: 0 hits
+### reduceBool: 0 hits
+### trustCompiler: 0 hits
+### initialize: 0 hits
+### import all: 0 hits
+### macro/elab: 1 hits
+  Palprimes/Sieve/Certificate.lean:32:macro "cert_tac" : tactic => `(tactic| norm_num [aR, vR, gR, aB, vB, gB, gQ, cIn, logub,
+### run_cmd: 0 hits
+### #eval: 0 hits
+### simproc: 0 hits
+### skipKernelTC/addDecl/env: 0 hits
+### open private: 0 hits
+### import Lean: 0 hits
+### csimp: 0 hits
+## set_option counts (total 206)
+     10 set_option linter.deprecated
+    167 set_option linter.style.longLine
+      1 set_option linter.unusedSectionVars
+     15 set_option maxHeartbeats
+     12 set_option maxRecDepth
+      1 set_option quotPrecheck
+### all set_option lines
+  Omega3/Corollaries.lean:10:set_option linter.style.longLine false
+  Omega3/Defs.lean:18:set_option linter.style.longLine false
+  Omega3/DefsSieve.lean:16:set_option linter.style.longLine false
+  Omega3/Items/L04_Gen.lean:8:set_option linter.style.longLine false
+  Omega3/Items/L05_Gen.lean:8:set_option linter.style.longLine false
+  Omega3/Items/L08.lean:20:set_option linter.style.longLine false
+  Omega3/Items/L09.lean:15:set_option linter.style.longLine false
+  Omega3/Items/L10.lean:128:set_option maxHeartbeats 1000000 in
+  Omega3/Items/L12.lean:13:set_option linter.style.longLine false
+  Omega3/Items/L14.lean:9:set_option linter.style.longLine false
+  Omega3/Items/L15.lean:130:set_option maxHeartbeats 1000000 in
+  Omega3/Items/M01.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M01_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02.lean:66:set_option maxHeartbeats 8000000 in
+  Omega3/Items/M02_A.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_C.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_D.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_E.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_G.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_I.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_L.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_P.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M02_R.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M02_S.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M04.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M04_Band.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M04_Band.lean:291:set_option maxHeartbeats 2000000 in
+  Omega3/Items/M05.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M05.lean:48:set_option maxRecDepth 20000 in
+  Omega3/Items/M05_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M06.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M06_Comb.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M07.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M07.lean:13:set_option linter.deprecated false
+  Omega3/Items/M07.lean:14:set_option maxRecDepth 100000
+  Omega3/Items/M07.lean:171:set_option maxHeartbeats 2000000 in
+  Omega3/Items/M07_Chi.lean:13:set_option linter.style.longLine false
+  Omega3/Items/M07_Exact.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M07_Exact.lean:12:set_option linter.deprecated false
+  Omega3/Items/M08.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M08_Comb.lean:9:set_option linter.style.longLine false
+  Omega3/Items/M09.lean:17:set_option linter.style.longLine false
+  Omega3/Items/M10_Analytic.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_Bridge.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M10_Buch.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M10_Comb.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M10_Defs.lean:12:set_option linter.style.longLine false
+  Omega3/Items/M10_Exact.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_L.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_P2.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_Regroup.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_Rosser.lean:14:set_option linter.style.longLine false
+  Omega3/Items/M10_Sets.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M10_U.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M10_X.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M10_XB.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M11.lean:14:set_option linter.style.longLine false
+  Omega3/Items/M11.lean:15:set_option linter.deprecated false
+  Omega3/Items/M11.lean:16:set_option maxHeartbeats 1000000
+  Omega3/Items/M11.lean:17:set_option maxRecDepth 100000
+  Omega3/Items/M11_A.lean:21:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:22:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:179:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:180:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:557:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:558:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:930:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1276:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1277:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1416:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1417:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1533:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1534:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1797:set_option linter.style.longLine false
+  Omega3/Items/M11_A.lean:1798:set_option linter.deprecated false
+  Omega3/Items/M11_A.lean:1987:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:13:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:643:set_option linter.style.longLine false
+  Omega3/Items/M11_B.lean:652:set_option maxHeartbeats 1000000 in
+  Omega3/Items/M12.lean:16:set_option linter.style.longLine false
+  Omega3/Items/M12.lean:233:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_Base.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M12_Crude.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M12_Data.lean:11:set_option linter.style.longLine false
+  Omega3/Items/M12_G.lean:15:set_option linter.style.longLine false
+  Omega3/Items/M12_KC.lean:8:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_KF.lean:8:set_option maxRecDepth 100000 in
+  Omega3/Items/M12_Lists.lean:7:set_option linter.style.longLine false
+  Omega3/Items/M12_Sem.lean:8:set_option linter.style.longLine false
+  Omega3/Items/M13.lean:10:set_option linter.style.longLine false
+  Omega3/Items/M13_H.lean:9:set_option linter.style.longLine false
+  Omega3/Items/Q02.lean:8:set_option linter.style.longLine false
+  Omega3/Items/Q04.lean:179:set_option maxHeartbeats 800000 in
+  Omega3/Items/Q04.lean:342:set_option maxHeartbeats 8000000 in
+  Omega3/Items/S01.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S02_Base.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S02_Fixed.lean:16:set_option linter.style.longLine false
+  Omega3/Items/S04.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S04_Base.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S05.lean:16:set_option linter.style.longLine false
+  Omega3/Items/S07.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S07_Base.lean:13:set_option linter.style.longLine false
+  Omega3/Items/S08.lean:12:set_option linter.style.longLine false
+  Omega3/Items/S08.lean:49:set_option maxHeartbeats 4000000 in
+  Omega3/Items/S08_A.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S08_E.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S08_G.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_L.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_P.lean:10:set_option linter.style.longLine false
+  Omega3/Items/S08_S.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S09.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S10.lean:14:set_option linter.style.longLine false
+  Omega3/Items/S10_Band.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Box.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Check.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Chk.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Chk.lean:13:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:15:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:17:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:19:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Chk.lean:21:set_option maxRecDepth 100000 in
+  Omega3/Items/S10_Cost.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Data.lean:5:set_option linter.style.longLine false
+  Omega3/Items/S10_Glue.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S10_Log.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Mono.lean:7:set_option linter.style.longLine false
+  Omega3/Items/S10_Real.lean:8:set_option linter.style.longLine false
+  Omega3/Items/S11.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S11.lean:415:set_option maxRecDepth 20000 in
+  Omega3/Items/S11_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S12.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S12_Core.lean:9:set_option linter.style.longLine false
+  Omega3/Items/S13.lean:9:set_option linter.style.longLine false
+  Omega3/SkelLevel.lean:13:set_option linter.style.longLine false
+  Omega3/SkelMain.lean:14:set_option linter.style.longLine false
+  Omega3/SkelMain.lean:69:set_option maxHeartbeats 4000000 in
+  Omega3/SkelSieve.lean:13:set_option linter.style.longLine false
+  Omega3/SkelSieve.lean:57:set_option maxHeartbeats 4000000 in
+  Omega3/Skeleton.lean:15:set_option linter.style.longLine false
+  Omega3/Skeleton.lean:40:set_option maxHeartbeats 4000000 in
+  Omega3/Statements.lean:12:set_option linter.style.longLine false
+  Palprimes/Digits/Palindromes.lean:9:set_option linter.style.longLine false
+  Palprimes/E1/Boundary.lean:19:set_option linter.style.longLine false
+  Palprimes/E1/Constants.lean:4:set_option linter.style.longLine false
+  Palprimes/E1/Cont.lean:3:set_option linter.style.longLine false
+  Palprimes/E1/Finite.lean:26:set_option linter.style.longLine false
+  Palprimes/E1/HFun.lean:18:set_option linter.style.longLine false
+  Palprimes/E1/Ident.lean:5:set_option linter.style.longLine false
+  Palprimes/E1/IintRec.lean:16:set_option linter.style.longLine false
+  Palprimes/E1/Main.lean:5:set_option linter.style.longLine false
+  Palprimes/E1/Mertens.lean:14:set_option linter.style.longLine false
+  Palprimes/E1/PrimeSum1.lean:26:set_option linter.style.longLine false
+  Palprimes/E1/Series.lean:3:set_option linter.style.longLine false
+  Palprimes/E1/Tail.lean:5:set_option linter.style.longLine false
+  Palprimes/ExpSum/ColBound.lean:12:set_option linter.style.longLine false
+  Palprimes/ExpSum/Farey.lean:15:set_option linter.style.longLine false
+  Palprimes/ExpSum/LargeSieve.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Brun.lean:12:set_option linter.style.longLine false
+  Palprimes/Greaves/Lemma31.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Lemma32.lean:8:set_option linter.style.longLine false
+  Palprimes/Greaves/Remainder.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Sieve.lean:9:set_option linter.style.longLine false
+  Palprimes/Greaves/Subsets.lean:8:set_option linter.style.longLine false
+  Palprimes/Level/DivisorBound.lean:9:set_option linter.style.longLine false
+  Palprimes/Level/Level.lean:13:set_option linter.style.longLine false
+  Palprimes/Level/Level.lean:488:set_option maxHeartbeats 1600000 in
+  Palprimes/MainTerm/AeCont.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx2.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx2.lean:162:set_option linter.style.longLine false
+  Palprimes/MainTerm/Approx3.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Chains.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/CoV.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/Comb.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Decomp.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Defs.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/E1.lean:21:set_option linter.style.longLine false
+  Palprimes/MainTerm/FchReg.lean:6:set_option linter.style.longLine false
+  Palprimes/MainTerm/Identify.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/JR.lean:13:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52.lean:18:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52Comb.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52Defs.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Lemma52H.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Limit.lean:8:set_option linter.style.longLine false
+  Palprimes/MainTerm/LogCoord.lean:9:set_option linter.style.longLine false
+  Palprimes/MainTerm/Mval.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/MvalPos.lean:5:set_option linter.style.longLine false
+  Palprimes/MainTerm/PrimeRiemann.lean:12:set_option linter.style.longLine false
+  Palprimes/MainTerm/Reduce.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Regular.lean:11:set_option linter.style.longLine false
+  Palprimes/MainTerm/Simplex.lean:14:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples.lean:10:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples3.lean:13:set_option linter.style.longLine false
+  Palprimes/MainTerm/Tuples3.lean:234:set_option linter.style.longLine false
+  Palprimes/MainTerm/VB.lean:7:set_option linter.style.longLine false
+  Palprimes/Major1D/Poly.lean:14:set_option linter.style.longLine false
+  Palprimes/Omega4/Skeleton.lean:10:set_option linter.style.longLine false
+  Palprimes/Sieve/Certificate.lean:35:set_option linter.unusedSectionVars false
+  Palprimes/Sieve/Vendor/Selberg.lean:106:set_option quotPrecheck false
+  Palprimes/Squares/PropW.lean:14:set_option linter.style.longLine false
+  Palprimes/TL1/Asymp.lean:13:set_option linter.style.longLine false
+  Palprimes/TL1/Asymp.lean:265:set_option maxHeartbeats 4000000 in
+  Palprimes/TL1/Majorant.lean:13:set_option linter.style.longLine false
+  Palprimes/TL1/Ortho.lean:7:set_option linter.style.longLine false
+  Palprimes/TL1/PropC.lean:9:set_option linter.style.longLine false
+## decide +kernel (total 29)
+  Omega3/Items/L04.lean:8:theorem l04_hF : chkP (Fpoly g6list 6 P6list 3) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L04.lean:10:theorem l04_hP : chkP (Ppoly P6list 3) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L05.lean:8:theorem l05_hF : chkP (Fpoly g8list 8 P8list 5) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/L05.lean:10:theorem l05_hP : chkP (Ppoly P8list 5) 60 (-1) 1 = true := by decide +kernel
+  Omega3/Items/M12.lean:33:  hN := by decide +kernel
+  Omega3/Items/M12.lean:34:  hSY := by decide +kernel
+  Omega3/Items/M12.lean:35:  hSH := by decide +kernel
+  Omega3/Items/M12.lean:36:  hS3 := by decide +kernel
+  Omega3/Items/M12.lean:38:  side := by decide +kernel
+  Omega3/Items/M12.lean:44:  hN := by decide +kernel
+  Omega3/Items/M12.lean:45:  hSY := by decide +kernel
+  Omega3/Items/M12.lean:46:  hSH := by decide +kernel
+  Omega3/Items/M12.lean:47:  hS3 := by decide +kernel
+  Omega3/Items/M12.lean:49:  side := by decide +kernel
+  Omega3/Items/M12.lean:144:lemma xiQ_last : xiQ 307 < 1 / 4 := by decide +kernel
+  Omega3/Items/M12.lean:145:lemma xiQ_top : 1 / 4 ≤ xiQ 308 := by decide +kernel
+  Omega3/Items/M12.lean:235:  decide +kernel
+  Omega3/Items/M12.lean:245:  · decide +kernel
+  Omega3/Items/M12.lean:246:  · decide +kernel
+  Omega3/Items/M12_KC.lean:9:theorem restC_eq : restC = restLit := by decide +kernel
+  Omega3/Items/M12_KF.lean:9:theorem h2F_eq : h2F = h2Lit := by decide +kernel
+  Omega3/Items/S10_Chk.lean:5:# S10 helpers, part 9: the kernel checks of the five bands (`decide +kernel`, Nat/Int arithmetic only)
+  Omega3/Items/S10_Chk.lean:14:theorem chk0 : bandChk (dEdges.headD 0) (dMs0.headD 0) dEdges.tail dMs0.tail dSg 1 3 10254 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:16:theorem chk1 : bandChk (dEdges.headD 0) (dMs1.headD 0) dEdges.tail dMs1.tail dSg 3917 10000 8163 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:18:theorem chk2 : bandChk (dEdges.headD 0) (dMs2.headD 0) dEdges.tail dMs2.tail dSg 9 20 5962 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:20:theorem chk3 : bandChk (dEdges.headD 0) (dMs3.headD 0) dEdges.tail dMs3.tail dSg 1271 2500 3555 = true := by decide +kernel
+  Omega3/Items/S10_Chk.lean:22:theorem chk4 : bandChk (dEdges.headD 0) (dMs4.headD 0) dEdges.tail dMs4.tail dSg 5667 10000 1381 = true := by decide +kernel
+  Palprimes/MainTerm/MvalPos.lean:581:theorem A3Q_le : A3Q ≤ 2187 / 100000 := by decide +kernel
+  Palprimes/MainTerm/MvalPos.lean:583:theorem A4Q_le : A4Q ≤ 137 / 100000 := by decide +kernel
+## local/global instances (total 4)
+  Omega3/Items/L13.lean:54:instance (b N k : ℕ) : Decidable (l13inF b N k) := by unfold l13inF; infer_instance
+  Palprimes/Defs.lean:33:instance (b : ℕ) : DecidablePred (IsPalindrome b) := fun n => by
+  Palprimes/ExpSum/Collision.lean:407:instance {b : ℕ} (K1 K2 : Finset ℕ) (k : ℕ) : DecidablePred (coordOK (b := b) K1 K2 k) :=
+  Palprimes/Greaves/Brun.lean:25:noncomputable instance (σ : Bool) (z : ℝ) (P : ℕ) : Decidable (headOK σ z P) := Classical.dec _
+## attribute [...] commands (total 1)
+  Palprimes/Sieve/Vendor/Mertens.lean:678:attribute [fun_prop] measurable_from_top
+## @[...] attribute annotations summary (total 5)
+      5 @[simp]
+

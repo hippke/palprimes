@@ -1,0 +1,20 @@
+2026-12-07 11:36:00 build-palprimes threads 3 peak_MB 31150 wall_s 2013.3 rc 0 cg_peak_MB 0 :: lake build Palprimes
+2026-12-07 11:43:27 build-default threads 8 peak_MB 51261 wall_s 447.3 rc 0 cg_peak_MB 0 :: lake build
+2026-12-07 11:43:38 build-smallbases threads 8 peak_MB 27440 wall_s 11.0 rc 0 cg_peak_MB 3210 :: lake build B3Block B3High B3Level B4Block B4Level SmallBases
+2026-12-07 11:43:45 build-audit threads 8 peak_MB 9976 wall_s 6.5 rc 0 cg_peak_MB 1166 :: lake build Audit
+2026-12-07 11:43:52 build-omega3 threads 8 peak_MB 14709 wall_s 7.5 rc 0 cg_peak_MB 1655 :: lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution
+2026-12-07 11:49:15 build-kappa threads 8 peak_MB 48536 wall_s 322.7 rc 0 cg_peak_MB 18921 :: lake build KappaOmega2
+2026-12-07 11:49:22 axioms-readme threads 8 peak_MB 4782 wall_s 2.0 rc 0 cg_peak_MB 520 :: lake env lean scripts/axioms.lean
+2026-12-07 11:49:25 axioms-all threads 8 peak_MB 5283 wall_s 2.5 rc 1 cg_peak_MB 511 :: lake env lean /astro/palindromic-primes/palprimes_audit/audit/axioms_all.lean
+2026-12-07 11:49:27 nontrivial threads 8 peak_MB 4901 wall_s 2.5 rc 0 cg_peak_MB 519 :: lake env lean /astro/palindromic-primes/palprimes_audit/audit/nontrivial.lean
+2026-12-07 11:49:34 check-sh threads 8 peak_MB 4787 wall_s 6.5 rc 0 cg_peak_MB 511 :: bash scripts/smallbases/check.sh
+2026-12-07 11:52:03 axioms-all threads 8 peak_MB 5287 wall_s 2.5 rc 0 cg_peak_MB 510 :: lake env lean ../audit/axioms_all.lean
+2026-12-07 11:52:06 rungs threads 8 peak_MB 5165 wall_s 2.5 rc 0 cg_peak_MB 466 :: lake env lean ../audit/rungs.lean
+2026-12-07 11:56:51 leanchecker threads 8 peak_MB 8640 wall_s 437.0 rc 0 cg_peak_MB 1296 :: /astro/palindromic-primes/palprimes_audit/audit/lc_lane.sh leanchecker lc
+2026-12-07 11:58:54 rungs threads 8 peak_MB 5148 wall_s 2.5 rc 0 cg_peak_MB 466 :: lake env lean ../audit/rungs.lean
+2026-12-07 11:59:02 rungs threads 8 peak_MB 4986 wall_s 3.0 rc 0 cg_peak_MB 463 :: lake env lean ../audit/rungs.lean
+2026-12-07 12:05:39 lc-paranoid threads 8 peak_MB 8768 wall_s 528.2 rc 0 cg_peak_MB 1557 :: /astro/palindromic-primes/palprimes_audit/audit/lc_lane.sh leanchecker-paranoid lcp
+2026-12-07 12:22:08 comp-smallbases threads 8 peak_MB 21983 wall_s 1966.8 rc 0 cg_peak_MB 27243 :: lake comparator --config SmallBases/Audit/comparator.json --paranoid
+2026-12-07 12:35:12 fresh threads 8 peak_MB 15774 wall_s 1772.4 rc 0 cg_peak_MB 11061 :: lake env leanchecker --fresh SmallBases.Final
+2026-12-07 12:46:31 comp-omega3 threads 8 peak_MB 22690 wall_s 1463.1 rc 0 cg_peak_MB 26930 :: bash -c lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid
+2026-12-07 13:01:10 comp-kappa threads 8 peak_MB 11954 wall_s 879.2 rc 0 cg_peak_MB 15588 :: bash -c lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid

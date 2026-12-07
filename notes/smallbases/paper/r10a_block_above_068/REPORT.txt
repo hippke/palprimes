@@ -1,0 +1,254 @@
+NOTE: paper proof of the base-3 block theorem at degrees 14 and 16, written 2026-12-07 by an AI agent. Paths refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. The Lean proof (B3High.main in lean/B3High/, degree 14 only) supersedes it.
+
+REPORT.txt -- r10a: a block with psi - Delta > 0.68
+2026-12-07, Claude Opus 5.5 (sub-agent; same model family as the authors of BLOCK_THEOREM.md). No human has read this.
+"BT" = ../r8a_block_theorem_writeup/BLOCK_THEOREM.md. Paths relative to b3_block_2026-12-06/ unless they start with b3_o3 or board.
+Notation of BT is kept. log = natural logarithm unless log_3 is written. H = degree, a = 3/10 throughout (so f = |2/5 + 3/5 cos t| is BT's f).
+
+===============================================================================================
+0. RESULT
+===============================================================================================
+THEOREM (PROVED: proof in sections 2-5, finite facts by verify_h.py, exact/interval arithmetic, no float in a decision).
+ (I)  H = 16, a = 3/10: for every multiple K >= 10^566 of 400 there is a block of length K (law on {-16..16}^K, real transform
+      T >= F_K, T(0) = 1) with   psi - Delta >= 0.6824 .            certificate cert_H16.json, log verify_H16.log (52 checks, PASS)
+ (II) H = 14, a = 3/10: the same with  psi - Delta >= 0.6802 .      certificate cert_H14.json, log verify_H14.log (52 checks, PASS)
+      (II) is the smaller certificate (19 automaton states instead of 29, 32 levels and 350 functionals instead of 89 and 1312).
+Both exceed 17/25 = 0.68. So Theorem A gives (W1_w)-(W3_w) at the exact level theta = 17/50 of the Lean sieve C-2546 (section 1).
+Margin: 0.0024 (I), 0.0002 (II). The margin is not consumed anywhere (section 1), so (II) is enough.
+
+What is new against BT (one idea): BT charges the carries by a flat weight 12/5 on the digits 7, 8. At H >= 10 a flat weight on
+the big digits cannot work: the relation (3,-10,3) has only ONE big digit, so its cost is of order sqrt(y), y = mass on the big digits, which no linear
+charge dominates. Here each type pays its OWN carry growth rate phi(beta), certified in finitely many "levels", and a "ladder" of
+Chernoff-type functionals shows that types with a large charge are too rare to matter. The true cost is then about 0.001 nats.
+
+===============================================================================================
+1. WHAT THE LEAN SIEVE NEEDS (my reading of board/archive/P2_0194.../P0194/L0194/Statements.lean, Item_AbsCount)
+===============================================================================================
+ thS = 17/50, UU = 83/85, mm = 1/85. For y >= y0, finite S of integers 2 <= n < y^{50/17} coprime to 6, REAL weights a(n) >= 0, X >= 0:
+   sum over good n of a(n) >= c X/log y - K sum_{d <= floor(y), squarefree, (d,6)=1} 3^omega(d) |R_d| - sum_{y^{1/85} < p <= y^{83/85}} A_{p^2},
+ good = Omega(n) <= 3 and all prime factors > y^{1/85};  R_d = A_d - X 1[(d,6)=1]/d.  (P3_0232, Item_AbsCountB at b = 3, is the same.)
+ Take x = 3^{2N+1}, y = x^{17/50}, S = palindromes with 2N+1 digits and (n,6) = 1, a = a_n, X = X_w = 0.28. Then n < x = y^{50/17}, strictly. OK.
+  - level sum: (W2_w) at theta = 17/50 exactly, d <= x^{17/50}. Theorem A: needs 2 theta < psi - Delta, i.e.
+        psi - Delta > 17/25 = 0.68   (strict).   THIS IS THE ONLY CONDITION. No extra margin is needed: Theorem A needs the strict
+        inequality only (r9b section 3: the gap g = psi - Delta - 2 theta only fixes q, kappa, i.e. how large N must be).
+  - squares, x^{1/250} < p <= x^{83/250} = x^0.332: r9b REFEREE.txt 1.3 (Parseval, no Baier-Zhao) with c0 = 1/250, c1 = 83/250 < 1/2
+        needs 2 c1 = 0.664 < psi - Delta. Weaker than the level condition. (In its off-diagonal count |W(u)| < 2Hx = 32x instead
+        of 16x: the number of primes p >= x^{c0} dividing W(u) is still <= 2/c0 for large x.) Alternatively TRANSFER.txt section 4
+        (c1 < 2/5).
+ So neither Theorem R / Lemmas S, G, G2 of the project nor the certificate M5 are needed any more. NOT reached: Greaves' published
+ delta_3, which would need 0.68359 (section 7).
+
+===============================================================================================
+2. CONSTRUCTION: what is kept and what is replaced
+===============================================================================================
+2.0 Constants. h1 = 0.7497 (I) or 0.7473 (II): the certified exponent (plays the role of h0 - eps1 in BT). eta = 1/200000.
+ q0(H,a) itself is not needed: h1 is certified directly by (P2), so no rigorous value of the line was computed.
+ Digits {0..H}. rho_beta(d) = sum_k sqrt(beta_k beta_{k+d}) as in BT Lemma 9. Types, N_m, S_m, T_m as in BT 3.1 with 8 -> H,
+ V_kappa = C(kappa+H, H) <= (kappa+1)^H. Relevant states and B_T as in BT 1.3 with 8 -> H; Lemma 0 unchanged.
+
+2.1 Levels. A LEVEL is (g, tau, w): g >= 0, tau_0 = 1, tau_1..tau_H >= 0, and w > 0 on the relevant states with w_s = w_{-s} and
+        sum_{s -d-> s'} tau_{|d|} w_{s'} <= e^g w_s   for every relevant s.                                                  (2.1)
+ Fix a finite list of levels (those of the certificate), containing the UNIVERSAL level, whose tau satisfies rho_beta(d) <= tau_d for
+ EVERY probability vector beta on {0..H} and all d. g_top := its g (0.8754 for (I), 0.8315 for (II)); no other g is larger.
+ CHARGE of a probability vector: phi(beta) = min{ g : (g,tau,w) in the list, rho_beta(d) <= tau_d for d = 1..H } in [0, g_top].
+ For a type m of length kappa, beta = m/kappa:   N^eff_m := N_m e^{-kappa phi(beta)}.
+
+2.2 LEMMA C (replaces BT 8.3, 8.4, Lemmas 10, 11, Prop. 12). ||B_{T_m}|| <= C_w V_kappa / N^eff_m,  C_w = max over the list of max w/min w.
+ Proof. BT Lemma 9 (unchanged): B_{T_m} <= (V_kappa/N_m) A_beta^kappa entrywise, A_beta[s,s'] = sum_{s -d-> s'} rho_beta(d). Let (g,tau,w) be the
+ level that attains phi(beta). A_beta <= A(tau) entrywise, so by (2.1) A_beta^kappa w <= e^{g kappa} w, so all row sums of A_beta^kappa are
+ <= e^{g kappa} max w/min w.  []     (The weight vector is constant on a level: no analysis as y -> 0 is needed. C_w = 1.4e6.)
+
+2.3 LEMMA P (replaces BT Lemma 1 and 3.3). z real, P = sum z_k e^{ikt}, D = {k: z_k != 0}, 1 <= p <= 2, lam = 1 - 1/p. Suppose there are
+ finitely many vectors phi^(i) in R^{D} with
+   (P1) every probability vector beta on D has some i with phi(beta) <= sum_k beta_k phi^(i)_k,
+   (P2) sum_{k in D} |z_k|^p e^{(p-1) phi^(i)_k} <= e^{-(p-1) h1} for every i.
+ Then for x in R^kappa:  prod_j |P(x_j)| <= e^{-lam kappa h1} V_kappa max_m (N^eff_m)^lam |S_m(x)|.
+ Proof. prod P(x_j) = sum_m z^m N_m S_m(x) over the types on D. Given m take i from (P1). As (p-1)/p = lam and 1/p + lam = 1,
+   |z^m| N_m = [ N_m prod_k (|z_k|^p e^{(p-1)phi^(i)_k})^{m_k} ]^{1/p} [ N_m e^{-phi^(i).m} ]^lam.
+ The first bracket is a term of the multinomial expansion of (left side of P2)^kappa, so its 1/p-th power is <= e^{-lam kappa h1}. The second is
+ <= (N^eff_m)^lam by (P1). Sum over at most V_kappa types.  []      (The number of i's does not enter. The phi^(i)_k may be negative.)
+ If (P2) holds for fixed phi^(i) at p- and p+, it holds on [p-,p+]: BT Lemma 2, whose proof allows real phi_k. At p = 1 (P2) says sum|z_k| <= 1.
+
+2.4 LEMMA L (the ladder; gives (P1)). Let L_0, ..., L_J be levels of the list, L_j = (g_j, tau^j, w^j). Suppose for every beta on D:
+ rho_beta <= tau^0. For j = 1..J and each d let either
+   (v) rho_beta(d) <= tau^j_d for every beta on D   ("never exceeded"),   or
+   (f) numbers s >= 0 and omega_k > 0 for all k with k, k+d in D be given, and put l_k = (1/2)( omega_k [k+d in D] + omega_{k-d}^{-1} [k-d in D] ),
+       phi^(j,d)_k = g_{j-1} + s (l_k - tau^j_d).
+ Then (P1) holds with the vectors phi^(j,d) of all pairs of kind (f), and the constant vector phi^(0)_k = g_J.
+ Proof. By AM-GM sqrt(beta_k beta_{k+d}) <= (omega_k beta_k + beta_{k+d}/omega_k)/2, so rho_beta(d) <= sum_k beta_k l_k.  (A)
+ If rho_beta <= tau^J, phi(beta) <= g_J. Otherwise let j be the largest index with rho_beta <= tau^j (j = 0 qualifies); j < J, so rho_beta(d) > tau^{j+1}_d for
+ some d, which is of kind (f) at j+1, and sum_k beta_k phi^(j+1,d)_k >= g_j + s(rho_beta(d) - tau^{j+1}_d) >= g_j >= phi(beta).  []
+ (v) is also checked with (A): it holds if max_{k in D} l_k <= tau^j_d for some omega (or if no pair k, k+d lies in D).
+
+2.5 The certificate. Polynomials P1..P7 (section 6) with (A) |P|^2 >= f on the circle, intervals [p-,p+] covering [1,2], and for each a ladder
+ such that all its vectors satisfy (P2) at p- and p+. Hence for every p in [1,2] Lemma P holds with a polynomial satisfying (A).
+
+===============================================================================================
+3. FAR PART (BT sections 4.4, 5 with small changes)
+===============================================================================================
+ a_m = ln N^eff_m - kappa(h1 - eta),  b_m = ln T_m(x) - ln F(x),  s(tau) = max_m(b_m + tau a_m).
+ (4.1') s(tau) >= tau kappa eta - 2 ln V_kappa.   Proof: (A) and Lemma P squared: F <= e^{-tau kappa h1} V^2 max (N^eff)^tau T_m, tau = 2 lam. Take logs.
+ (4.2') s(tau) >= -ln F - 2 tau kappa.            Proof: type "all digits 0": N = 1, T = 1, phi <= g_top, a >= -kappa(g_top + h1) >= -2 kappa  [V6a].
+ BT Lemma 4: W >= 1 because the largest of the V_kappa classes has ln N^eff >= kappa(ln(H+1) - g_top) - H ln(kappa+1) >= kappa h1 for kappa >= 1000 [V6a];
+   ln V <= H R ln(kappa+2).
+ BT Prop. 5 holds with c1 = d eta/(2 + eta) and exponent c1 K - 3 ln V - (ln(H+1) + g_top)(kappa+1). Its proof is unchanged (h0 -> 2 in the
+   lower bound of s; the range of a_m on one sub-block is <= (ln(H+1) + g_top)(kappa+1)).
+
+===============================================================================================
+4. CARRIES
+===============================================================================================
+4.1 Automaton (PROVED, V1a-V1d; agrees with the state counts in TRANSFER.txt section 3). All relevant states have |c|,|r| < H/2 (|c'| <= (|c|+H)/3;
+ backwards |r| <= (|r'|+H)/3). H = 14: 19 states, 67 transitions; H = 16: 29 states, 105 transitions. Only relevant accepting state (0,0).
+4.2 Far part: exactly BT 8.5 with Lemma C: ||B_{T_far}|| <= e^{-(h1-eta)K} prod_{i<=R} C_w V_{kappa_i}^2.
+4.3 Near part: digits |d| <= 2. Among relevant states the only such transition into or out of O = (0,0) is O -0-> O, and the others form an
+ acyclic graph (longest path 3) [V1c]. So for K >= 400 the only run of length K is O -> ... -> O with v = 0, and ||B_{T_near}|| = T^_near(0).
+4.4 Why carries cannot be avoided (PROVED; the answer to "relation-free supports / sparse alphabets"). Average T >= F over the points
+ of (2 pi/m)Z^K: sum of T^(v) over v in (mZ)^K is >= A_m^K, A_m = mean of f over the m-th roots of unity. So a block none of whose vectors
+ v != 0 lies in (mZ)^K has psi <= -log_3 A_m. For a = 3/10: m = 7 gives psi <= 0.66746, m = 10 gives psi <= 0.67923 (A_7 = 0.480332.., A_10 = 0.474164..).
+ Hence at a = 3/10 and H <= 19 a block with psi > 0.68 must use the digit +-10, and the digit +-7 or +-14. With the digits 3 and 4 these
+ close the relations (3,-10,3), (3,-7,-7,3), (3,-4,-14,-4,3). (A_10 = 0.34 + 0.06 sqrt 5 exactly; A_7 evaluated in floats, its margin is 0.012.
+ I did not prove that the digit 3 is needed.) So a relation-free digit set is possible for the polynomials
+ used at p <= 1.42 (P1-P3: at most 7 consecutive digits, no ladder needed), not near p = 2.
+
+===============================================================================================
+5. NEAR ORIGIN, GLUING, SIZE OF K
+===============================================================================================
+ f is unchanged (a = 3/10), so BT 6.2, 7.1(i) are literally the same. Changes:
+ - Tile: length 400, digits -1,0,1 in the numbers 54, 292, 54; u = 108/400 = 0.27 as in BT. N0 = 400!/(292! 54!^2), ln N0/400 = 0.756227, and
+   N0 >= 2 e^{400 h1} [V4a]. Put eta0 = 1/N0, T~ = (1-eta0) T_1 + eta0. Zero-mass <= 2/N0 <= e^{-400 h1}. Lemma 6: C_h = 32 N0^2.
+   Prop. 7 (200 -> 400): delta = 1/(80*399*32*N0^2); T_near >= F e^{S/80} for S <= delta K; T^_near(0) <= e^{-h1 K}; 400 | K.
+ - 7.1(ii): digit variance <= H^2/4, so T_far >= 1 - 10 (H^2/4) S (640 S for H = 16). alpha = 1/100000 [V5b, V5c].
+ - Size of K: kappa = floor(sqrt K), c1 = (3/5) delta eta/(2+eta), condition
+        c1 kappa >= (3H+2) ln kappa.                                                                                      (5.1)
+   Then c1 K >= (3H+2) kappa ln kappa >= 3 ln V + 5(kappa+1) + 12, using 3H(kappa+2)ln(kappa+2) <= 1.004*3H kappa ln kappa, ln(H+1) + g_top <= 5 and
+   5(kappa+1) + 12 <= kappa ln kappa for kappa >= 1000 [V6b]: Case 3 of BT 7.2. Also delta K >= 1/2. (5.1) holds at kappa = 10^283 [V6c], hence for K >= 10^566.
+ - End: B_T = (1-alpha)B_near + alpha B_far, so ||B_T|| <= e^{-(h1-eta)K} prod C_w V^2 and
+   (1/K) sum_i ln(C_w V_{kappa_i}^2) <= (ln C_w + 2H ln(kappa+2))/kappa <= 3H ln kappa/kappa < c1 [V6d]. With Lemma 0:
+        psi - Delta >= (h1 - eta - c1)/ln 3 = 0.682401.. (I), 0.680217.. (II).   c1 < 10^-100.   QED
+
+===============================================================================================
+6. THE DATA
+===============================================================================================
+Levels, w, s, omega: in the JSON files as decimal strings (exact rationals). Polynomials (z_0.., trailing zeros omitted):
+(I)  H = 16, h1 = 0.7497, universal level g_top = 0.8753989
+  P1 [1, 1.1]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (.137500 .725000 .137500)
+  P2 [1.095, 1.335]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (.010968 .141625 .705813 .137163 .010073 -.002394 -.003243)
+  P3 [1.33, 1.422]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (-.008706 .017064 .146903 .689483 .146903 .017064 -.008706)
+  P4 [1.42, 1.532]  7 level(s), 96 functionals, lowest g = 0.0000977
+     z = (.000832 -.002545 .002753 -.000085 .000290 -.011603 .018810 .152460 .678301 .152460 .018810 -.011603 .000290 -.000085 .002753 -.002545 .000832)
+  P5 [1.531, 1.794]  8 level(s), 112 functionals, lowest g = 0.0001120
+     z = (-.000386 .001393 -.001589 -.002801 .015030 -.030657 .024459 .170052 .649005 .170052 .024459 -.030657 .015030 -.002801 -.001589 .001393 -.000386)
+  P6 [1.793, 1.947]  40 level(s), 624 functionals, lowest g = 0.0006476
+     z = (-.024800 .020025 .215271 .627589 .152638 .029990 -.058783 .058202 -.022574 -.004139 .013772 -.010716 .003837 .001066 -.002558 .001808 -.000611)
+  P7 [1.946, 2]  31 level(s), 480 functionals, lowest g = 0.0004994
+     z = (-.017240 .020976 -.011752 -.014851 .057182 -.089274 .059871 .251629 .614881 .121005 .007505 -.006944 .000579 .000000 .001644 -.006143 .010950)
+(II) H = 14, h1 = 0.7473, universal level g_top = 0.8314478
+  P1 [1, 1.1]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (.137500 .725000 .137500)
+  P2 [1.095, 1.335]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (.010968 .141625 .705813 .137163 .010073 -.002394 -.003243)
+  P3 [1.33, 1.422]  1 level(s), 0 functionals, lowest g = 0.0000030
+     z = (-.008706 .017064 .146903 .689483 .146903 .017064 -.008706)
+  P4 [1.42, 1.542]  5 level(s), 56 functionals, lowest g = 0.0001107
+     z = (.002579 .000000 .000524 -.011645 .018909 .152442 .678627 .152048 .018978 -.011940 .000461 -.000057 .002251 -.004370 .001364)
+  P5 [1.541, 1.816]  6 level(s), 70 functionals, lowest g = 0.0001531
+     z = (-.000733 .002685 -.001577 -.002845 .014370 -.030255 .024250 .169615 .649155 .170304 .024602 -.030831 .015506 -.002735 -.001503)
+  P6 [1.815, 1.93]  7 level(s), 84 functionals, lowest g = 0.0009399
+     z = (.001934 -.006720 .010950 -.006608 -.012264 .041537 -.056180 .029992 .179966 .635927 .177366 .021742 -.023533 .007835 -.001754)
+  P7 [1.929, 2]  11 level(s), 140 functionals, lowest g = 0.0004917
+     z = (.187664 .623682 .188218 .045737 -.084683 .059939 -.024988 .000860 .008575 -.007840 .003457 .000077 -.001431 .001157 -.000417)
+
+Run:  python3 -I verify_h.py cert_H16.json 0.6824      (2 s)        python3 -I verify_h.py cert_H14.json 0.6802      (2 s)
+What each label checks (all decisions exact or outward rounded):
+ V1a-d  automaton recomputed from its definition; box; sign symmetry; digits |d| <= 2; brute-force relation counts N <= 4
+ V2     universal level, for every beta on {0..H}
+ V3A    (A) for each polynomial, both signs (Sturm over Q)         V3B  (P2) for the constant vector g_J, both ends
+ V3L    (2.1) for every level, exact rationals                     V3R  ladder: (f): (P2) at both ends; (v): max l_k <= tau
+ V3C    the intervals cover [1,2]                                  V4-V6  tile, gluing, K        V7  final rate, a in the window
+ X1-X6  negative controls (five false statements rejected, one sanity check of exp and ln)
+The verifier's last line counts 4175 / 1175 "functionals": it includes the repeated ones of the controls. The real counts are 1312 / 350.
+
+NUMERICAL test of the logic (test_cert.py, logs test_cert_H16/H14.log; floats, not part of the proof): 3150 sampled beta per certificate: the
+charge phi(beta) is never below ln(spectral radius of A_beta); searches for a beta violating H(beta)/p + sum beta ln|z| + lam phi(beta) <= -lam h1
+(the statement that Lemma L proves) found none; the expansion and Lemma P hold at kappa = 3. A separate mpmath
+evaluation of all (P2) inequalities (2637 and 713 of them) agrees: largest ln(left/right) = -2.0e-8 and -7.4e-8. The tests would not see an error in the
+asymptotic parts (sections 3, 5), which are BT's.
+
+===============================================================================================
+7. THE SUPREMUM OF THE METHOD AGAINST H AND a   (NUMERICAL)
+===============================================================================================
+Column 3: -log_3 q0(H,a), the line. Column 4: single polynomials, no carries, min over the p-grid. Column 5: with the ladder charge.
+p-grid 1.8 .. 2.0 (8 points), one local search per start, so columns 4 and 5 are values FOUND (lower estimates of the optimum on the
+grid; between grid points the true minimum can be slightly lower). Binding p in brackets.
+   H    a      line      no carry           with carries        > 0.68 ?
+   9  0.300  0.67849   0.67751 (p=1.850)   0.67750 (p=1.850)   no
+  10  0.300  0.67866   0.67865 (p=2.000)   0.67857 (p=2.000)   no
+  11  0.300  0.68065   0.67994 (p=1.970)   0.67969 (p=1.970)   no
+  12  0.295  0.68173   0.68068 (p=1.970)   0.68041 (p=1.970)   yes, +0.0004
+  12  0.298  0.68189   0.68076 (p=1.970)   0.68036 (p=1.970)   yes, +0.0004
+  12  0.300  0.68179   0.68062 (p=1.970)   0.68023 (p=1.970)   yes, +0.0002
+  12  0.305  0.68084   0.68013 (p=1.970)   0.67929 (p=1.970)   no
+  13  0.300  0.68202   0.68177 (p=1.985)   0.68105 (p=1.985)   yes, +0.0010
+  14  0.295  0.68237   0.68228 (p=2.000)   0.68185 (p=2.000)   yes, +0.0018
+  14  0.298  0.68228   0.68223 (p=2.000)   0.68190 (p=2.000)   yes, +0.0019
+  14  0.300  0.68220   0.68217 (p=2.000)   0.68175 (p=1.985)   yes, +0.0017
+  14  0.305  0.68179   0.68169 (p=1.970)   0.68059 (p=1.950)   yes, +0.0006
+  15  0.300  0.68309   0.68250 (p=1.985)   0.68192 (p=1.985)   yes, +0.0019
+  16  0.295  0.68343   0.68339 (p=2.000)   0.68288 (p=2.000)   yes, +0.0029
+  16  0.298  0.68360   0.68358 (p=2.000)   0.68288 (p=1.985)   yes, +0.0029
+  16  0.300  0.68351   0.68344 (p=2.000)   0.68261 (p=1.985)   yes, +0.0026
+  16  0.305  0.68264   0.68256 (p=2.000)   0.68126 (p=1.930)   yes, +0.0013
+  18  0.300  0.68379   0.68374 (p=2.000)   0.68252 (p=1.970)   yes, +0.0025
+  20  0.300  0.68438   0.68435 (p=2.000)   0.68213 (p=1.970)   yes, +0.0021
+  24  0.300  0.68489   0.68487 (p=2.000)   0.65315 (p=1.970)   no
+Best a for the line: 0.2986 at H = 11..20 within +-0.004 (line.py), gain over a = 3/10 at most 0.0005. a = 3/10 was kept so that BT's f, tile marginal,
+weights in tenths and Theorem A window stay literally the same.
+Reading:
+ - 0.68 is crossed between H = 11 and H = 12. At H = 12 the room is 0.0002-0.0004: a cover at h1 = 0.7472 got stuck at p = 1.965 (not pursued). H = 14 is comfortable.
+ - The gain stops at H = 16. The drop at H = 18, 20, 24 is NOT the method: it is the ladder of section 2.4, which lets all rho(d) be large at the
+   same time; for large H it does not close at its upper levels (H = 24: useless), and the searches there were short.
+ - A sharper ladder (rowlad.py: one quadratic form per automaton row instead of one threshold per digit difference; the bound is
+   sum beta_k (Cx)_k/x_k, x > 0) gives at p = 2, single P: 0.68307 (H = 16), 0.68348 (H = 20), 0.68362 (H = 24). It also needs less data
+   (10 or 15 vectors per level). NUMERICAL, not certified.
+ - Geometric mixtures of two polynomials (allowed: sum pi_i ln|P_i|^2 >= ln f, rate sum pi_i h1_i) give 0.68288 at H = 16, p = 1.97 instead of 0.68267.
+ - So about 0.683 looks like the practical limit, and Greaves' published threshold 0.68359 is not in reach with a useful margin.
+
+===============================================================================================
+8. DIFFERENCES AGAINST BLOCK_THEOREM.md FOR A LEAN FORMALISATION
+===============================================================================================
+Unchanged (only 8 -> H):  Lemma 0; 3.1; Lemma 2 (for real phi_k); 6.2 (literally); Lemma 6, Prop. 7 (200 -> 400); 7.1(i); cases of 7.2; Lemma 9.
+Changed constants only:   Lemma 4, (4.1), (4.2), Prop. 5 (h0 -> 2); 7.1(ii) (32 -> H^2/2); 7.3; 8.5, 8.7.
+Replaced:                 Lemma 1 + 3.3 -> Lemma P;  8.3, 8.4, Lemmas 10-11, Prop. 12 -> Lemma C (much shorter: no r_4, r_7, (8.2), no y >= 1/kappa).
+New:                      Lemma L (ladder; ten lines, AM-GM only).
+Dropped:                  the real-variable inequality (8.2) with its 68 cells; the digit-graph eigenvalues (V7a, V7b).
+Data:                     automaton 19 states / 67 transitions (II) instead of 7 / 15; 7 polynomials of degree <= 14; 32 levels; 350 functionals.
+Work for a kernel: (a) (2.1) is rational, 10 rows per level; (b) (A): 14 polynomial inequalities of degree <= 14 on [-1,1] (SOS or Sturm);
+ (c) (P2): 700 inequalities sum_{k<=14} exp(p ln|z_k| + (p-1)(..)) <= 1 with rational p, the bulk. Suggestion: give |z_k|^{p} once per (polynomial, end)
+ as a rational upper bound and the factors e^{(p-1)s(l_k - tau)} as rational upper bounds; or use rowlad.py's form (about 230 functionals).
+Use (II) for Lean. Its margin 0.0002 over 0.68 is enough since the condition is strict (section 1).
+
+===============================================================================================
+9. WHAT A REFEREE SHOULD CHECK FIRST; CAVEATS
+===============================================================================================
+ 1. Lemma P and Lemma L (one page): the direction of (P1), and that Lemma L takes the g of the level ABOVE the violated one.
+ 2. Lemma C: phi is a function of the type only, fixed before x and before the polynomial; the list of levels is global.
+ 3. (4.2') and the universal level (it makes phi <= g_top for all types).
+ 4. Section 1: the exact reading of Item_AbsCount, and r9b 1.3 for the squares at c1 = 0.332.
+ - Theorem A is quoted, as in BT. Nothing here re-audits it or the Lean package (not rebuilt).
+ - K >= 10^566: as in BT, nothing can be tested at a realistic size.
+ - Same model family as all previous authors and referees.
+ - Rule slips: for about three minutes (07:33-07:36) two pools of 8 processes ran at once, above the 8-core limit. Most search scripts
+   were run without python -I (the verifier was run with -I). No process is left running.
+
+===============================================================================================
+10. FILES
+===============================================================================================
+ verify_h.py                        standalone verifier (standard library)          cert_H16.json, cert_H14.json   certificates
+ verify_H16.log, verify_H14.log     its logs                                        test_cert.py, test_cert_H*.log NUMERICAL tests
+ mkcert.py (certificate from polynomials), mklad.py (ladder), cover.py (choice of intervals), polys_H*.json
+ ccp.py (polynomial search: convex-concave procedure), sweep.py, opt2.py, opt3.py, table.py + table.log (section 7), line.py, pen.py, auto.py
+ rowlad.py, mix.py, probe*.py       section 7, side experiments.   *.pkl  found polynomials

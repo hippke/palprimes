@@ -1,0 +1,199 @@
+NOTE: paper proof of the base-4 block theorem, written 2026-12-07 by an AI agent. Paths under /astro/ refer to the author's machine and to files not published here.
+NOTE: unrefereed working document, unchanged below this note. The Lean proof (B4Block.main in lean/B4Block/, instance A only) supersedes it.
+
+REPORT.txt -- r10b: does the type-class method give the base-4 block of Q-003?          2026-12-07, Claude Opus 5.5
+Paths relative to /astro/palindromic-primes/. "BT" = b3_block_2026-12-06/r8a_block_theorem_writeup/BLOCK_THEOREM.md.
+Labels: PROVED (argument complete, finite facts in exact arithmetic by verify_b4.py), NUMERICAL, CONJECTURE, QUOTED
+(a project statement used as it stands, with its status on file; not re-audited here).
+
+=====================================================================================================
+0. VERDICT
+=====================================================================================================
+YES. PROVED: base-4 blocks exist with lA = 0 and rates far above the need 0.6722010, in exactly the class that Q-003
+asks for (T^ >= 0, degree <= 12, p = 0.999). No torus certification, no carry penalty, no weights on digits.
+
+  instance  digit weight g = (x,1/2-x,1/2-x,x)  degree H  rate at p=1    rate psi_T at p=0.999   line (ceiling, p=1)
+     A      x = 1/5   = (2,3,3,2)/10               6      >= 0.68999         >= 0.68930          0.690584
+     B      x = 0.179 (the weight of Q-003)       12      >= 0.69699         >= 0.69629          0.700320
+     C      x = 0.195                             12      >= 0.70249         >= 0.70178          0.703401
+     D      x = 1/4   (uniform digits)            12      >= 0.67299         >= 0.67231          0.674558
+  needs: 0.6722010 (theta3 = 0.33612)  0.6732 (0.3366)  0.68 (Lean sieve C-2813, theta = 0.34)  0.68359 (Greaves 1986)
+  (The first need includes the small credit of Prop. C_w at p = 0.999; the others are 2 theta.)
+A, B, C pass ALL of these, so the project's own sieve improvements (Theorem R, Lemmas S, G, G2, t18, t21) are not needed in
+base 4. D passes 0.6722010 and the 0.3363 need 0.6725610 (the latter at p = 1 - 10^-6, rate 0.67298), not 0.6732.
+RECOMMENDED: instance A. Degree 6, four polynomials, digit weights in tenths, 0.0093 above the Lean need.
+
+Consequence, conditional on the quoted steps of section 6 only: infinitely many base-4 palindromes have at most three prime
+factors. Nobody but this agent has read the present file. The K = 20 certification (b4_level_campaign) is then not needed.
+
+Why base 4 is easier than base 3: (i) degree up to 12 is free of carry relations (b(b-1) = 12 against 6); (ii) the Hoelder
+exponent 2 is the binding one, so the method loses nothing against the line (NUMERICAL, section 3); (iii) the line has
+0.018 to 0.031 of room over the need instead of about 0.005.
+
+=====================================================================================================
+1. THE INTERFACE
+=====================================================================================================
+1.1 Objects. b = 4, x_N = 4^(2N+1), c_k = 4^k + 4^(2N-k) (k < N), G_g(y) = sum g(d) e(dy). One computes
+   |G_g(y)| = f(2 pi y),   f(theta) = |cos(theta/2)| |1 - 4x(1 - cos theta)|,    f^2 = (1+c)/2 (1-4x+4xc)^2, c = cos theta.
+   (The brief's |cos(pi y)(1 - 8x sin^2(pi y))| is the same.)  PROVED, coefficient identity [E].
+1.2 What consumes the block. archive/main/neon_tasks/t09_b4_signed_majorants/proof.md, Theorem 2.2 (block form of Prop. C_w of
+   archive/main/r238_weighted_chain/proof.md 2.7). C-0889; that theorem is validated by another model family (C-5625). QUOTED:
+     b >= 3, g(0), g(1) > 0, 0 < p < 1, ANY K >= 1, Psi real, even, of degree <= b(b-1) = 12 per coordinate,
+     Psi >= prod |G_g(y_k)|^p on T^K, psi_T = -log_4 Psi^(0)/K, lA = log_4(sum |Psi^|)/K,
+     A1 = max_{2<=m<=4} (2 theta (psi_w(2m) - 1) - 2 kappa)/(2m-1) > 0,  kappa > 0.
+     (ii*) psi_T + (1-p) A1 > 2 theta + 2 kappa   and   (iii*) lA + 2 kappa < (1-p) A1
+     ==> the 3^omega-weighted level x^theta, i.e. (W1_w), (W2_w), (W3_w).
+   Answers to the questions of the brief:
+   - K may be arbitrarily large. It is fixed before N -> infinity; the K-dependent losses are x^o(1). No cap depends on K.
+   - "Exchangeable" is not a hypothesis. It only made the LPs small; averaging over coordinate permutations and sign flips
+     keeps all properties, so it is free. "PD" is not a hypothesis either (signed blocks are allowed).
+     "Even" holds for every real transform with real coefficients.
+   - The symmetry g(d) = g(3-d) is not needed by the transfer; it makes f real-analytic up to the modulus and is kept.
+   - lA is NOT the counterpart of the base-3 carry penalty Delta. It is log_4 T(0)/K, the total Fourier mass. It is 0 for the
+     transform of a probability law. The cap "Reading P" 2.839e-5 is (iii*) with the older cut; it is met trivially.
+   - Delta = 0 in base 4 for degree <= 12 (1.4). The box H <= 12 exists for this reason only.
+   - the power p = 0.999 exists because the transfer cuts |f_g| at Xi^-a and gains Xi^-a(1-p) on small values. With lA = 0 any
+     p < 1 will do. From a block at p = 1 one gets p = 1 - 1/Q for free:
+1.3 LEMMA P (PROVED). Let T be a block at p = 1 (law on [-H,H]^K, T >= 0, T >= F_K = prod f). For Q >= 2 put on T^(QK)
+      T_Q(y^1..y^Q) = (1/Q) sum_{r0} prod_{r != r0} T(y^r).
+   Then T_Q is the transform of a law on [-H,H]^(QK) (so lA = 0), T_Q >= F_(QK)^(1-1/Q), and its rate is (1-1/Q) psi.
+   Proof. With P_r = F_K(y^r) >= 0, (prod P_r)^(1-1/Q) = (prod_{r0} prod_{r != r0} P_r)^(1/Q) <= mean of prod_{r != r0} P_r (AM-GM)
+   <= T_Q. T_Q(0) = 1, coefficients >= 0, zero coefficient tau0^(Q-1).  []    Q = 1000 gives the p of Q-003.
+1.4 LEMMA R (PROVED; = Prop. S(b)). |u_k| <= 12 and sum_{k<N} u_k (4^k + 4^(2N-k)) = 0 imply u = 0.
+   Proof. Let k0 be the first index with u_k0 != 0. Modulo 4^(k0+1): 4 | u_k0, so |u_k0| >= 4. But the top term satisfies
+   |u_k0| 4^(2N-k0) <= 12 sum_{j < 2N-k0} 4^j < 4 * 4^(2N-k0). Contradiction. []  (Brute force N <= 4: [R1].)
+1.5 Difference from base 3. BT section 8 (automaton, weights phi_7, phi_8, the 0.0012 they cost) disappears. Everything
+   else of BT is used with constants changed. Base 3 uses Theorem A of TRANSFER.txt, base 4 uses t09 Theorem 2.2.
+CONCLUSION: a type-class mixture is an admissible object. Nothing in the base-4 chain excludes it.
+
+=====================================================================================================
+2. THE CEILING (NUMERICAL: float LP, line4.py, line4.log)
+=====================================================================================================
+q0(H,x) = least mean of a real trigonometric polynomial of degree H that is >= f. Rate -log_4 q0 (need 0.6722010):
+   x        0.150    0.160    0.170    0.179    0.190    0.200    0.210    0.220    0.250
+   H = 6   0.66361  0.67777  0.68863  0.69335  0.69372  0.69058  0.68617  0.68029  0.65199
+   H = 8   0.67055  0.68277  0.69059  0.69516  0.69654  0.69407  0.69016  0.68626  0.66724
+   H = 10  0.67105  0.68376  0.69167  0.69694  0.70179  0.70228  0.69945  0.69407  0.66968
+   H = 12  0.67162  0.68438  0.69489  0.70032  0.70307  0.70304  0.70021  0.69510  0.67456
+   H = 16  0.67277  0.68618  0.69552  0.70172  0.70562  0.70571  0.70363  0.69922  0.67773
+Best at H = 5: 0.6906 (x = 0.195), H = 4: 0.6610 (below the need), H = 12: 0.7034 (x = 0.195). H > 12 is outside the box.
+Window of x: psi_w(4) > 1 holds on the whole table (1.12 to 1.27; exact at the four instances [E]).
+Consistency: H = 12, x = 1/4 reproduces the proved cap 0.674558 of C-0745. The proved caps at K <= 18 (C-0757, C-5767, ...) are
+caps for short blocks and do not conflict. The observation of r220 that the PD excess saturates near 0.51 nats in total is
+what "loss 0 per position" predicts (K = 20 fit 0.67269 at H = 6, x179: excess 0.57 nats).
+
+=====================================================================================================
+3. HYPOTHESES (A) AND (B)
+=====================================================================================================
+For a target h1 = rho1 ln 4:  for every Hoelder exponent t in [1,2] (called p in BT) a real z in R^(H+1), P = sum z_k e^(ik theta), with
+   (A) |P(theta)|^2 >= f(theta)  for all theta,      (B) sum |z_k|^t <= e^{-(t-1) h1} = 4^{-(t-1) rho1}.
+By BT Lemma 2 (Hoelder; no weights) it is enough to check (B) at the two ends of an interval.
+NUMERICAL: max over z of h(t) = -ln||z||_t/(1-1/t) as a rate, x = 0.195, H = 12: 0.768 (t=1.01), 0.753 (1.1), 0.733 (1.25),
+0.722 (1.4), 0.718 (1.55), 0.712 (1.7), 0.708 (1.8), 0.705 (1.9), 0.7034 (2.0): decreasing, so t = 2 binds. At H = 6, x = 0.179
+it dips to 0.6920 near t = 1.8 (line 0.6934), at x = 1/4 to 0.6734 near t = 1.93 (line 0.6746): a small loss there (single P per t).
+CONJECTURE: at (H, x) where h(t) >= h(2) the exact rate of blocks is the line.
+PROVED: the four families (z in units of 10^-5; exact data also in instances.json; trailing zeros of the first row omitted)
+ A  x = 1/5, H = 6, rho1 = 0.69
+   [1, 1.204]      (3, 18, 78, 18, 3)/120
+   [1.184, 1.591]  (-1357, 29, 5019, 17623, 59735, 14994, 3967)
+   [1.589, 1.966]  (4249, 51772, 29547, 15081, 3188, -5845, 2355)
+   [1.946, 2]      (-244, 2372, -6098, 5366, 16869, 32677, 49162)
+ B  x = 0.179, H = 12, rho1 = 0.697
+   [1, 1.229]      (2, 27, 92, 27, 2)/150
+   [1.222, 1.634]  (-847, -270, 3474, 19233, 57285, 18420, 3169, -292, -769, 595, -5, 129, -115)
+   [1.614, 1.96]   (-206, 490, 24, -1984, 4005, -2731, -2035, 5175, 21137, 53904, 19673, 4024, -1458)
+   [1.94, 2]       (988, -3538, 6228, -511, -3934, 3423, 15291, 52221, 26660, 6249, -222, -733, -2106)
+ C  x = 0.195, H = 12, rho1 = 0.7025
+   [1, 1.218]      (3, 25, 94, 25, 3)/150
+   [1.198, 1.463]  (69, 1, -119, -63, -245, 9, 3522, 16881, 60151, 16631, 3417, 8, -248)
+   [1.443, 1.828]  (1581, -2350, -631, 4967, 18448, 55771, 18255, 5558, -352, -2020, 1594, -683, -123)
+   [1.808, 2]      (12296, 52490, 24988, 13514, -597, -6029, 4704, -1168, -412, -14, 629, -546, 171)
+ D  x = 1/4, H = 12, rho1 = 0.673: five polynomials, see instances.json.
+(A) is exact: |P|^2 = Q(c) >= 0, and Q >= f iff Q^2 - f^2 >= 0, a polynomial in c of degree 2H; Sturm on [-1,1] [A1..]. For the first
+row the simple zero at c = 1 is divided out. (B) exact, by integer powers [B1..]; smallest margin 4.9e-6 in logarithms (A, t = 1.589).
+
+=====================================================================================================
+4. THE BLOCK THEOREM (PROVED)
+=====================================================================================================
+THEOREM. Let (x, H, rho1) be one of A, B, C, D, kappa0 = 120, 150, 150, 150. For every multiple K >= 10^400 of kappa0 there is a law on
+[-H,H]^K with real transform T >= 0, T(0) = 1, T >= F_K = prod f(x_j) everywhere, and -log_4 T^(0)/K >= rho1 - 10^-5.
+With Lemma P: for every Q >= 2 a block of length QK for p = 1 - 1/Q with lA = 0 and rate >= (1-1/Q)(rho1 - 10^-5).
+
+Constants. h1 = rho1 ln 4, eta = 10^-5 (nats), h = h1 - eta. kappa = floor(sqrt K) >= 10^200.
+4.1 Far part. BT 3.1, 3.2 (Lemma 1), 4.4 (Lemma 3), 5.1, 5.2 with digits 0..H, phi = 0, N^eff = N. Every place where the digit count enters:
+   types V_kappa = binom(kappa+H, H) <= (kappa+1)^H;  a_m = ln N_m - kappa h;  the constant type "all digits 0" has T_m = 1;
+   Lemma 3: s(tau) >= tau kappa eta - 2 ln V_kappa and s(tau) >= -ln F - tau kappa h;
+   Lemma 4: W >= 1 because the largest class has ln N >= kappa_i ln(H+1) - H ln(kappa_i+1) >= kappa_i h (ln 7 > 1.94 > h + 0.9);
+   Prop. 5: if -ln F_K(x) >= dK then T_far(x) >= F_K(x) exp(c1 K - 3 ln V - ln(H+1)(kappa+1)), c1 = d eta/h1, ln V <= H R ln(kappa+2).
+   The proofs are word for word those of BT (the function f enters only through (A), through F_K <= 1 and F_K > 0).
+4.2 Near part (BT 6). Tile: the class of length kappa0 with digits -2..2 in the numbers A (3,18,78,18,3), B (2,27,92,27,2),
+   C (3,25,94,25,3), D (7,16,104,16,7). N0 = its size; N0 >= 2*4^(kappa0 rho1) [D1]. eta0 = e^(-kappa0 h1) - 1/N0 >= e^(-kappa0 h1)/2.
+   T_1 = difference law with independent random signs, T~ = (1-eta0) T_1 + eta0: zero-mass <= e^(-kappa0 h1). With one nonzero
+   coordinate y, T_1 = phi(y)^2, phi(y) = sum (n_j/kappa0) cos jy (the class is symmetric, so the transform is real and even).
+   Marginal inequality, s = 1 - cos y:  phi^2 >= f e^(s/40) on [0,2] [D2: phi^4 - f^2(1 + s/20 + s^2/400) = s * (positive polynomial)].
+   Smoothness: differences are <= 4 in modulus, |d T_k(1-s)/ds| <= k^2 <= 16, so as in BT Lemma 6 |h| <= C_h sum_{i<j} s_i s_j, C_h = 512/eta0^2.
+   BT Prop. 7 with delta = eta0^2/(40960 (kappa0-1)), i.e. (kappa0-1) C_h delta = 1/80: if S = sum s_j <= delta K then T_near >= F_K e^(S/80).
+   Zero-mass of T_near <= e^(-h1 K).
+4.3 Gluing. alpha = 1/120000, T = (1-alpha) T_near + alpha T_far.
+   (i) f^2 <= e^-s [F], so -ln F_K >= S/2. (ii) digit variance <= H^2/4 <= 36, so as in BT 7.1 T_far >= 1 - 36 pi^2 S >= 1 - 360 S [G3].
+   (iii) S <= 1/2: f >= (1-s/2)(1-4xs) >= 1 - 3s/2 (x <= 1/4), so F_K >= 1 - 3S/2 >= 1/4.
+   Case S <= 1/2: T - F_K >= S[(1-alpha)/320 - 360 alpha] >= 0 [G1]. Case 1/2 <= S <= delta K: (1-alpha) e^(1/160) >= 1 [G2].
+   Case S > delta K: F_K = 0 is trivial; otherwise 4.1 with d = delta/2, c1 = delta eta/(2 h1), and
+   3 ln V + ln(H+1)(kappa+1) + ln 120000 <= (3H+6) kappa ln kappa <= c1 kappa^2 <= c1 K.
+   The last step is c1 kappa >= (3H+6) ln kappa, checked at kappa = 10^200 [K]; kappa/ln kappa increases. (delta K >= 1/2 since c1 < delta.)
+4.4 Zero-mass. T^(0) <= (1-alpha) e^(-h1 K) + alpha V e^(-hK) <= V e^(-hK), ln V/K <= H ln(kappa+2)/kappa < c1 < 10^-90, so the rate
+   is >= rho1 - (eta + c1)/ln 4 > rho1 - 10^-5.  []
+Where f of base 4 differs from base 3 (task 5): second-order coefficient at 0: f = 1 - (1/4 + 4x)s + ..., e.g. 1 - 1.05 s (A) against
+1 - 0.6 s; f vanishes at theta = pi (kink, from cos(theta/2)) and at s = 1/(4x); the second bump is at most 0.15 (A). The two-parameter
+tile "digits -1,0,1" of base 3 does not work at x = 1/5 (NUMERICAL: too little entropy once it stays above the second bump); digits -2..2 do.
+
+=====================================================================================================
+5. THE CARRY / BUDGET PART (task 4)
+=====================================================================================================
+PROVED: lA = 0 exactly and Delta = 0 exactly (Lemma R: H <= 12). BT section 8 has no counterpart. No loss.
+
+=====================================================================================================
+6. FROM THE BLOCK TO Omega <= 3 IN BASE 4
+=====================================================================================================
+Take instance A, Q = 1000, p = 0.999: psi_T >= 0.6893, lA = 0, psi_w(4) = 1.20637. theta = 0.34.
+ 1 Level x^0.34 with 3^omega weights. t09 Theorem 2.2: A1 >= 0.68*0.20637/3 - (2/3) kappa = 0.0467...; (ii*) 0.6893 > 0.68 + 2 kappa,
+   (iii*) 2 kappa < 4.6e-5: both hold with kappa = 10^-5. QUOTED: C-0889 (Theorem 2.2 validated across families, C-5625), resting
+   on r238 Lemmas 2.1_w, 2.2_w, K, SS, W_w (C-0270, validated r241; stated for b >= 3, applied there to b = 5..15, and already
+   used at b = 4 by the validated claims C-0881, C-0902; at b = 3 re-audited by r9a, which found no use of b >= 5).
+ 2 Squares of primes x^0.004 < p <= x^0.332. Either Prop. CQ (C-0269, validated r240, uses Baier-Zhao): (Q1) 0.6893 > 0.664,
+   (Q2) 0 < ..., psi_w(4) > 4/5. Or without Baier-Zhao, r9b REFEREE 1.3 at b = 4. PROVED here in short: A_{p^2} <= p^-2 sum_{h mod p^2}
+   |f_g(h/p^2)|; p ~ P = x^c = Xi^(2c); cut at Xi^-s, s = c theta_w/2, theta_w = psi_w(4) - 1. Large values: |f| <= Xi^(3s)|g_J|^4 with
+   J the floor(log_4 P) innermost positions below N; g_J^2 has at most 8P^2 frequencies after the unit 4^(N-j) is removed, fourth moment
+   m_w(4)^j (Lemma R, degree 6), Parseval mod p^2: total << Xi^(3s) P * P^(-psi_w(4)) = Xi^(3s - 2c theta_w) = Xi^(-c theta_w/2) up to Xi^o(1).
+   Small values: |f| <= Xi^(-s/Q) prod T_Q; u = 0 gives P Xi^(-psi_T + o(1)) <= 1 (2c <= 0.664 < psi_T), u != 0 gives <= 2/c0 + o(1) primes
+   per W_u and total mass 1: << Xi^(-s/Q + o(1)). Sum over dyadic P.  []
+ 3 Sieve. Lean theorem C-2813 (item_AbsCountB, tier L3, no literature or project inputs), b = 4: theta = 17/50, density 1[(d,60)=1], real
+   weights a(n) >= 0 on a finite set coprime to 60 below y^(1/theta). Input: S = palindromes of 2N+1 digits coprime to 60,
+   y = x^0.34, X = X_w -> (g(1)+g(3)) phi(15)/15 = 4/15. Remainder by (W2_w), squares by step 2. No threshold margin is consumed: 2 theta = 0.68 < psi_T.
+ 4 Weights: a_n <= (3/10)^(N+1), so >> (10/3)^N/log x palindromes of every large odd length 2N+1.
+So what remains between this block and Omega <= 3 is AUDIT ONLY, no missing mathematics that I can see:
+   (a) a reading of section 4 here and of BT sections 3 to 7 by a human or another model family;
+   (b) a reading of t09 Theorem 2.2 + r238 2.1 to 2.8 at b = 4 (short; nothing is base-specific except r = 60, psi_w(4) > 1);
+   (c) matching the hypotheses of the Lean theorem C-2813 to (W2_w) and step 2 (one page).
+Not needed any more in base 4: t18/t21 (C-0895 with its open items), Theorem R, Lemmas S, G, G2, the K = 20 candidate C-3343, switching.
+
+=====================================================================================================
+7. WHAT A REFEREE SHOULD CHECK FIRST
+=====================================================================================================
+ 1 BT Lemma 1, Lemma 3, Prop. 5 (shared with base 3; one error there kills both).   2 That t09 Theorem 2.2 really allows any K and
+ needs nothing about T beyond 1.2 (its proof is 25 lines).   3 (A) for the last row of instance A by an own computation:
+ |P|^2 >= |cos(theta/2)(0.2 + 0.8 cos theta)| with mean 0.38409 (rate 0.6902).   4 The marginal inequality D2, the only tight place (T(0) = F(0) = 1).
+ 5 Lemma P and Lemma R.   6 The interface to C-2813, step 6.3.
+
+=====================================================================================================
+8. FILES, RUNS, LIMITS OF THE CHECKING
+=====================================================================================================
+ verify_b4.py / verify_b4.log   standalone (standard library, exact arithmetic), under 1 s, 86 PASS, 0 FAIL, incl. six negative controls [X].
+ instances.json (data), verify_core.py + gen_verify.py (verifier without data, embedder)
+ line4.py/.log (ceiling), explore.py, explore.pkl (h(t) scan), fam.py (optimiser), mkinst.py, mkinst.log, fixtiles.py (family and tile search),
+ sanity.py/.log (float tests of Lemma 1, zero-mass, Lemma P; they would not detect a small error in an exponent).
+ mkinst.log is the log of an earlier search with slightly different targets and tiles; instances.json and verify_b4.py are final (instance D's
+ last candidates came from two throw-away scripts that were deleted).
+ The verifier checks finite facts, not the logic of section 4. The author is of the model family that wrote and refereed BT.
+ Resources: 6 processes; sanity.py ran for 50 s on about 11 cores because I did not cap the solver threads there (limit was 6). No GPU, no
+ remote host, no git, nothing written outside this folder. No process left running.

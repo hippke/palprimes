@@ -33,7 +33,7 @@ available.
 Status of the statement "infinitely many palindromes in base b with at most k prime factors (Ω ≤ k)". Green: known before
 this project (Tuxanidy and Panario, Ω ≤ 6). Blue: proved here in Lean and kernel-audited (what has been checked is listed under Verification).
 Ω ≤ 3 holds in every base b ≥ 3; the column b = 5 stands for all larger bases. Orange: open; "conditional" marks results that
-rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 result for κ-palindromes (7/10 of the digits mirrored) is not shown.
+rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 results for κ-palindromes (part of the digits mirrored) and near palindromes are not shown.
 
 | Result | Status |
 |---|---|
@@ -52,6 +52,10 @@ rest on unproved hypotheses. The figure is about true palindromes; the Ω ≤ 2 
 | Ω ≤ 3 near palindromes in base 2: for N ≥ N₀, at least δ·2^N of the 2^N binary palindromes m with 2N + 1 digits have an n with Ω(n) ≤ 3 and \|n − m\| < 2m^{1/50} (δ > 0 is not explicit) | proved in Lean (`SmallBases.near_palindromes_Omega_le_three_base2`) |
 | **Infinitely many κ-palindromes with at most 2 prime factors (with multiplicity) in every base b ≥ 3, for κ = 7/10: integers whose last ⌊7L/20⌋ digits mirror their first ⌊7L/20⌋ digits (L = number of digits)** | **proved in Lean** (`kappa_palindromes_omega_le_two`, `KappaOmega2.infinite_kappaPal_Omega_le_two`) |
 | Counting form: among the integers with 2N + 1 digits coprime to b³ − b whose first m = ⌊7(2N + 1)/20⌋ digits mirror the last ones, at least c·2^m·W/log x, W = b^{2N+1−2m}, x = b^{2N+1}, have Ω ≤ 2 and every prime factor > x^{1/100} | proved in Lean (`kappa_palindromes_omega_le_two_count`, `KappaOmega2.many_kappaPal_Omega_le_two`) |
+| **Infinitely many κ-palindromes with at most 2 prime factors (with multiplicity) in every base b ≥ 3, for κ = 37/50: integers whose last ⌊37L/100⌋ digits mirror their first ⌊37L/100⌋ digits (L = number of digits)** | **proved in Lean** (`kappa_palindromes_37_50_omega_le_two`, `KappaP.infinite_kappaPal_Omega_le_two`, `SmallBases.infinite_kappa_palindromes_Omega_le_two`) |
+| Counting form: for N ≥ N₀, among the integers with 2N + 1 digits coprime to b³ − b whose first m = ⌊37(2N + 1)/100⌋ digits mirror the last ones, at least c·2^m·W/log x, W = b^{2N+1−2m}, x = b^{2N+1}, have Ω ≤ 2 and every prime factor > x^{1/167} (c > 0 and N₀ depend on b and are not explicit; not the expected order, and the κ = 7/10 form has x^{1/100}) | proved in Lean (`kappa_palindromes_37_50_omega_le_two_count`, `KappaP.many_kappaPal_Omega_le_two`, `SmallBases.many_kappa_palindromes_Omega_le_two`) |
+| **Ω ≤ 2 near palindromes in every base b ≥ 3: infinitely many n with at most 2 prime factors (with multiplicity) and \|n − m\| < n^{13/100} for some base-b palindrome m** | **proved in Lean** (`near_palindromes_omega_le_two`, `KappaP.infinite_nearPal_Omega_le_two`, `SmallBases.infinite_near_palindromes_Omega_le_two`) |
+| Counting form: for N ≥ N₀ and f = ⌊13N/50⌋, at least c·2^{N−f}·b^{2f}/log x integers n with 2N + 1 digits, x = b^{2N+1}, have Ω(n) ≤ 2 and every prime factor > x^{1/167}, and agree with a palindrome except possibly in their lowest f digits (c > 0 and N₀ depend on b and are not explicit; not the expected order) | proved in Lean (`KappaP.many_nearPal_Omega_le_two`, `SmallBases.many_near_palindromes_Omega_le_two`) |
 | **Infinitely many palindromes with at most 4 prime factors (with multiplicity) in every base b ≥ 2** | **proved in Lean** (`Palprimes.MT.infinite_palindromes_Omega_le_four`) |
 | Stronger form: infinitely many palindromes n with Ω(n) ≤ 4 and every prime factor > n^{0.0326}. Among the palindromes with 2N + 1 digits coprime to b³ − b, at least a proportion c/log x, x = b^{2N+1}, are of this kind (c > 0 depends on b and is not explicit) | proved in Lean (`Palprimes.MT.infinite_palindromes_Omega_le_four_large_factors`, `Palprimes.MT.many_palindromes_Omega_le_four`) |
 | Infinitely many palindromes with at most 5 prime factors (with multiplicity) in every base b ≥ 2 | proved in Lean (`Palprimes.infinite_palindromes_Omega_le_five`) |
@@ -249,6 +253,39 @@ including an exact fourth moment), and the Parseval identity modulo p² for the 
 unchanged apart from the namespace, so the libraries `Omega3` and `KappaOmega2` overlap. Plan, status and the sieve port are in `notes/kappa2/`. GRH is not used, and base 2 is not
 covered.
 
+### Ω ≤ 2 with more mirrored digits, and near palindromes
+
+The library `lean/KappaP/` raises the share of mirrored digits from 7/10 to 37/50 and adds a theorem on integers near palindromes. The public
+statements are in `lean/SmallBases/OmegaTwo.lean`:
+
+```lean
+theorem infinite_kappa_palindromes_Omega_le_two (b : ℕ) (hb : 3 ≤ b) :
+    {n : ℕ | (∀ i < 37 * (Nat.digits b n).length / 100,
+        (Nat.digits b n).getD i 0 = (Nat.digits b n).getD ((Nat.digits b n).length - 1 - i) 0) ∧
+      Nat.IsAtMostAlmostPrime 2 n}.Infinite
+
+theorem infinite_near_palindromes_Omega_le_two (b : ℕ) (hb : 3 ≤ b) :
+    {n : ℕ | Nat.IsAtMostAlmostPrime 2 n ∧ ∃ m : ℕ, (Nat.digits b m).reverse = Nat.digits b m ∧
+      |(n : ℝ) - m| < (n : ℝ) ^ ((13 : ℝ) / 100)}.Infinite
+```
+
+Both come from one argument. The sieve of the Ω ≤ 3 proof (Greaves 1986, with the same weights and certificates) also gives two prime
+factors, at the level 85/167 = 0.509 (`lean/KappaP/R2Sieve.lean`). The level comes from the majorant blocks of the Ω ≤ 3 theorems in
+bases 3 and 4, and from the Fejér majorant for b ≥ 5. For the first theorem the outer digits are mirrored and the middle ones are free. For the second
+the middle digits form a palindrome and the two ends are free. The proof is split into 64 items.
+
+Remarks:
+
+- The theorems are about integers that are only partly palindromes, or near palindromes. Ω ≤ 2 for palindromes themselves is open in every base.
+- The κ = 37/50 theorem contains the κ = 7/10 theorem, but its counting form does not contain that of κ = 7/10, where the prime factors are above x^{1/100}
+  instead of x^{1/167}. Both counting forms are for odd numbers of digits only, and their lower bounds are smaller than the expected order by a power
+  of x, as for κ = 7/10.
+- The theorem on near palindromes does not say that a positive proportion of the palindromes has such an n nearby, as the Ω ≤ 3 theorem in base 2 does.
+- The constants c and N₀ are not explicit. Base 2 is not covered. GRH is not used.
+
+The proofs were found, written and formalised by AI agents, and the paper versions (excerpts in `notes/kappap/paper/`) are unrefereed. What is
+claimed here is the Lean proof. Guide and statement review: `notes/kappap/`.
+
 ## Verification
 
 The proof uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. It has no
@@ -280,6 +317,11 @@ The proof uses only the standard axioms `propext`, `Classical.choice` and `Quot.
   `leanchecker-paranoid` on all 108 modules of `B2Level`, `B2Cons` and `SmallBases`, and `leanchecker --fresh SmallBases.Final`;
   `lake comparator --paranoid` against `lean/SmallBases/Audit/Challenge.lean`, which now has 22 theorems, 13 of them for base 2, with Mathlib
   definitions only, and all six kernels accept the export. `SmallBases.level_base2` is not in the challenge, but its elementary form is.
+- **Ω ≤ 2 for κ = 37/50 and near palindromes (`lean/KappaP/`; `notes/LEAN_AUDIT_KAPPAP.md`):** `leanchecker` and `leanchecker-paranoid` on all 70
+  modules and `leanchecker --fresh KappaP.Final`; `lake comparator --paranoid` against the statements of `lean/KappaP/Audit/Challenge.lean` (the two theorems,
+  their counting forms, and the κ = 7/10 theorem as a consequence, with Mathlib definitions only), and all six kernels accept the export. These runs were made
+  on the separate package before it was moved here. On this repository the library and everything it imports except Mathlib were rebuilt, and `leanchecker` and the
+  comparator with Lean's default kernel were run again.
 
 To reproduce, with Lean and Mathlib v4.37.0-rc1:
 
@@ -292,6 +334,7 @@ lake build Audit && lake comparator --config Audit/comparator.json --paranoid
 lake build Omega3 Omega3.Audit.Challenge Omega3.Audit.Solution && lake comparator --config Omega3/Audit/comparator.json --paranoid
 lake build KappaOmega2 && lake comparator --config KappaOmega2/Audit/comparator.json --paranoid
 lake build SmallBases && lake comparator --config SmallBases/Audit/comparator.json --paranoid  # bases 2, 3 and 4
+lake build KappaP && lake comparator --config KappaP/Audit/comparator.json --paranoid  # Ω ≤ 2, κ = 37/50 and near palindromes
 ```
 
 The Ω ≤ 4 proof is large (about 39k lines in total, 244 modules). The kernel check of the base-2 and
@@ -308,7 +351,7 @@ modules in parallel, each loading Mathlib, and needs a lot of memory.
 ```
 lean/                    Lean 4 project (libraries Palprimes, about 39k lines, Omega3, about 36k lines, KappaOmega2,
                          about 35k lines, the six libraries of the Ω ≤ 3 theorem in bases 3 and 4, about 25k lines,
-                         and the two libraries of the base-2 results, about 15k lines)
+                         the two libraries of the base-2 results, about 15k lines, and KappaP, about 11k lines)
   Palprimes/Defs.lean        palindromes, Π*_b, exponential-sum notation
   Palprimes/Statements.lean  target statements (definitions only)
   Palprimes/Digits/          digit API, Lemma 3 (injectivity), counting Π*_b
@@ -331,8 +374,8 @@ lean/                    Lean 4 project (libraries Palprimes, about 39k lines, O
   KappaOmega2/               the Ω ≤ 2 theorem for κ-palindromes (κ = 7/10, b ≥ 3): port of Omega3 to R = 2, κ items
                              (Items/LK*, Items/QK*), Lemmas R and E (LemmaR.lean), final theorems (FinalK.lean),
                              comparator challenge (Audit/)
-  SmallBases/                the Ω ≤ 3 theorems for b = 3, b = 4 and every b ≥ 3, the base-2 theorems (Base2.lean), and the side
-                             results (public statements)
+  SmallBases/                the Ω ≤ 3 theorems for b = 3, b = 4 and every b ≥ 3, the base-2 theorems (Base2.lean), the Ω ≤ 2 theorems of
+                             KappaP (OmegaTwo.lean), and the side results (public statements)
   B3Block/                   base 3: the block theorem at degree 8 (rate 0.6739), and the parts shared by the other blocks
   B3High/                    base 3: the block theorem at degree 14 (rate 0.6801), with its integer certificate (Cert.lean)
   B3Level/                   base 3: from a block to the level of distribution, squares of primes and Ω ≤ 3
@@ -340,6 +383,8 @@ lean/                    Lean 4 project (libraries Palprimes, about 39k lines, O
   B4Level/                   base 4: from the block to the level of distribution, squares of primes and Ω ≤ 3
   B2Level/                   base 2: the level of distribution 0.314, with its integer certificate (Cert.lean, Cert/)
   B2Cons/                    base 2: squares of primes, the dichotomies, Ω ≤ 4 with large factors, almost-palindromes
+  KappaP/                    Ω ≤ 2 for κ-palindromes (κ = 37/50) and near palindromes, b ≥ 3: sieve at level 85/167 (R2Sieve.lean), 64 items
+                             (Items/), final theorems, comparator challenge (Audit/)
   scripts/                   certificate generators (omega4/: the Ω ≤ 4 majorants; omega3/: band and h-table data,
                              statement sanity checks; kappa2/: sanity checks of the κ items and the
                              M12 restriction of the sieve port), axiom check
@@ -351,7 +396,8 @@ papers/                  paper drafts (TeX and PDF, or Markdown)
   digits01-almost-primes/    Almost primes with digits 0 and 1 in every base (Dartyge–Mauduit problem)
 notes/                   the mathematics behind the Lean proof: proofs, sieve route, plan, audit (omega3/: blueprint,
                          notes and statement corrections of the Ω ≤ 3 proof; kappa2/: plan, status and sieve port of the
-                         κ-palindrome proof; smallbases/: guide to the Ω ≤ 3 proof in bases 3 and 4, with the paper proofs)
+                         κ-palindrome proof; smallbases/: guide to the Ω ≤ 3 proof in bases 3 and 4, with the paper proofs; kappap/: guide to
+                         the Ω ≤ 2 proof for κ = 37/50 and near palindromes)
 figures/                 status figure (Ω ≤ k against the base)
 data/                    exact palprime counts (base, digits, palindromes, palprimes)
 numerics/                Python checks used to design the sieve and audit Proposition W,
